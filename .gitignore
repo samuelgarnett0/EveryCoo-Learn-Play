@@ -1,0 +1,16 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+*.apk
+*.aab
+*.jks
+*.keystore
+*.p12
+*.pem
+android/local.properties
+android/app/build/
+android/build/
+android/.gradle/
+android/app/src/main/assets/public/
+android/capacitor-cordova-android-plugins/

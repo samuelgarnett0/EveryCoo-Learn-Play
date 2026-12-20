@@ -1,0 +1,7 @@
+{
+  "appId": "app.everycoo.learnplay",
+  "appName": "Learn & Play",
+  "webDir": "dist",
+  "android": { "backgroundColor": "#1b1d24", "allowMixedContent": false, "webContentsDebuggingEnabled": false },
+  "plugins": { "SystemBars": { "insetsHandling": "css", "initialViewportFitValueHint": "cover", "style": "DEFAULT" } }
+}

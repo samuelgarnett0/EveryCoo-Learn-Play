@@ -1,0 +1,31 @@
+{
+  "name": "everycoo-learn-play",
+  "version": "0.1.0",
+  "description": "EveryCoo: Learn & Play – calm, ad-free learning games for little ones, played with a grown-up",
+  "private": true,
+  "type": "module",
+  "license": "UNLICENSED",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.mjs",
+    "cap:sync": "vite build && cap sync android"
+  },
+  "dependencies": {
+    "@capacitor-community/text-to-speech": "^9.0.0",
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/haptics": "^9.0.0",
+    "@fontsource/nunito": "^5.3.1",
+    "@fontsource/young-serif": "^5.3.1",
+    "matter-js": "^0.20.0",
+    "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.0",
+    "@preact/preset-vite": "^2.10.6",
+    "vite": "^8.4.4"
+  }
+}

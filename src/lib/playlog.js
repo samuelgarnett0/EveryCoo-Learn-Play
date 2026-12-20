@@ -1,0 +1,77 @@
+// Play sessions and answers, kept on this device only.
+// In the Android app every row is also written to the app's own database, which EveryCoo (signed with the
+// same key) can read through a protected ContentProvider – see docs/LINK.md. Nothing goes online.
+import { Capacitor, registerPlugin } from '@capacitor/core';
+import { uid } from './store.js';
+import { cooReact } from '../ui/Mascot.jsx';
+
+const NATIVE = Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android';
+const Native = NATIVE ? registerPlugin('PlayLog') : null;
+const KEY = 'learnplay:log';
+const KEEP_DAYS = 120;
+
+const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || { sessions: [] }; } catch { return { sessions: [] }; } };
+const write = (d) => {
+  const cut = Date.now() - KEEP_DAYS * 864e5;
+  d.sessions = d.sessions.filter((s) => s.startedAt > cut);
+  try { localStorage.setItem(KEY, JSON.stringify(d)); } catch { /* full */ }
+};
+
+let open = null;   // the session being played now
+
+/** Start timing a game for a child. Ends any session still open. */
+export function startSession(child, game) {
+  if (open) endSession();
+  open = { id: uid(), childId: child.linked || child.id, childName: child.name || '', linked: !!child.linked, game: game.id, gameLabel: game.label,
+    startedAt: Date.now(), endedAt: null, correct: 0, wrong: 0, answerMs: 0, answers: [] };
+  save();
+  return open.id;
+}
+
+/** One answer: what was asked, whether it was right, and how long it took (ms) since the question. */
+export function logAnswer(item, correct, ms) {
+  if (!open) return;
+  const a = { at: Date.now(), item: String(item), correct: !!correct, ms: Math.max(0, Math.round(ms || 0)) };
+  open.answers.push(a);
+  if (a.correct) { open.correct++; open.answerMs += a.ms; } else open.wrong++;
+  cooReact(a.correct ? 'right' : 'wrong');
+  Native?.answer({ sessionId: open.id, childId: open.childId, game: open.game, ...a }).catch(() => {});
+  save(false);
+}
+
+export function endSession() {
+  if (!open) return;
+  open.endedAt = Date.now();
+  save();
+  open = null;
+}
+
+/** Keep the open session's running totals (and its end, if the app is closed mid-game). */
+function save(toNative = true) {
+  const d = read();
+  const s = { ...open, answers: open.answers.slice(-200) };
+  const i = d.sessions.findIndex((x) => x.id === s.id);
+  if (i >= 0) d.sessions[i] = s; else d.sessions.push(s);
+  write(d);
+  if (toNative && Native) Native.session(sessionRow(open)).catch(() => {});
+}
+const sessionRow = (s) => ({ sessionId: s.id, childId: s.childId, childName: s.childName, linked: s.linked, game: s.game, gameLabel: s.gameLabel,
+  startedAt: s.startedAt, endedAt: s.endedAt || Date.now(), correct: s.correct, wrong: s.wrong, avgAnswerMs: s.correct ? Math.round(s.answerMs / s.correct) : 0 });
+
+// a game left open when the app goes to the background still counts the time played
+if (typeof document !== 'undefined') document.addEventListener('visibilitychange', () => { if (document.hidden && open) { open.endedAt = Date.now(); save(); open.endedAt = null; } });
+
+export const sessions = () => read().sessions;
+/** Forget all play history on this device (and in the shared database). */
+export function clearLog() { open = null; try { localStorage.removeItem(KEY); } catch { /* */ } Native?.clear().catch(() => {}); }
+
+/** EveryCoo's children (name, birthday, colour), if EveryCoo is on this phone and signed with the same key. */
+export async function everycooChildren() {
+  if (!Native) return null;
+  try { const r = await Native.children(); return r.found ? r.children : null; } catch { return null; }
+}
+
+/** Keep the app's database's list of children up to date, for EveryCoo to match play history to its own. */
+export function syncChildren(children) {
+  Native?.setChildren({ children: children.map((c) => ({ id: c.linked || c.id, name: c.name, birth: c.birth || null, colour: c.colour || null, linked: !!c.linked })) }).catch(() => {});
+}

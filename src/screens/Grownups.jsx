@@ -1,0 +1,118 @@
+// The grown-ups area (behind the parental gate): children, photo cards, play time, settings, privacy and help.
+import { useState, useMemo } from 'preact/hooks';
+import { useStore, setState, getState, uid, updateSettings } from '../lib/store.js';
+import { sessions, clearLog, everycooChildren } from '../lib/playlog.js';
+import { Card, Btn, Field, openSheet, toast, confirmDelete } from '../ui/kit.jsx';
+import { PhotoCards, GAMES } from './Learn.jsx';
+import { applyLook } from '../lib/night.js';
+
+export const SUPPORT_EMAIL = 'EveryCoo.app@gmail.com';
+const COLOURS = ['#e8937d', '#8fc3e6', '#9cc58a', '#f2c96b', '#c9a3d9', '#f0a868'];
+
+function ChildForm({ child, close }) {
+  const [name, setName] = useState(child?.name || '');
+  const [birth, setBirth] = useState(child?.birth || '');
+  const [colour, setColour] = useState(child?.colour || COLOURS[getState().children.length % COLOURS.length]);
+  const save = () => {
+    const c = { ...(child || { id: uid() }), name: name.trim(), birth: birth || null, colour };
+    setState((s) => ({ children: child ? s.children.map((x) => (x.id === c.id ? c : x)) : [...s.children, c], childId: s.childId || c.id }));
+    close();
+  };
+  return (
+    <div class="form">
+      <Field label="Name"><input class="input" value={name} onInput={(e) => setName(e.currentTarget.value)} placeholder="First name or nickname" /></Field>
+      <Field label="Birthday (picks games for their age)"><input class="input" type="date" value={birth} max={new Date().toISOString().slice(0, 10)} onInput={(e) => setBirth(e.currentTarget.value)} /></Field>
+      <Field label="Colour"><div class="row gap">{COLOURS.map((c) => <button type="button" key={c} class={`swatch ${c === colour ? 'on' : ''}`} style={{ background: c }} onClick={() => setColour(c)} aria-label={c} />)}</div></Field>
+      <Btn class="full" disabled={!name.trim()} onClick={save}>{child ? 'Save' : 'Add child'}</Btn>
+      {child && <Btn kind="ghost" class="full" onClick={() => confirmDelete(`Remove ${child.name}? Their play history stays until you clear it.`, () => { setState((s) => ({ children: s.children.filter((x) => x.id !== child.id), childId: s.childId === child.id ? null : s.childId })); close(); }, 'Remove')}>Remove</Btn>}
+    </div>
+  );
+}
+const editChild = (child) => openSheet(({ close }) => <ChildForm child={child} close={close} />, { title: child ? child.name : 'Add a child' });
+
+async function fromEveryCoo() {
+  const list = await everycooChildren();
+  if (!list) { toast('EveryCoo isn\'t on this phone, or needs updating'); return; }
+  setState((s) => {
+    const kids = [...s.children];
+    for (const e of list) {
+      const i = kids.findIndex((k) => k.linked === e.id);
+      const c = { id: i >= 0 ? kids[i].id : uid(), linked: e.id, name: e.name, birth: e.birth || null, colour: e.colour || '#8fc3e6' };
+      if (i >= 0) kids[i] = c; else kids.push(c);
+    }
+    return { children: kids, childId: s.childId || kids[0]?.id };
+  });
+  toast(`${list.length} from EveryCoo`);
+}
+
+const mins = (ms) => (ms < 60e3 ? '<1 min' : `${Math.round(ms / 60e3)} min`);
+function PlayTime() {
+  const kids = useStore((s) => s.children);
+  const list = useMemo(() => sessions(), []);
+  const week = Date.now() - 7 * 864e5;
+  const rows = kids.map((k) => {
+    const mine = list.filter((x) => (x.childId === (k.linked || k.id)) && x.startedAt > week);
+    const time = mine.reduce((t, x) => t + ((x.endedAt || x.startedAt) - x.startedAt), 0);
+    const right = mine.reduce((t, x) => t + x.correct, 0), wrong = mine.reduce((t, x) => t + x.wrong, 0);
+    const by = {}; mine.forEach((x) => { by[x.game] = (by[x.game] || 0) + 1; });
+    const fav = Object.entries(by).sort((a, b) => b[1] - a[1])[0];
+    return { k, time, right, wrong, fav: fav && GAMES.find((g) => g.id === fav[0]) };
+  });
+  return (
+    <Card>
+      <h2>This week</h2>
+      {!kids.length && <p class="muted">Add a child to see their play time.</p>}
+      {rows.map(({ k, time, right, wrong, fav }) => (
+        <div class="pt-row" key={k.id}>
+          <span class="kid-dot" style={{ '--kc': k.colour }}>{k.name.slice(0, 1).toUpperCase()}</span>
+          <div class="grow"><b>{k.name}</b><p class="small muted">{mins(time)} played · {right} right, {wrong} not yet{fav ? ` · loves ${fav.label}` : ''}</p></div>
+        </div>
+      ))}
+      <p class="small muted">Kept on this phone only. If EveryCoo is installed, it can show this too.</p>
+    </Card>
+  );
+}
+
+export function Grownups({ go }) {
+  const s = useStore();
+  const set = (p) => { updateSettings(p); applyLook(); };
+  return (
+    <div class="screen grown">
+      <header class="screen-head"><button type="button" class="back" onClick={() => go('home')} aria-label="Back to games">‹ Games</button><h1>Grown-ups</h1></header>
+      <Card>
+        <h2>Children</h2>
+        {s.children.map((c) => (
+          <button type="button" class="pt-row" key={c.id} onClick={() => editChild(c)}>
+            <span class="kid-dot" style={{ '--kc': c.colour }}>{c.name.slice(0, 1).toUpperCase()}</span>
+            <div class="grow left"><b>{c.name}</b><p class="small muted">{c.birth ? new Date(c.birth).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : 'No birthday'}{c.linked ? ' · from EveryCoo' : ''}</p></div><span class="muted">›</span>
+          </button>
+        ))}
+        <div class="row gap"><Btn kind="secondary" class="grow" onClick={() => editChild(null)}>＋ Add a child</Btn><Btn kind="ghost" class="grow" onClick={fromEveryCoo}>From EveryCoo</Btn></div>
+      </Card>
+      <PlayTime />
+      <PhotoCards />
+      <Card>
+        <h2>Settings</h2>
+        <label class="switch-row"><span class="grow">Say words aloud</span><input type="checkbox" checked={s.settings.voice} onChange={(e) => set({ voice: e.currentTarget.checked })} /></label>
+        <label class="switch-row"><span class="grow">Gentle buzz on taps</span><input type="checkbox" checked={s.settings.haptics} onChange={(e) => set({ haptics: e.currentTarget.checked })} /></label>
+        <Field label="Dim at night">
+          <div class="seg">{[['auto', '7pm–7am'], ['always', 'Always'], ['off', 'Never']].map(([v, l]) => <button type="button" key={v} class={s.settings.night === v ? 'on' : ''} onClick={() => set({ night: v })}>{l}</button>)}</div>
+        </Field>
+        <Field label="Look">
+          <div class="seg">{[['system', 'Like the phone'], ['light', 'Light'], ['dark', 'Dark']].map(([v, l]) => <button type="button" key={v} class={s.settings.theme === v ? 'on' : ''} onClick={() => set({ theme: v })}>{l}</button>)}</div>
+        </Field>
+      </Card>
+      <Card>
+        <h2>Privacy</h2>
+        <p class="small">No ads, no tracking, no accounts. Names, birthdays, photos and play history stay on this phone. Nothing is sent to us or anyone else.</p>
+        <Btn kind="ghost" class="full" onClick={() => go('privacy')}>Read the privacy policy</Btn>
+        <Btn kind="ghost" class="full" onClick={() => confirmDelete('Clear all play history on this phone?', () => { clearLog(); toast('Play history cleared'); }, 'Clear')}>Clear play history</Btn>
+      </Card>
+      <Card>
+        <h2>Help</h2>
+        <p class="small">Questions or ideas? Email us at {SUPPORT_EMAIL}.</p>
+        <a class="btn btn-ghost full" href={`mailto:${SUPPORT_EMAIL}?subject=Learn%20%26%20Play`}>Email us</a>
+      </Card>
+    </div>
+  );
+}
