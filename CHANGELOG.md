@@ -1,7 +1,8 @@
 # Changelog
 
 ## 0.1.0 (not released yet)
-- Livelier Coo: his idle plays 1.4× faster (gentler at night); he plays the whole idle clip, then does something, and so on
+- Calm Coo: his idle clip loops, a little faster than drawn (gentler at night), and only every 45–90 seconds does he
+  do something else (2–4 minutes at night); tapping him still makes him react
 - Coo's idle back at a full 24 frames a second (12 made it look steppy; phones play 24 without dropping frames)
 - Portrait home: Learn and Play side by side in the middle, Coo bigger on his hill, nothing overlapping
 - The OG build updates itself: an Update button appears on the home screen when a newer build is on GitHub
