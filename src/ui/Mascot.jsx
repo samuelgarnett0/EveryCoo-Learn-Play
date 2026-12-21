@@ -73,6 +73,8 @@ export function Coo({ roam = true, size = '200px', range = 0.5, greet = '', clas
     if (!c || !v) return false;
     if (v.dataset.name !== name) { v.src = `./mascot/clips/${c.file}`; v.dataset.name = name; placeClip(v, c); }
     v.loop = loop;
+    // Gemini's clips are calm; a little faster looks lively (clips.json can set a speed per clip; calmer at night)
+    v.playbackRate = (c.speed || 1.4) * (isNight() ? 0.8 : 1);
     try { v.currentTime = 0; await v.play(); } catch { return false; }
     if (!s.clip) { s.clip = true; fadeTo(true); el.current.root?.classList.add('clip-on'); }
     if (!loop) await new Promise((r) => { v.onended = r; });
@@ -181,7 +183,7 @@ export function Coo({ roam = true, size = '200px', range = 0.5, greet = '', clas
     try { await fn(); } catch { /* interrupted */ }
     if (me !== run.current) return;
     if (!(await playClip('idle', true))) await setPose('idle', false);
-    await wait((isNight() ? 4000 : 1800) + Math.random() * (isNight() ? 6000 : 3500));
+    await wait((isNight() ? 4000 : 900) + Math.random() * (isNight() ? 6000 : 2200));
     if (me === run.current) start(doAction(choose()));
   };
 
