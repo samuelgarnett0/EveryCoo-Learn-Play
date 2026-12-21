@@ -8,6 +8,7 @@ import { parentGate } from '../ui/ParentGate.jsx';
 import { haptic } from '../lib/native.js';
 import { say } from '../lib/speak.js';
 import { Coo, cooReact } from '../ui/Mascot.jsx';
+import { useUpdate, hasUpdate } from '../lib/updater.js';
 
 export const CATEGORIES = [
   { id: 'learn', label: 'Learn', icon: '🔤', mini: ['🐶', '🔢', '🍎'], tone: 't0', hello: "Let's learn!",
@@ -61,6 +62,7 @@ export function Home({ go }) {
   const m = ageMonths(kid.birth);
   const [cat, setCat] = useState(null);
   const [more, setMore] = useState(false);
+  const upd = useUpdate();
   useEffect(() => { setMore(false); }, [cat]);
   const choose = (c, ev) => {
     haptic('medium'); sparkle(ev); say(c.hello); cooReact({ say: c.hello }); cooReact('tap');
@@ -91,6 +93,7 @@ export function Home({ go }) {
             ))}
           </div>
         )}
+        {hasUpdate(upd) && <button type="button" class="update-pill" onClick={() => parentGate(() => go('grownups'), 'A new test build is ready')}>⬇ Update</button>}
         <button type="button" class="round-btn lock-btn" onClick={() => parentGate(() => go('grownups'), 'The grown-ups area')} aria-label="Grown-ups area">🔒</button>
       </header>
 

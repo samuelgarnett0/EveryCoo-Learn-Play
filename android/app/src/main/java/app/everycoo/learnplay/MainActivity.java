@@ -9,6 +9,7 @@ public class MainActivity extends BridgeActivity {
     protected void onCreate(Bundle savedInstanceState) {
         registerPlugin(ScreenPlugin.class);
         registerPlugin(PlayLogPlugin.class);
+        FlavorSetup.register(this);   // OG: the GitHub self-updater · Play: nothing extra
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
     }

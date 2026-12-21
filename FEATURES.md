@@ -26,6 +26,10 @@ EveryCoo: Learn & Play: calm, ad-free learning and play for children aged about 
 - Settings: voice, gentle vibration, dim at night (7pm–7am / always / never), light or dark
 - Privacy policy and contact email
 
+## Testing (OG build only)
+- Updates itself from GitHub: an Update button on the home screen when there's a newer build, and
+  Grown-ups → Updates (what's new, install, check now). The Google Play app has none of this.
+
 ## Privacy
 - No ads, no tracking, no accounts, no analytics. Nothing leaves the device.
 - Play history is shared only with EveryCoo on the same device, through a signature-protected provider (docs/LINK.md)

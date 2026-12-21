@@ -13,7 +13,8 @@ android {
     defaultConfig {
         applicationId "app.everycoo.learnplay"
         minSdkVersion rootProject.ext.minSdkVersion
-        versionCode 1
+        // Each CI build gets a higher number, so the OG build can tell there's a newer one
+        versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger())
         versionName "0.1.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
@@ -56,6 +57,7 @@ android {
         og {
             dimension 'channel'
             applicationIdSuffix '.og'
+            versionNameSuffix "-build" + (System.getenv('GITHUB_RUN_NUMBER') ?: 'local')
             resValue 'string', 'app_name', 'Learn & Play OG'
             resValue 'string', 'title_activity_main', 'Learn & Play OG'
         }

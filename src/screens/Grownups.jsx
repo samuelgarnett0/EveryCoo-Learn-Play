@@ -5,6 +5,7 @@ import { sessions, clearLog, everycooChildren } from '../lib/playlog.js';
 import { Card, Btn, Field, openSheet, toast, confirmDelete } from '../ui/kit.jsx';
 import { PhotoCards, GAMES } from './Learn.jsx';
 import { applyLook } from '../lib/night.js';
+import { UpdateCard } from '../ui/UpdateCard.jsx';
 
 export const SUPPORT_EMAIL = 'EveryCoo.app@gmail.com';
 const COLOURS = ['#e8937d', '#8fc3e6', '#9cc58a', '#f2c96b', '#c9a3d9', '#f0a868'];
@@ -79,6 +80,7 @@ export function Grownups({ go }) {
   return (
     <div class="screen grown">
       <header class="screen-head"><button type="button" class="back" onClick={() => go('home')} aria-label="Back to games">‹ Games</button><h1>Grown-ups</h1></header>
+      <UpdateCard />
       <Card>
         <h2>Children</h2>
         {s.children.map((c) => (

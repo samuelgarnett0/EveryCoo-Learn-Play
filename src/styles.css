@@ -465,3 +465,9 @@ a { color: inherit; text-decoration: none; }
 .coo-clip { position: absolute; opacity: 0; pointer-events: none; object-fit: contain; }
 .clip-on .coo-breathe { animation: none; }
 :root[data-hidden='1'] *, :root[data-hidden='1'] *::before, :root[data-hidden='1'] *::after { animation-play-state: paused !important; }
+/* updates (OG build) */
+.update-pill { margin-left: auto; padding: 10px 14px; border-radius: 99px; background: var(--accent); color: var(--accent-ink); font-weight: 800; font-size: 14px; box-shadow: 0 4px 12px rgba(40,50,70,.15); animation: float 3s ease-in-out infinite; }
+.update-pill + .lock-btn { margin-left: 0; }
+.update-notes { margin: 0; padding-left: 18px; }
+.update-bar { height: 12px; border-radius: 99px; background: var(--chip-bg); overflow: hidden; }
+.update-bar i { display: block; height: 100%; background: var(--accent); transition: width .2s; }

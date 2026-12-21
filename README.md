@@ -25,4 +25,5 @@ Settings → Secrets and variables → Actions:
 | `UPLOAD_KEYSTORE_B64` | the Play upload keystore, base64: EveryCoo's can be reused |
 | `UPLOAD_KEYSTORE_PASSWORD` · `UPLOAD_KEY_ALIAS` · `UPLOAD_KEY_PASSWORD` | as for EveryCoo |
 
-Without the `SIDELOAD_*` secrets CI still builds and checks, but doesn't publish the APK.
+Without the `SIDELOAD_*` secrets CI still builds and checks, but doesn't publish the APKs, and the OG build's
+in-app updates have nothing to find (every build must be signed with the same key to install over the last).

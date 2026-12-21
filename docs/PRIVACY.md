@@ -27,6 +27,10 @@ If you also use our baby tracker EveryCoo on the same device, EveryCoo can read 
 
 The app asks for no permissions that need your approval. It can make a gentle vibration on taps (you can turn this off). Words are spoken by your device's own text-to-speech engine.
 
+## Test builds
+
+The private test build that the developer uses ("Learn & Play OG", not available on Google Play) checks GitHub for a newer version of itself. It sends nothing about you or your child. The app on Google Play never does this.
+
 ## Children
 
 The app is designed for children under 5 playing with a grown-up. Settings, links and contact are behind a grown-ups check. We do not knowingly collect any information from children, and the app has no way to send any.

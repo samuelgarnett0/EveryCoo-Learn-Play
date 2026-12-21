@@ -1,6 +1,8 @@
 # Changelog
 
 ## 0.1.0 (not released yet)
+- The OG build updates itself: an Update button appears on the home screen when a newer build is on GitHub
+  (behind the grown-ups check), and Grown-ups → Updates shows what's new and installs it
 - Smoother on phones: the home screen does about a quarter of the work it did (clouds glide on the graphics chip,
   no full-screen night filter, Coo's clip cropped and at 12 frames a second), and nothing animates in the background
 - Coo's first real animation: a smooth 24-frames-a-second idle (breathing, blinking, glancing) from a Gemini video,
