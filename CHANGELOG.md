@@ -1,6 +1,8 @@
 # Changelog
 
 ## 0.1.0 (not released yet)
+- Smoother on phones: the home screen does about a quarter of the work it did (clouds glide on the graphics chip,
+  no full-screen night filter, Coo's clip cropped and at 12 frames a second), and nothing animates in the background
 - Coo's first real animation: a smooth 24-frames-a-second idle (breathing, blinking, glancing) from a Gemini video,
   with the green keyed out; more clips replace his pose animations as they arrive
 - New home: a little world with Coo on his hill, two big choices (Learn, Play), then a few big bouncy tiles

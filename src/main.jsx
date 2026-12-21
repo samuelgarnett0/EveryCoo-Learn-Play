@@ -16,6 +16,8 @@ import { syncChildren } from './lib/playlog.js';
 import { useStore } from './lib/store.js';
 
 applyLook();
+// nothing animates while the app is in the background
+document.addEventListener('visibilitychange', () => { document.documentElement.dataset.hidden = document.hidden ? '1' : '0'; });
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', applyLook);
 
 function App() {

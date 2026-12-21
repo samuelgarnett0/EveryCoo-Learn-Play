@@ -55,6 +55,12 @@ export function Coo({ roam = true, size = '200px', range = 0.5, greet = '', clas
     return a.finished.catch(() => {});
   };
   // ---- video clips ----
+  /** Each clip is cropped to its own box on the shared clip canvas: put it where Coo's feet are. */
+  const placeClip = (v, clip) => {
+    const c = clips.canvas, fx = meta.footX ?? meta.width / 2, k = (meta.body || 288) / c.body, box = clip.box || [0, 0, c.width, c.height];
+    Object.assign(v.style, { left: `${((fx - (c.footX - box[0]) * k) / meta.width) * 100}%`, top: `${((meta.groundY - (c.groundY - box[1]) * k) / meta.height) * 100}%`,
+      width: `${((box[2] * k) / meta.width) * 100}%`, height: `${((box[3] * k) / meta.height) * 100}%` });
+  };
   const fadeTo = (showVideo) => {
     const s = state.current, v = el.current.v, img = [el.current.a, el.current.b][s.front];
     if (!v || !img) return;
@@ -65,17 +71,17 @@ export function Coo({ roam = true, size = '200px', range = 0.5, greet = '', clas
   const playClip = async (name, loop = false) => {
     const c = clips?.clips?.[name], v = el.current.v, s = state.current;
     if (!c || !v) return false;
-    if (v.dataset.name !== name) { v.src = `./mascot/clips/${c.file}`; v.dataset.name = name; }
+    if (v.dataset.name !== name) { v.src = `./mascot/clips/${c.file}`; v.dataset.name = name; placeClip(v, c); }
     v.loop = loop;
     try { v.currentTime = 0; await v.play(); } catch { return false; }
-    if (!s.clip) { s.clip = true; fadeTo(true); }
+    if (!s.clip) { s.clip = true; fadeTo(true); el.current.root?.classList.add('clip-on'); }
     if (!loop) await new Promise((r) => { v.onended = r; });
     return true;
   };
   const stopClip = () => {
     const s = state.current, v = el.current.v;
     if (!s.clip || !v) return;
-    s.clip = false; fadeTo(false); setTimeout(() => { if (!state.current.clip) v.pause(); }, 200);
+    s.clip = false; fadeTo(false); el.current.root?.classList.remove('clip-on'); setTimeout(() => { if (!state.current.clip) v.pause(); }, 200);
   };
 
   const setPose = async (key, pop = true) => {
@@ -197,7 +203,9 @@ export function Coo({ roam = true, size = '200px', range = 0.5, greet = '', clas
       if (f) start(f);
     };
     listeners.add(react);
-    return () => { alive = false; run.current++; listeners.delete(react); };
+    const vis = () => { const v = el.current.v; if (!v) return; if (document.hidden) v.pause(); else if (state.current.clip) v.play().catch(() => {}); };
+    document.addEventListener('visibilitychange', vis);
+    return () => { alive = false; run.current++; listeners.delete(react); document.removeEventListener('visibilitychange', vis); };
   }, []);
 
   if (!meta) return null;
@@ -210,8 +218,9 @@ export function Coo({ roam = true, size = '200px', range = 0.5, greet = '', clas
           <div class="coo-flip" ref={(e) => (el.current.flip = e)} style={{ transformOrigin: origin }}>
             <div class="coo-body" ref={(e) => (el.current.body = e)} style={{ transformOrigin: origin }}>
               {clips?.canvas && (() => { const c = clips.canvas, fx = meta.footX ?? meta.width / 2, k = (meta.body || 288) / c.body;
+                const box = clips.clips?.idle?.box || [0, 0, c.width, c.height];   // every clip shares the idle clip's box for now
                 return <video ref={(e) => (el.current.v = e)} class="coo-clip" muted playsInline preload="auto" disablePictureInPicture aria-hidden="true"
-                  style={{ left: `${((fx - c.footX * k) / meta.width) * 100}%`, top: `${((meta.groundY - c.groundY * k) / meta.height) * 100}%`, width: `${((c.width * k) / meta.width) * 100}%`, height: `${((c.height * k) / meta.height) * 100}%` }} />; })()}
+                  style={{ left: `${((fx - (c.footX - box[0]) * k) / meta.width) * 100}%`, top: `${((meta.groundY - (c.groundY - box[1]) * k) / meta.height) * 100}%`, width: `${((box[2] * k) / meta.width) * 100}%`, height: `${((box[3] * k) / meta.height) * 100}%` }} />; })()}
               <button type="button" class="coo-breathe" style={{ transformOrigin: origin, aspectRatio: `${meta.width} / ${meta.height}` }} aria-label="Coo" tabIndex={-1}
                 onClick={() => cooReact('tap')}>
                 <img ref={(e) => (el.current.a = e)} src={`./mascot/frames/${P.idle}.webp`} alt="" draggable={false} />

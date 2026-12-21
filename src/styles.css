@@ -21,7 +21,7 @@
   color-scheme: dark;
 }
 /* night: dimmer still, and warmer */
-:root[data-night='1'] body { filter: brightness(.82) sepia(.08); }
+:root[data-night='1'] body::after { content: ''; position: fixed; inset: 0; z-index: 9999; pointer-events: none; background: rgba(20, 14, 8, .2); }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); overflow: hidden; }
@@ -342,23 +342,24 @@ a { color: inherit; text-decoration: none; }
 .sky { position: absolute; inset: 0; pointer-events: none; }
 .sky button { pointer-events: auto; }
 .orb { position: absolute; top: calc(var(--safe-top) + 9vh); right: 12vw; width: 13vmin; height: 13vmin; border-radius: 50%; animation: orbPop .7s var(--spring); }
-.orb.sun { background: radial-gradient(circle at 40% 40%, #fbe3a0, #f2c96b 60%, #e9b65a); box-shadow: 0 0 0 2.2vmin rgba(242,201,107,.25), 0 0 0 4.4vmin rgba(242,201,107,.12); animation: orbPop .7s var(--spring), sunGlow 5s ease-in-out infinite .7s; }
+.orb.sun { background: radial-gradient(circle at 40% 40%, #fbe3a0, #f2c96b 60%, #e9b65a); box-shadow: 0 0 0 2.2vmin rgba(242,201,107,.25), 0 0 0 4.4vmin rgba(242,201,107,.12); }
+.orb.sun::after { content: ''; position: absolute; inset: -4.4vmin; border-radius: 50%; background: radial-gradient(circle, rgba(242,201,107,.28), transparent 70%); animation: sunGlow 5s ease-in-out infinite; will-change: opacity; }
 .orb.moon { background: radial-gradient(circle at 65% 35%, transparent 38%, #e9e2cc 39%); box-shadow: none; width: 11vmin; height: 11vmin; filter: drop-shadow(0 0 10px rgba(233,226,204,.25)); }
 @keyframes orbPop { 0% { transform: scale(.6) rotate(-30deg); } 100% { transform: scale(1) rotate(0); } }
-@keyframes sunGlow { 50% { box-shadow: 0 0 0 3vmin rgba(242,201,107,.22), 0 0 0 6vmin rgba(242,201,107,.08); } }
+@keyframes sunGlow { 50% { opacity: .45; } }
 .stars i { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #e9e2cc; opacity: .5; animation: twinkle 4s ease-in-out infinite; }
 @keyframes twinkle { 50% { opacity: .15; transform: scale(.6); } }
-.cloud { position: absolute; width: 22vmin; height: 8vmin; border-radius: 99px; background: #fffaf0; opacity: .9; animation: drift 80s linear infinite; }
+.cloud { position: absolute; left: 0; width: 22vmin; height: 8vmin; border-radius: 99px; background: #fffaf0; opacity: .9; animation: drift 80s linear infinite; will-change: transform; }
 .cloud::before, .cloud::after { content: ''; position: absolute; background: inherit; border-radius: 50%; }
 .cloud::before { width: 10vmin; height: 10vmin; left: 3.5vmin; top: -5vmin; }
 .cloud::after { width: 8vmin; height: 8vmin; left: 10.5vmin; top: -3.5vmin; }
 .cloud.c0 { top: 14vh; animation-duration: 95s; animation-delay: -20s; }
-.cloud.c1 { top: 26vh; transform: scale(.7); animation-duration: 120s; animation-delay: -70s; opacity: .75; }
-.cloud.c2 { top: 7vh; transform: scale(.85); animation-duration: 105s; animation-delay: -45s; }
+.cloud.c1 { top: 26vh; scale: .7; animation-duration: 120s; animation-delay: -70s; opacity: .75; }
+.cloud.c2 { top: 7vh; scale: .85; animation-duration: 105s; animation-delay: -45s; }
 .cloud.poked { animation: drift 95s linear infinite, puff .6s var(--spring); }
 :root[data-theme='dark'] .cloud { background: #3a4152; opacity: .55; }
-@keyframes drift { from { left: -30vmin; } to { left: 110vw; } }
-@keyframes puff { 30% { scale: 1.15 .85; } 60% { scale: .95 1.08; } }
+@keyframes drift { from { transform: translateX(-30vmin); } to { transform: translateX(110vw); } }
+@keyframes puff { 30% { rotate: 0deg; opacity: .7; } 60% { opacity: 1; } }
 .hills { position: absolute; left: 0; right: 0; bottom: 0; height: var(--hill-h); pointer-events: none; }
 .hill { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hill.back path { fill: #b9cfa3; } .hill.mid path { fill: #a3bf8c; } .hill.front path { fill: #8fae78; }
@@ -462,3 +463,5 @@ a { color: inherit; text-decoration: none; }
 
 @media (orientation: landscape) and (max-height: 520px) { .games-h { display: none; } .world-main { padding-top: calc(var(--safe-top) + 72px); } .game-grid { --tile: clamp(84px, min(14vw, (100vh - var(--safe-top) - 110px - var(--hill-h) * .45) / 2.2), 150px); max-height: calc(100vh - var(--safe-top) - 96px - var(--hill-h) * .4); } }
 .coo-clip { position: absolute; opacity: 0; pointer-events: none; object-fit: contain; }
+.clip-on .coo-breathe { animation: none; }
+:root[data-hidden='1'] *, :root[data-hidden='1'] *::before, :root[data-hidden='1'] *::after { animation-play-state: paused !important; }
