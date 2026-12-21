@@ -16,6 +16,10 @@ Until the clips arrive, the app animates Coo smoothly from single poses (hops, s
    Claude saves it as `branding/coo-clips/<name>.mp4` and runs `python3 -I scripts/video-to-clip.py <name>`.
 
 **Done so far:** idle (10 s, loops: breathing, blinks and glances; it works really well).
+
+**Why the first idle looks a little steppy:** Gemini drew about 6 new drawings a second and held each for 4
+frames (old-style cartoon "on fours"). Software in-betweening was tried and makes his eyes ghost, so the fix
+is in the prompt: the "animated on ones" rule above. Remaking the idle with it is worth doing.
 5. If a clip comes out wrong (Coo changes shape, the camera moves, the background isn't plain green), just
    make it again. GIFs are fine too if that's easier, as long as the background is the same flat green.
 
@@ -36,7 +40,10 @@ Rules for the whole video:
 - His feet stay on the same spot on an invisible floor, except while jumping.
 - Start and end on the same neutral standing pose (feet together, wings relaxed, looking at the viewer), so
   clips join smoothly.
-- Square 1:1 video, smooth motion, no motion blur, no flicker, nothing appearing or disappearing.
+- Square 1:1 video, no motion blur, no flicker, nothing appearing or disappearing.
+- Motion must be completely smooth and fluid, animated on ones: every frame is a new in-between position, at
+  24 frames per second. No held frames, no stepped or limited animation, no choppy "every few frames" drawing
+  changes. Gentle easing into and out of each movement, like modern smooth vector animation.
 
 Action:
 ```
