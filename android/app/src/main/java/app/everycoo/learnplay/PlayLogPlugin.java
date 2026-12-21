@@ -127,6 +127,31 @@ public class PlayLogPlugin extends Plugin {
         }
     }
 
+    /** Coin rewards from EveryCoo not yet added to a child: [{ grant_id, child_id, amount, reason }]. */
+    @PluginMethod
+    public void coinGrants(PluginCall call) {
+        JSArray out = new JSArray();
+        try (Cursor c = db().query("coin_grants", new String[] { "grant_id", "child_id", "amount", "reason" }, "applied_at IS NULL", null, null, null, "_id ASC")) {
+            while (c.moveToNext()) {
+                JSObject o = new JSObject();
+                o.put("grant_id", c.getString(0)); o.put("child_id", c.getString(1)); o.put("amount", c.getInt(2)); o.put("reason", c.getString(3));
+                out.put(o);
+            }
+        }
+        JSObject r = new JSObject(); r.put("grants", out); call.resolve(r);
+    }
+
+    /** Mark rewards as added, after the web app has added them to the children. */
+    @PluginMethod
+    public void coinsApplied(PluginCall call) {
+        JSArray ids = call.getArray("ids", new JSArray());
+        ContentValues v = new ContentValues(); v.put("applied_at", System.currentTimeMillis());
+        try {
+            for (int i = 0; i < ids.length(); i++) db().update("coin_grants", v, "grant_id = ? AND applied_at IS NULL", new String[] { ids.getString(i) });
+        } catch (Exception ignored) { /* a bad id: skip it */ }
+        call.resolve();
+    }
+
     /** EveryCoo's children (id, name, birth, colour). found=false if EveryCoo isn't installed or can't share yet. */
     @PluginMethod
     public void children(PluginCall call) {

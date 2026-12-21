@@ -9,7 +9,9 @@
 // giggles. Games tell him how it's going (cooReact). Coo never talks: he's a squeaky bird. Words come from the
 // narrator voice (speak.js), never from speech bubbles on him.
 import { useState, useEffect, useRef } from 'preact/hooks';
-import { getState } from '../lib/store.js';
+import { getState, useStore, currentChild } from '../lib/store.js';
+import { Art } from '../lib/art.jsx';
+import { part } from './cooLook.js';
 
 const P = {
   idle: 's1-idle', idle2: 's2-idle', hello: 's1-hello', wave: 's1-waving', waveHigh: 's2-high', welcome: 's1-welcome',
@@ -59,6 +61,7 @@ export function cooReact(what) { listeners.forEach((f) => f(what)); }
  */
 export function Coo({ roam = true, size = '200px', range = 0.5, entrance = false, class: cls = '' }) {
   const [, setReady] = useState(0);
+  const wear = useStore((s) => currentChild(s).cooLook) || {};
   const el = useRef({});
   const run = useRef(0);
   const state = useRef({ x: 0, face: 1, pose: P.idle, front: 0 });
@@ -259,7 +262,7 @@ export function Coo({ roam = true, size = '200px', range = 0.5, entrance = false
   if (!meta) return null;
   const origin = `50% ${(meta.groundY / meta.height) * 100}%`;
   return (
-    <div class={`coo-stage ${cls}`} style={{ '--coo-h': size, aspectRatio: `${meta.width} / ${meta.height}` }}>
+    <div class={`coo-stage ${cls} ${wear.colour === 'rainbow' ? 'coo-rainbow' : ''}`} style={{ '--coo-tint': wear.colour === 'rainbow' ? 'none' : part('colour', wear.colour)[2] || 'none', '--coo-h': size, aspectRatio: `${meta.width} / ${meta.height}` }}>
       <div class="coo-root" ref={(e) => (el.current.root = e)}>
         <div class="coo-shadow" ref={(e) => (el.current.shadow = e)} style={{ top: `${(meta.groundY / meta.height) * 100}%` }} />
         <div class="coo-jump" ref={(e) => (el.current.jump = e)}>
@@ -269,6 +272,7 @@ export function Coo({ roam = true, size = '200px', range = 0.5, entrance = false
                 const box = clips.clips?.idle?.box || [0, 0, c.width, c.height];   // every clip shares the idle clip's box for now
                 return <video ref={(e) => (el.current.v = e)} class="coo-clip" muted playsInline preload="auto" disablePictureInPicture aria-hidden="true"
                   style={{ left: `${((fx - (c.footX - box[0]) * k) / meta.width) * 100}%`, top: `${((meta.groundY - (c.groundY - box[1]) * k) / meta.height) * 100}%`, width: `${((box[2] * k) / meta.width) * 100}%`, height: `${((box[3] * k) / meta.height) * 100}%` }} />; })()}
+              <CooWear wear={wear} />
               <button type="button" class="coo-breathe" style={{ transformOrigin: origin, aspectRatio: `${meta.width} / ${meta.height}` }} aria-label="Coo" tabIndex={-1}
                 onClick={() => cooReact('tap')}>
                 <img ref={(e) => (el.current.a = e)} src={`./mascot/frames/${P.idle}.webp`} alt="" draggable={false} />
@@ -277,8 +281,23 @@ export function Coo({ roam = true, size = '200px', range = 0.5, entrance = false
             </div>
           </div>
         </div>
+        {wear.friend && wear.friend !== 'none' && <span class="coo-friend"><Art name={`coo-friend-${wear.friend}`} emoji={part('friend', wear.friend)[2]} /></span>}
         <div class="coo-fxhost" ref={(e) => (el.current.fx = e)} />
       </div>
+    </div>
+  );
+}
+
+/** Coo's outfit, drawn over him inside his moving body so it squashes, hops and turns with him. */
+function CooWear({ wear }) {
+  const at = (slot) => wear[slot] && wear[slot] !== 'none' && part(slot, wear[slot]);
+  const hat = at('hat'), face = at('face'), neck = at('neck'), feet = at('feet');
+  return (
+    <div class="coo-wear" aria-hidden="true">
+      {neck && <span class="cw-neck"><Art name={`coo-neck-${neck[0]}`} emoji={neck[2]} /></span>}
+      {feet && <><span class="cw-foot l"><Art name={`coo-feet-${feet[0]}`} emoji={feet[2]} /></span><span class="cw-foot r"><Art name={`coo-feet-${feet[0]}`} emoji={feet[2]} /></span></>}
+      {face && <span class="cw-face"><Art name={`coo-face-${face[0]}`} emoji={face[2]} /></span>}
+      {hat && <span class="cw-hat"><Art name={`coo-hat-${hat[0]}`} emoji={hat[2]} /></span>}
     </div>
   );
 }

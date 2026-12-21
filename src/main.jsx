@@ -7,8 +7,10 @@ import { Home } from './screens/Home.jsx';
 import { Grownups } from './screens/Grownups.jsx';
 import { Privacy } from './screens/Privacy.jsx';
 import { StoriesScreen, StoryHost } from './screens/Stories.jsx';
+import { DressUp } from './screens/DressUp.jsx';
+import { CoinPop } from './ui/CoinPop.jsx';
 import { Landing } from './screens/Landing.jsx';
-import { importEveryCooChildren } from './lib/playlog.js';
+import { applyCoinGrants, importEveryCooChildren } from './lib/playlog.js';
 import { getState, setState } from './lib/store.js';
 import { say } from './lib/speak.js';
 import { LearnHost } from './screens/Learn.jsx';
@@ -22,7 +24,7 @@ import { useStore } from './lib/store.js';
 
 applyLook();
 // nothing animates while the app is in the background
-document.addEventListener('visibilitychange', () => { document.documentElement.dataset.hidden = document.hidden ? '1' : '0'; });
+document.addEventListener('visibilitychange', () => { document.documentElement.dataset.hidden = document.hidden ? '1' : '0'; if (!document.hidden) applyCoinGrants(); });   // chore coins sent while we were away
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', applyLook);
 
 function App() {
@@ -37,7 +39,7 @@ function App() {
       const kids = getState().children;
       if (kids.length === 1) { setState({ childId: kids[0].id }); signIn(kids[0]); } else setPage('landing');
     };
-    importEveryCooChildren(setState).finally(go2);
+    importEveryCooChildren(setState).then(applyCoinGrants).finally(go2);
     setTimeout(go2, 1500);   // don't wait long if EveryCoo is slow to answer
   }, []);
   const kids = useStore((s) => s.children);
@@ -47,7 +49,7 @@ function App() {
   useEffect(() => { setWindowBg(getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#1b1d24'); });
   return (
     <>
-      {page === 'start' ? <div class="world" /> : page === 'landing' ? <Landing onPick={signIn} go={go} /> : page === 'home' ? <Home go={go} greet={greet} /> : (
+      {page === 'start' ? <div class="world" /> : page === 'landing' ? <Landing onPick={signIn} go={go} /> : page === 'home' ? <Home go={go} greet={greet} /> : page === 'dressup' ? <DressUp go={go} /> : (
         <main class="scroller">
           {page === 'grownups' && <Grownups go={go} />}
           {page === 'privacy' && <Privacy go={go} />}
@@ -58,6 +60,7 @@ function App() {
       <StoryHost />
       <ParentGateHost />
       <Overlays />
+      <CoinPop />
     </>
   );
 }

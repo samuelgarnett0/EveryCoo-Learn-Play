@@ -5,6 +5,17 @@ EveryCoo: Learn & Play: calm, ad-free learning and play for children aged about 
 ## For the child
 - **Who's playing?** When the app opens: the children brought in from EveryCoo (or added here) as big
   pictures to tap; with only one child it goes straight in. Their picture on the home screen switches child.
+- **Dress up** (the third big card, next to Learn and Play):
+  - **Me**: make your own picture: skin, hair (and its colour), eyes, smile, clothes (and colour), hats,
+    extras (rosy cheeks, freckles, glasses, face paint) and a background. Every choice shows as a little
+    picture of you wearing it, so no reading is needed. Your picture is used on "Who's playing?"
+  - **Coo**: dress Coo in a colour, hats, glasses, things round his neck, little shoes, and a friend who sits
+    by his feet and hops. He wears them everywhere: on the home screen and in games (placeholder emoji until
+    the art arrives; each piece swaps to drawn art by name, `coo-<part>-<id>`)
+- **Coins 🪙**, each child their own: 1 for a right answer, 3 for a level done, 5 for a book read to the end,
+  up to 80 a day. Spent on Dress up things and the later levels of Robot route, Gadget workshop, Find Coo,
+  Spot them all and Coo needs help!. Buying asks first with big ✖️ / ✔️ pictures, and says how many coins it
+  costs; not enough coins says how to earn more. Coins float up with "+1 🪙" when earned
 - **A little world on the home screen**: sky, drifting clouds, the sun (or moon and stars at night), rolling
   hills and flowers. Tap the sun, clouds and flowers and they react with sparkles.
 - **Coo**, the mascot, on his hill at the bottom left: big, and moving smoothly (breathing, hops, waves,
@@ -46,6 +57,8 @@ EveryCoo: Learn & Play: calm, ad-free learning and play for children aged about 
   and books that read themselves in a grown-up's recorded voice
 
 ## For grown-ups (behind a parental gate)
+- Coins: see each child's coins, give or take some (+5, +20, −5); chore rewards from EveryCoo arrive by themselves
+- Developer (OG test build only): unlimited coins, everything free while it's on and locked again when it's off; lock everything again
 - Several children, each with name, birthday and colour; or bring them in from EveryCoo on the same phone
 - Photo cards per child
 - This week's play time per child: minutes, right and "not yet" answers, favourite game

@@ -16,6 +16,8 @@ import { Colouring, PICTURES } from './learn/Colouring.jsx';
 import { Tracing, SETS as TRACE_SETS } from './learn/Tracing.jsx';
 import { Racetrack } from './learn/Racetrack.jsx';
 import { Gadgets, LEVELS } from './learn/Gadgets.jsx';
+import { levelPrice, levelKey, owns } from '../lib/coins.js';
+import { askToBuy } from './DressUp.jsx';
 import { Robot, LEVELS as ROBOT_LEVELS } from './learn/Robot.jsx';
 import { SillyWords, CooHelp, PROBLEMS } from './learn/Words.jsx';
 import { Sledge } from './learn/Sledge.jsx';
@@ -364,7 +366,7 @@ function Game({ id, m, deckId, setDeck }) {
   if (id === 'trace') return <Tracing setId={deckId} />;
   if (id === 'race') return <Racetrack />;
   if (id === 'gadgets') return <Gadgets levelId={deckId} />;
-  const next = () => { const l = DECK_CHIPS[id]; const i = l.findIndex((d) => d.id === deckId); haptic('light'); setDeck(l[(i + 1) % l.length].id); };
+  const next = () => { const l = DECK_CHIPS[id]; const i = l.findIndex((d) => d.id === deckId); setDeck(l[(i + 1) % l.length].id); };
   if (id === 'robot') return <Robot levelId={deckId} onNext={next} />;
   if (id === 'silly') return <SillyWords />;
   if (id === 'help') return <CooHelp problemId={deckId} onNext={next} />;
@@ -407,17 +409,29 @@ function Player({ id }) {
     tell(ok ? 'Pinned 📌 Home, other apps and notifications are blocked until you close the game' : 'Not pinned. If your phone didn\'t ask, switch on App pinning in its Settings (search "pin"), then try again');
   };
   const chips = DECK_CHIPS[id];
+  useStore((s) => currentChild(s).owned); useStore((s) => s.settings.devUnlimited);   // redraw the locks when something is bought
+  const goDeck = (did) => {
+    haptic('light');
+    const i = chips.findIndex((d) => d.id === did), price = levelPrice(id, i);
+    if (!price) { setDeck(did); return; }
+    askToBuy(`level ${chips[i].icon}`, price, levelKey(id, did), () => setDeck(did));
+  };
   return (
     <div class="sr-full learn-full">
       <div class="sr-top">
         <KidClose onClose={closeGame} onHint={tell} what="the game" />
         <b class="sr-title"><Art name={`game-${g.id}`} emoji={g.icon} class="sr-title-ico" /> {g.label}</b>
-        {chips && <div class="lf-decks">{chips.map((d) => (
-          <button type="button" key={d.id} class={`lf-deck ${deckId === d.id ? 'on' : ''} ${/^[\w ]+$/.test(d.icon) ? 'txt' : ''}`} {...kidTap(() => { haptic('light'); setDeck(d.id); })} aria-label={d.label}><Art name={`deck-${id}-${d.id}`} emoji={d.icon} /></button>
-        ))}</div>}
+        {chips && <div class="lf-decks">{chips.map((d, i) => {
+          const price = levelPrice(id, i), locked = price > 0 && !owns(levelKey(id, d.id));
+          return (
+            <button type="button" key={d.id} class={`lf-deck ${deckId === d.id ? 'on' : ''} ${/^[\w ]+$/.test(d.icon) ? 'txt' : ''} ${locked ? 'locked' : ''}`} {...kidTap(() => goDeck(d.id))} aria-label={locked ? `${d.label}: ${price} coins` : d.label}>
+              {locked ? '🔒' : <Art name={`deck-${id}-${d.id}`} emoji={d.icon} />}{locked && <span class="lock-p">🪙{price}</span>}
+            </button>
+          );
+        })}</div>}
         {canPin && (pinOk || pinned) && <button type="button" class={`sr-btn ${pinned ? 'on' : ''}`} onClick={pin} aria-label={pinned ? 'Screen pinned' : 'Pin the screen'}>📌</button>}
       </div>
-      <div class="sr-stage lf-stage"><Game id={id} m={m} deckId={deckId} setDeck={setDeck} key={`${id}-${deckId}`} /></div>
+      <div class="sr-stage lf-stage"><Game id={id} m={m} deckId={deckId} setDeck={goDeck} key={`${id}-${deckId}`} /></div>
       {!NO_COO.includes(id) && <Coo roam={false} size="min(26vh, 20vw)" class="coo-game" />}
       {hint && <div class="sr-hint" role="status">{hint}</div>}
     </div>

@@ -8,6 +8,9 @@ import { applyLook } from '../lib/night.js';
 import { UpdateCard } from '../ui/UpdateCard.jsx';
 import { musicRefresh } from '../lib/music.js';
 import { canPin } from '../lib/bookView.js';
+import { give } from '../lib/coins.js';
+import { canUpdate } from '../lib/updater.js';
+import { isNative } from '../lib/native.js';
 
 export const SUPPORT_EMAIL = 'EveryCoo.app@gmail.com';
 const COLOURS = ['#e8937d', '#8fc3e6', '#9cc58a', '#f2c96b', '#c9a3d9', '#f0a868'];
@@ -83,6 +86,7 @@ export function Grownups({ go }) {
         ))}
         <div class="row gap"><Btn kind="secondary" class="grow" onClick={() => editChild(null)}>＋ Add a child</Btn><Btn kind="ghost" class="grow" onClick={fromEveryCoo}>From EveryCoo</Btn></div>
       </Card>
+      <CoinsCard />
       <PlayTime />
       <PhotoCards />
       <Card>
@@ -121,5 +125,35 @@ export function Grownups({ go }) {
         <a class="btn btn-ghost full" href={`mailto:${SUPPORT_EMAIL}?subject=Learn%20%26%20Play`}>Email us</a>
       </Card>
     </div>
+  );
+}
+
+/** Coins: what each child has, and giving or taking some (a reward for a chore, say). Chore rewards set in
+ *  EveryCoo arrive by themselves. The OG test build also has unlimited coins for testing. */
+function CoinsCard() {
+  const s = useStore();
+  const dev = canUpdate || !isNative;   // the OG build (and the browser preview), never the Play build
+  return (
+    <Card>
+      <h2>Coins 🪙</h2>
+      <p class="small">Children earn coins by learning (a coin a right answer, more for a level) and reading (5 for a book to the end),
+        up to 80 a day. They spend them on things for their picture and Coo, and on extra levels. Chore rewards from EveryCoo arrive here too.</p>
+      {s.children.length === 0 && <p class="small">Add a child first.</p>}
+      {s.children.map((c) => (
+        <div key={c.id} class="row gap coin-row">
+          <b class="grow">{c.name}: 🪙 {c.coins || 0}</b>
+          <button type="button" class="chip" onClick={() => give(c.id, -5)} aria-label={`Take 5 coins from ${c.name}`}>−5</button>
+          <button type="button" class="chip" onClick={() => give(c.id, 5)} aria-label={`Give ${c.name} 5 coins`}>+5</button>
+          <button type="button" class="chip" onClick={() => give(c.id, 20)} aria-label={`Give ${c.name} 20 coins`}>+20</button>
+        </div>
+      ))}
+      {dev && (
+        <div class="dev-box">
+          <h3>Developer (test build only)</h3>
+          <label class="switch-row"><span class="grow">Unlimited coins: everything free to unlock</span><input type="checkbox" checked={!!s.settings.devUnlimited} onChange={(e) => updateSettings({ devUnlimited: e.currentTarget.checked })} /></label>
+          <Btn kind="ghost" class="full" onClick={() => confirmDelete('Lock everything again for every child (coins are kept)?', () => { setState((st) => ({ children: st.children.map((c) => ({ ...c, owned: [] })) })); toast('Locked again'); }, 'Lock all')}>Lock everything again</Btn>
+        </div>
+      )}
+    </Card>
   );
 }

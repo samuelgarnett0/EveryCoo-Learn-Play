@@ -925,3 +925,69 @@ img.art.game-ico { width: clamp(40px, 8vmin, 72px); height: auto; }
 .sk-wrap:has(.sk-list) .sk-done { bottom: 84px; }
 .leave-ask { text-align: center; } .leave-q { font-size: 22px; font-weight: 900; margin: 4px 0 8px; }
 .leave-stay { font-size: 20px; padding: 16px; }
+
+/* ================= Coo's outfits ================= */
+.coo-breathe img, .coo-clip { filter: var(--coo-tint, none); }
+.coo-rainbow .coo-breathe img, .coo-rainbow .coo-clip { animation: wRainbow 6s linear infinite; }
+.coo-wear { position: absolute; inset: 0; pointer-events: none; z-index: 2; font-size: calc(var(--coo-h) * .2); line-height: 1; }
+.coo-wear > span, .coo-friend { position: absolute; translate: -50% -50%; display: grid; place-items: center; }
+.coo-wear .art, .coo-friend .art { width: 1em; height: 1em; }
+.cw-hat { left: 40.5%; top: 10%; font-size: 1.15em; rotate: -6deg; }
+.cw-face { left: 40%; top: 30%; font-size: .95em; }
+.cw-neck { left: 40%; top: 50%; font-size: .7em; }
+.cw-foot { top: 92%; font-size: .55em; } .cw-foot.l { left: 34%; scale: -1 1; } .cw-foot.r { left: 47%; }
+.coo-friend { left: 74%; top: 86%; font-size: calc(var(--coo-h) * .2); z-index: 2; animation: friendHop 2.6s ease-in-out infinite; }
+@keyframes friendHop { 0%, 70%, 100% { translate: -50% -50%; } 80% { translate: -50% -75%; } 90% { translate: -50% -50%; } }
+
+/* ================= third home card, coins ================= */
+.cat.t2 { background: var(--t4); box-shadow: 0 1.4vmin 0 color-mix(in srgb, var(--t4) 65%, #2f3a4a), 0 3vmin 5vmin rgba(40,50,70,.15); }
+.cats .cat { width: min(23vw, 42vh, 280px); }
+.cats .cat-label { font-size: min(4.6vw, 7vh, 42px); }
+.cats .cat-ico { font-size: min(10vw, 15vh, 100px); }
+.coin-count { display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; border-radius: 99px; background: rgba(255,250,240,.8); font-weight: 900; font-size: 18px; color: #6b4e14; white-space: nowrap; }
+.coin-count.big { font-size: 22px; padding: 8px 16px; }
+:root[data-theme='dark'] .coin-count { background: rgba(38,40,47,.8); color: #f2c96b; }
+.world-top .coin-count { margin-left: auto; }
+.coin-pops { position: fixed; top: calc(var(--safe-top) + 64px); right: 90px; z-index: 300; pointer-events: none; }
+.coin-pop { position: absolute; right: 0; font-weight: 900; font-size: 26px; color: #b8860b; text-shadow: 0 2px 0 #fffaf0; white-space: nowrap; animation: coinUp 1.6s ease-out forwards; }
+@keyframes coinUp { 0% { opacity: 0; translate: 0 20px; scale: .6; } 15% { opacity: 1; scale: 1.2; } 30% { scale: 1; } 100% { opacity: 0; translate: 0 -50px; } }
+.buy-ask { text-align: center; } .buy-big { font-size: 48px; font-weight: 900; margin: 0; } .buy-q { font-size: 22px; font-weight: 900; margin: 4px 0 12px; }
+.buy-yes, .buy-no { font-size: 34px; padding: 14px; }
+
+/* ================= dress up ================= */
+.dress { position: fixed; inset: 0; display: flex; flex-direction: column; background: linear-gradient(180deg, #d9e6ec, #f2ebdc); padding: calc(var(--safe-top) + 8px) max(12px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); }
+:root[data-theme='dark'] .dress { background: linear-gradient(180deg, #1d2330, #262b36); }
+.dress-top { display: flex; align-items: center; gap: 10px; }
+.dress-who { display: flex; gap: 8px; margin: 0 auto; }
+.dress-tab { display: flex; align-items: center; gap: 8px; padding: 6px 18px 6px 6px; border-radius: 99px; background: rgba(255,250,240,.6); font-size: 20px; }
+.dress-tab img { width: 52px; height: 40px; object-fit: contain; }
+.dress-tab.on { background: var(--accent); color: var(--accent-ink); box-shadow: 0 4px 0 rgba(0,0,0,.15); }
+.dress-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 12px; padding-top: 10px; }
+.dress-show { display: grid; place-items: center; min-height: 0; }
+.dress-face { width: min(42vw, 62vh, 360px); filter: drop-shadow(0 8px 16px rgba(40,50,70,.2)); animation: catIn .5s var(--spring); }
+.dress-coo.coo-stage { position: relative; }
+.dress-pick { display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+.dress-slots { display: flex; gap: 6px; flex-wrap: wrap; }
+.dress-slot { width: 52px; height: 52px; border-radius: 16px; background: rgba(255,250,240,.7); font-size: 28px; }
+.dress-slot.on { background: #f2c96b; box-shadow: 0 0 0 3px #d9705a; }
+.dress-grid { flex: 1; min-height: 0; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; align-content: start; padding: 4px; }
+.dress-opt { position: relative; aspect-ratio: 1; border-radius: 20px; background: #fffaf0; padding: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+:root[data-theme='dark'] .dress-opt { background: #2f3440; }
+.dress-opt svg { width: 100%; height: 100%; }
+.dress-opt.on { box-shadow: 0 0 0 4px #d9705a; }
+.dress-opt.locked > :not(.price) { opacity: .55; filter: grayscale(.5); }
+.dress-opt.sw { background: var(--sw); }
+.dress-opt .price { position: absolute; top: -6px; right: -6px; padding: 2px 7px; border-radius: 99px; background: #f2c96b; color: #5a4210; font-weight: 900; font-size: 13px; box-shadow: 0 2px 0 rgba(0,0,0,.15); }
+.coo-opt img { width: 90%; height: 70%; object-fit: contain; }
+.coo-opt .opt-emoji { font-size: 44px; line-height: 1; } .coo-opt .opt-emoji .art { width: 48px; height: 48px; }
+.coo-opt small { font-size: 12px; font-weight: 800; }
+.dress-colours { grid-column: 1 / -1; display: flex; gap: 8px; flex-wrap: wrap; }
+.dress-sw { width: 40px; height: 40px; border-radius: 50%; background: var(--sw); box-shadow: inset 0 0 0 3px rgba(255,255,255,.6); }
+.dress-sw.on { box-shadow: 0 0 0 4px #d9705a; }
+@media (max-aspect-ratio: 1/1) { .dress-body { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); } .dress-face { width: min(60vw, 30vh); } }
+/* locked levels */
+.lf-deck.locked { opacity: .7; } .lf-deck .lock-p { position: absolute; bottom: -7px; right: -6px; font-size: 11px; font-weight: 900; background: #f2c96b; color: #5a4210; border-radius: 99px; padding: 1px 5px; }
+.lf-deck { position: relative; }
+.coin-row { align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.dev-box { margin-top: 12px; padding: 10px 12px; border-radius: 14px; border: 2px dashed var(--line); }
+.dev-box h3 { margin: 0 0 6px; font-size: 15px; }

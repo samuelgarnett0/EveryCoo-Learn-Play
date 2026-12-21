@@ -6,10 +6,11 @@ import { useStore, setState } from '../lib/store.js';
 import { haptic } from '../lib/native.js';
 import { parentGate } from '../ui/ParentGate.jsx';
 import { sparkle } from './Home.jsx';
+import { Face } from '../ui/Face.jsx';
 
 export const Avatar = ({ child, size = 'var(--av)' }) => (
   <span class="avatar" style={{ '--kc': child.colour || AV_COLOURS[[...(child.name || '')].reduce((n, ch) => n + ch.charCodeAt(0), 0) % AV_COLOURS.length], width: size, height: size }} aria-hidden="true">
-    {child.avatar ? <img src={child.avatar} alt="" /> : <b>{(child.name || '?').slice(0, 1).toUpperCase()}</b>}
+    {child.look ? <Face look={child.look} /> : child.avatar ? <img src={child.avatar} alt="" /> : <b>{(child.name || '?').slice(0, 1).toUpperCase()}</b>}
   </span>
 );
 

@@ -11,7 +11,7 @@ import java.util.UUID;
  * PlayLogProvider (signature permission only). The contract is in docs/LINK.md – change both together.
  */
 public class PlayLogDb extends SQLiteOpenHelper {
-    public static final int VERSION = 2;
+    public static final int VERSION = 3;
     private static PlayLogDb instance;
 
     public static synchronized PlayLogDb get(Context c) {
@@ -32,6 +32,7 @@ public class PlayLogDb extends SQLiteOpenHelper {
         db.execSQL("CREATE TABLE answers (_id INTEGER PRIMARY KEY AUTOINCREMENT, session_id TEXT, child_id TEXT, game TEXT, at INTEGER,"
             + " item TEXT, correct INTEGER, answer_ms INTEGER)");
         db.execSQL("CREATE TABLE children (_id INTEGER PRIMARY KEY AUTOINCREMENT, child_id TEXT UNIQUE, name TEXT, birth TEXT, colour TEXT, linked INTEGER)");
+        coinTable(db);
         newDbId(db);
     }
 
@@ -43,6 +44,13 @@ public class PlayLogDb extends SQLiteOpenHelper {
             db.execSQL("ALTER TABLE sessions ADD COLUMN item_count INTEGER NOT NULL DEFAULT 0");
             db.execSQL("ALTER TABLE sessions ADD COLUMN finished INTEGER NOT NULL DEFAULT 0");
         }
+        if (oldV < 3) coinTable(db);
+    }
+
+    /** Coins sent by EveryCoo (chore rewards). grant_id makes sending the same reward twice harmless. */
+    static void coinTable(SQLiteDatabase db) {
+        db.execSQL("CREATE TABLE coin_grants (_id INTEGER PRIMARY KEY AUTOINCREMENT, grant_id TEXT UNIQUE NOT NULL, child_id TEXT NOT NULL,"
+            + " amount INTEGER NOT NULL, reason TEXT, at INTEGER, applied_at INTEGER)");
     }
 
     /** A fresh id whenever history is wiped, so EveryCoo knows to start reading again from the beginning. */

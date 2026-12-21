@@ -6,6 +6,9 @@
 - Coo video clips (branding/coo-animation-prompts.md): idle done; the rest as they arrive (scripts/video-to-clip.py)
 
 ## Then
+- Coins, next: EveryCoo's chore table sending rewards (contract in docs/LINK.md, /coins); a "where my coins
+  came from" list; drawn art for Coo's outfits and the Me picture (nanobanana); per-part Coo colours (scarf,
+  wings) once the art has separate layers; looking after Coo (feeding, bedtime) for coins
 - **Book ideas handed over from EveryCoo** (its Developer list; full prompts in EveryCoo's git history, commit c3b5dbb, src/lib/devIdeas.js):
   - Moving pictures in your own books: GIF, WebP, MP4 and Lottie pages, also inside a ZIP
   - New art for the built-in books: one Canva picture per page instead of blown-up emoji (WebP, about 1200 px)

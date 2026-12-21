@@ -19,7 +19,7 @@ test('manifest: AD_ID removed, provider signature-protected, no backup', () => {
 
 test('LINK.md matches the provider', () => {
   const doc = read('docs/LINK.md'), java = read('android/app/src/main/java/app/everycoo/learnplay/PlayLogProvider.java');
-  for (const col of ['seq', 'session_id', 'duration_ms', 'avg_answer_ms', 'answer_ms', 'db_id']) {
+  for (const col of ['seq', 'session_id', 'duration_ms', 'avg_answer_ms', 'answer_ms', 'db_id', 'grant_id', 'amount', 'applied_at']) {
     assert.ok(java.includes(`"${col}"`) || java.includes(`AS ${col}`), `provider has ${col}`);
     assert.ok(doc.includes(col), `LINK.md documents ${col}`);
   }

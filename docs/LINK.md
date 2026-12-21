@@ -67,7 +67,7 @@ One row.
 | column | type | meaning |
 |---|---|---|
 | `db_id` | text | Random id for this history. **It changes when the parent clears play history.** If it differs from the one you saved, delete what you imported from this device and start again from 0. |
-| `schema_version` | int | 2 (2 added `kind`, `item_count`, `finished` to sessions). Columns are only ever added, never renamed or removed. |
+| `schema_version` | int | 3 (2 added `kind`, `item_count`, `finished` to sessions; 3 added `/coins`). Columns are only ever added, never renamed or removed. |
 | `seq` | int | The highest `seq` given to a session so far. |
 | `last_answer_id` | int | The highest answer `_id` so far. |
 
@@ -161,6 +161,32 @@ permission (`android:readPermission="app.everycoo.permission.FAMILY_DATA"`, `exp
 | `colour` | text | `#rrggbb`, or null |
 
 Nothing else (no health or feeding data) should be exposed to Learn & Play.
+
+## EveryCoo → Learn & Play: coins for chores
+
+EveryCoo's chore table can reward a child with coins to spend in Learn & Play (on things for their picture,
+Coo's outfits and extra levels). EveryCoo **inserts** into Learn & Play's provider; this is the only thing it
+may write:
+
+`content://<learn & play package>.play/coins` (schema 3 and later; check `/meta` `schema_version` ≥ 3)
+
+| value | type | meaning |
+|---|---|---|
+| `grant_id` | text, required, ≤ 100 chars | unique per reward (e.g. EveryCoo's chore-completion id). Inserting the same `grant_id` again is ignored, so retrying is safe |
+| `child_id` | text, required | EveryCoo's child id (the `id` from `.family/children`), or Learn & Play's own child id |
+| `amount` | int, required | 1 to 500 |
+| `reason` | text, optional | shown to nobody yet; kept for a future "where coins came from" list (≤ 80 chars) |
+
+```java
+ContentValues v = new ContentValues();
+v.put("grant_id", completionId); v.put("child_id", childId); v.put("amount", 5); v.put("reason", "Tidied toys");
+getContentResolver().insert(Uri.parse("content://app.everycoo.learnplay.og.play/coins"), v);   // the OG build; Play: app.everycoo.learnplay.play
+```
+
+Learn & Play adds waiting rewards to the matching child when it opens or comes back to the front, then marks
+them added. A reward for a child Learn & Play doesn't have yet waits until that child is brought in from
+EveryCoo. A query of `/coins` lists the latest rewards with `applied_at` (null until added), so EveryCoo can
+show "waiting" or "added".
 
 ## Later
 

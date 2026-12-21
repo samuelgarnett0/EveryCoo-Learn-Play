@@ -1,6 +1,9 @@
 # Changelog
 
 ## 0.1.0 (not released yet)
+- Dress up: make your own picture ("Me") and dress Coo (colours, hats, glasses, neckwear, shoes, a friend)
+- Coins for learning and reading, to spend on Dress up and extra levels; grown-ups can give coins, and EveryCoo
+  can send chore rewards (docs/LINK.md, /coins); unlimited coins for testing in the OG build
 - Find Coo is properly hard by level 10: hundreds of things, fake Coos in other scarf colours, Coo partly
   hidden; zoom and a clue for when it's too hard
 - Back on the home screen asks before leaving the app; with Learn or Play open, Back goes back to the two choices

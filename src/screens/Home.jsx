@@ -5,6 +5,7 @@ import { useState, useEffect } from 'preact/hooks';
 import { toast } from '../ui/kit.jsx';
 import { onBack } from '../lib/nav.jsx';
 import { Avatar } from './Landing.jsx';
+import { CoinCount } from './DressUp.jsx';
 import { canPin, appPinned, setAppPinned } from '../lib/bookView.js';
 import { useStore, setState, currentChild, ageMonths, getState } from '../lib/store.js';
 import { GAMES, openLearnGame, photosOf } from './Learn.jsx';
@@ -21,6 +22,7 @@ export const CATEGORIES = [
     games: ['look', 'find', 'sounds', 'photos', 'feel', 'count', 'colours', 'findcoo', 'silly', 'opposites', 'order', 'spot', 'letters', 'trace', 'robot'] },
   { id: 'play', label: 'Play', icon: '🎨', mini: ['🖍️', '🏎️', '🔧'], tone: 't1', hello: "Let's play!",
     games: ['stories', 'colouring', 'pairs', 'rhymes', 'help', 'race', 'sledge', 'gadgets'] },
+  { id: 'dress', label: 'Dress up', icon: '👕', mini: ['🎩', '👓', '👟'], tone: 't2', hello: "Let's dress up!", page: 'dressup' },
 ];
 // the story books (moved from EveryCoo) open their own library page
 const STORIES_TILE = { id: 'stories', icon: '📚', label: 'Stories', from: 0 };
@@ -87,7 +89,7 @@ export function Home({ go, greet = 0 }) {
   useEffect(() => (cat ? onBack(() => { haptic('light'); setCat(null); }) : undefined), [cat]);   // Back: out of Learn/Play first
   const choose = (c, ev) => {
     haptic('medium'); sparkle(ev); say(c.hello); cooReact('tap');
-    setTimeout(() => setCat(c.id), 260);
+    setTimeout(() => (c.page ? go(c.page) : setCat(c.id)), 260);
   };
   const open = (x, ev) => {
     sparkle(ev);
@@ -110,6 +112,7 @@ export function Home({ go, greet = 0 }) {
             <Avatar child={kid} size="44px" /><b>{kid.name}</b>
           </button>
         )}
+        <CoinCount />
         {hasUpdate(upd) && <button type="button" class="update-pill" onClick={() => parentGate(() => go('grownups'), 'A new test build is ready')}>⬇ Update</button>}
         {canPin && (s.settings.pinHome !== false || pinned) && <button type="button" class={`round-btn pin-btn ${pinned ? 'on' : ''}`} onClick={togglePin} aria-label={pinned ? 'App pinned: unpin' : 'Pin the app'}>📌</button>}
         <button type="button" class="round-btn lock-btn" onClick={() => parentGate(() => go('grownups'), 'The grown-ups area')} aria-label="Grown-ups area">🔒</button>

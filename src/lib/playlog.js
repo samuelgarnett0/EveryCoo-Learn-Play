@@ -2,6 +2,9 @@
 // In the Android app every row is also written to the app's own database, which EveryCoo (signed with the
 // same key) can read through a protected ContentProvider – see docs/LINK.md. Nothing goes online.
 import { Capacitor, registerPlugin } from '@capacitor/core';
+import { getState } from './store.js';
+import { earn, give } from './coins.js';
+const LEVEL_GAMES = ['robot', 'gadgets', 'help', 'findcoo', 'spot', 'sledge'];   // a right answer here is a whole level
 import { uid } from './store.js';
 import { cooReact } from '../ui/Mascot.jsx';
 
@@ -35,12 +38,13 @@ export function logAnswer(item, correct, ms) {
   open.answers.push(a);
   if (a.correct) { open.correct++; open.answerMs += a.ms; } else open.wrong++;
   cooReact(a.correct ? 'right' : 'wrong');
+  if (a.correct) earn(LEVEL_GAMES.includes(open.game) ? 'level' : 'answer');   // coins for learning
   Native?.answer({ sessionId: open.id, childId: open.childId, game: open.game, ...a }).catch(() => {});
   save(false);
 }
 
 /** The book (or game) was finished. */
-export function sessionFinished() { if (open && !open.finished) { open.finished = true; save(); } }
+export function sessionFinished() { if (open && !open.finished) { open.finished = true; if (open.kind === 'story') earn('story'); save(); } }
 
 export function endSession() {
   if (!open) return;
@@ -94,4 +98,22 @@ export async function everycooChildren() {
 /** Keep the app's database's list of children up to date, for EveryCoo to match play history to its own. */
 export function syncChildren(children) {
   Native?.setChildren({ children: children.map((c) => ({ id: c.linked || c.id, name: c.name, birth: c.birth || null, colour: c.colour || null, linked: !!c.linked })) }).catch(() => {});
+}
+
+/** Chore rewards sent by EveryCoo (docs/LINK.md, /coins): add each to its child, then mark it added.
+ *  A reward for a child this app doesn't know yet waits until they're brought in from EveryCoo. */
+export async function applyCoinGrants() {
+  if (!Native) return 0;
+  try {
+    const { grants = [] } = await Native.coinGrants();
+    const kids = getState().children, done = [];
+    let total = 0;
+    for (const g of grants) {
+      const kid = kids.find((c) => c.linked === g.child_id || c.id === g.child_id);
+      if (!kid) continue;
+      give(kid.id, g.amount); done.push(g.grant_id); total += g.amount;
+    }
+    if (done.length) await Native.coinsApplied({ ids: done });
+    return total;
+  } catch { return 0; }
 }
