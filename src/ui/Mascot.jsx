@@ -17,6 +17,10 @@ const P = {
   crouch: 's4-crouch', jump: 's4-apex', tada: 's5-ta-da', bow: 's5-bow', scratch: 's3-scratch-head', listen: 's3-listening',
   yourTurn: 's3-your-turn', proud: 's3-proud', bounce: 's2-bounce',
 };
+// Video clips (branding/coo-animation-prompts.md) take over from the stand-in pictures as they arrive.
+// Clip names follow the prompt list; these say which clip plays for which action or reaction.
+const CLIP_FOR = { bigHop: 'jump-cheer', look: 'look-around', scratch: 'oops', yawn: 'yawn', walk: 'walk', draw: 'draw' };
+const REACTION_CLIP = { right: ['jump-cheer', 'well-done', 'clap'], wrong: ['oops', 'try-again'], tap: ['giggle'], done: ['spin', 'dance'], start: ['talk'] };
 const isNight = () => { const h = new Date().getHours(); return h >= 19 || h < 7; };
 const reduced = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -175,7 +179,7 @@ export function Coo({ roam = true, size = '200px', range = 0.5, greet = '', clas
   };
 
   // a clip for an action, when there is one, plays instead of the pose version
-  const doAction = (name) => async () => { if (!(await playClip(name))) await ACTIONS[name](); };
+  const doAction = (name) => async () => { if (!(await playClip(CLIP_FOR[name] || name))) await ACTIONS[name](); };
 
   // one thing at a time: start(fn) cancels the loop, does fn, then carries on pottering about
   const start = async (fn) => {
@@ -198,12 +202,14 @@ export function Coo({ roam = true, size = '200px', range = 0.5, greet = '', clas
         if (w.point) start(async () => { await face(w.point === 'left' ? -1 : 1); await setPose('point'); await sway(3, 2, 900); });
         return;
       }
-      const f = {
+      const clipFirst = (clip, fallback) => async () => { if (!(await playClip(clip))) await fallback(); };
+      const f0 = {
         right: async () => { burst(['⭐', '✨', '💛'], 5); await hop(20, pick(['cheer', 'yay'])); await setPose('wellDone'); await wait(700); },
         wrong: async () => { await setPose(pick(['scratch', 'listen'])); await sway(3, 2, 900); },
         done: ACTIONS.spin, start: async () => { await setPose('yourTurn'); await wait(1200); },
         tap: async () => { burst(['💛', '⭐', '✨'], 6); await hop(16, 'giggle'); await setPose('giggle'); await sway(3, 4, 800); },
       }[w];
+      const f = f0 && REACTION_CLIP[w] ? clipFirst(pick(REACTION_CLIP[w]), f0) : f0;
       if (f) start(f);
     };
     listeners.add(react);

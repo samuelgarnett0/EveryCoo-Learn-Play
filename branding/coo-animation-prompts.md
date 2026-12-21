@@ -92,6 +92,12 @@ as many in-between drawings. Clips that aren't slowed down are played at 1.4×.
 
 Loops: for the clips marked "loops", it helps to add *"The last frame matches the first frame, for a seamless loop."*
 
+## Where each clip plays
+
+Every clip replaces a stand-in picture as soon as it's converted. Most play as Coo's occasional actions on the home
+screen; these also answer the child: **giggle** when Coo is tapped, **jump-cheer**, **well-done** or **clap** for a right
+answer, **oops** or **try-again** for a "not yet", **spin** or **dance** when a game is finished, **talk** when a game starts.
+
 ## Priority
 
 If you only make some, these matter most: **idle, blink, wave, walk, hop, jump-cheer, giggle, oops,
