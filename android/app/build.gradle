@@ -64,10 +64,14 @@ android {
     }
     buildFeatures { buildConfig = true; resValues = true }
     buildTypes {
+        // The shared-data permission is named per signing key: Android refuses to install an app that declares a
+        // permission another installed app declares under a different key, so test builds and Play builds differ.
         debug {
+            manifestPlaceholders = [familyPerm: 'app.everycoo.permission.FAMILY_DATA_SIDELOAD']
             if (System.getenv('SIDELOAD_KEYSTORE_FILE')) signingConfig signingConfigs.sideload
         }
         release {
+            manifestPlaceholders = [familyPerm: 'app.everycoo.permission.FAMILY_DATA']
             if (System.getenv('UPLOAD_KEYSTORE_FILE')) signingConfig signingConfigs.upload
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'

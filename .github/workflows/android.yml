@@ -100,12 +100,12 @@ jobs:
             PERMS=$($AAPT2 dump permissions $f | sed -n "s/^uses-permission: name='\([^']*\)'.*/\1/p" | sort)
             echo "$f permissions:"; echo "$PERMS"
             # the only permissions this app may ever ask for; the personal OG build may also install its own updates
-            ALLOWED='^(android\.permission\.INTERNET|android\.permission\.VIBRATE|app\.everycoo\.permission\.FAMILY_DATA|app\.everycoo\.learnplay(\.og)?\.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION)$'
+            ALLOWED='^(android\.permission\.INTERNET|android\.permission\.VIBRATE|app\.everycoo\.permission\.FAMILY_DATA(_SIDELOAD)?|app\.everycoo\.learnplay(\.og)?\.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION)$'
             if [ "$f" = "learn-play-og.apk" ]; then ALLOWED="${ALLOWED%)\$}|android\.permission\.REQUEST_INSTALL_PACKAGES)\$"; fi
             if echo "$PERMS" | grep -vE "$ALLOWED" | grep .; then echo "::error::$f asks for a permission that isn't allowed (above)"; exit 1; fi
             MAN=$($AAPT2 dump xmltree --file AndroidManifest.xml $f)
             # the shared-data permission must be signature level (protectionLevel 0x2)
-            if ! echo "$MAN" | grep -A4 'FAMILY_DATA"' | grep -q 'protectionLevel.*=0x0*2$'; then echo "::error::FAMILY_DATA isn't signature-protected"; exit 1; fi
+            if ! echo "$MAN" | grep -A4 -E 'FAMILY_DATA(_SIDELOAD)?"' | grep -q 'protectionLevel.*=0x0*2$'; then echo "::error::FAMILY_DATA isn't signature-protected"; exit 1; fi
             if ! echo "$MAN" | grep -A6 'PlayLogProvider' | grep -q 'readPermission.*FAMILY_DATA'; then echo "::error::the play-history provider isn't protected"; exit 1; fi
             if echo "$MAN" | grep -q 'allowBackup.*=0xffffffff'; then echo "::error::cloud backup is on"; exit 1; fi
             if echo "$MAN" | grep -qE 'android\.permission\.DUMP|AD_ID'; then echo "::error::$f mentions DUMP or AD_ID"; exit 1; fi

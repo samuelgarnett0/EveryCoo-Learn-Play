@@ -10,13 +10,30 @@ There is no network in any of this: both directions are Android `ContentProvider
 ## The permission
 
 ```xml
-<permission android:name="app.everycoo.permission.FAMILY_DATA" android:protectionLevel="signature"
+<permission android:name="${familyPerm}" android:protectionLevel="signature"
     android:label="Share children and play history between EveryCoo apps" />
-<uses-permission android:name="app.everycoo.permission.FAMILY_DATA" />
+<uses-permission android:name="${familyPerm}" />
+<!-- and android:readPermission="${familyPerm}" on the provider -->
 ```
 
+with, in `build.gradle`:
+
+```groovy
+buildTypes {
+    debug   { manifestPlaceholders = [familyPerm: 'app.everycoo.permission.FAMILY_DATA_SIDELOAD'] }
+    release { manifestPlaceholders = [familyPerm: 'app.everycoo.permission.FAMILY_DATA'] }
+}
+```
+
+| build | signed with | permission name |
+|---|---|---|
+| debug (the APKs installed by hand, OG and Play preview) | the sideload key | `app.everycoo.permission.FAMILY_DATA_SIDELOAD` |
+| release (Google Play) | upload key, then Play app signing | `app.everycoo.permission.FAMILY_DATA` |
+
 **Both apps declare it**, word for word, so it doesn't matter which is installed first. Android grants it only
-when the apps are signed with the same certificate.
+when the apps are signed with the same certificate. The name differs per build because Android refuses to install
+an app that declares a permission another installed app already declares under a different signing key
+("duplicate permission"), and a tester may have hand-installed and Play builds of both apps on one phone.
 
 ### Signing: the part that has to be right
 
@@ -38,7 +55,8 @@ Learn & Play's manifest has `<queries>` for `app.eyebaby.tracker` and `app.eyeba
 
 Authority: **`app.everycoo.learnplay.play`** for the Google Play app, **`app.everycoo.learnplay.og.play`** for
 the personal OG build (same contract). EveryCoo should read whichever is installed (both, if both are).
-Read only; `insert`/`update`/`delete` throw.
+Read only; `insert`/`update`/`delete` throw. EveryCoo's OG build tries the OG app first, its store build the Play app
+first, and uses whichever answers.
 Every query ignores `selection`, `selectionArgs` and `sortOrder`: paging uses the query parameters below only.
 `limit` is 1 to 500, default 200.
 

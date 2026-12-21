@@ -9,7 +9,10 @@ test('manifest: AD_ID removed, provider signature-protected, no backup', () => {
   const m = read('android/app/src/main/AndroidManifest.xml');
   assert.match(m, /com\.google\.android\.gms\.permission\.AD_ID" tools:node="remove"/);
   assert.match(m, /android:protectionLevel="signature"/);
-  assert.match(m, /android:readPermission="app\.everycoo\.permission\.FAMILY_DATA"/);
+  assert.match(m, /android:readPermission="\$\{familyPerm\}"/);
+  const g = read('android/app/build.gradle');
+  assert.match(g, /familyPerm: 'app\.everycoo\.permission\.FAMILY_DATA_SIDELOAD'/);
+  assert.match(g, /familyPerm: 'app\.everycoo\.permission\.FAMILY_DATA'\]/);
   assert.match(m, /android:allowBackup="false"/);
   assert.match(m, /TTS_SERVICE/);
 });

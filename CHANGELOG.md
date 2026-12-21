@@ -1,6 +1,8 @@
 # Changelog
 
 ## 0.1.0 (not released yet)
+- The shared-data permission is named per signing key (test builds: FAMILY_DATA_SIDELOAD, Play: FAMILY_DATA), so
+  hand-installed and Play builds of both apps can sit on one phone without a "duplicate permission" install error
 - Coo's idle is a seamless 17-second loop with his eyes open: a clean stretch played forwards and backwards (no
   join to see), blinking about every 6–8 seconds instead of shutting his eyes half the time; no head turns
 - Tapping Coo plays one of his own chirps (only real chirps now: the video's tune is separated out)

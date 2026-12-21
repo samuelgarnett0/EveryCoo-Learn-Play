@@ -4,12 +4,13 @@
 
     <!-- Sharing with EveryCoo on the same device. Signature level: only apps signed with the same key
          (EveryCoo, and this app) are granted it. Both apps declare it, so either can be installed first.
-         See docs/LINK.md. -->
+         The name depends on the build (FAMILY_DATA_SIDELOAD for test builds, FAMILY_DATA for Play), so builds
+         signed with different keys can sit on one phone. See docs/LINK.md. -->
     <permission
-        android:name="app.everycoo.permission.FAMILY_DATA"
+        android:name="${familyPerm}"
         android:label="Share children and play history between EveryCoo apps"
         android:protectionLevel="signature" />
-    <uses-permission android:name="app.everycoo.permission.FAMILY_DATA" />
+    <uses-permission android:name="${familyPerm}" />
 
     <!-- The web view loads the app's own files only (see the Content-Security-Policy in index.html); nothing goes online -->
     <uses-permission android:name="android.permission.INTERNET" />
@@ -69,7 +70,7 @@
             android:name=".PlayLogProvider"
             android:authorities="${applicationId}.play"
             android:exported="true"
-            android:readPermission="app.everycoo.permission.FAMILY_DATA"
-            android:writePermission="app.everycoo.permission.FAMILY_DATA" />
+            android:readPermission="${familyPerm}"
+            android:writePermission="${familyPerm}" />
     </application>
 </manifest>
