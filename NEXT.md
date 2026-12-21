@@ -6,6 +6,8 @@
 - Coo video clips (branding/coo-animation-prompts.md): idle done; the rest as they arrive (scripts/video-to-clip.py)
 
 ## Then
+- New games, first versions (polish later): Find Coo / Spot them all pictures drawn properly (Gemini scenes
+  instead of emoji), more Coo needs help! problems, Sledge ride with saved tracks, Robot route with loops
 - Children's own avatars (made in the app, shown on "Who's playing?")
 - Looking after Coo: feeding, washing, bedtime, a little home (later)
 - **One-off unlock** (decided): some games free, the rest unlocked once with Google Play Billing, in the Play

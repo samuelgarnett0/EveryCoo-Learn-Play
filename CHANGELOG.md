@@ -1,6 +1,9 @@
 # Changelog
 
 ## 0.1.0 (not released yet)
+- Six new games: Find Coo, Spot them all, Silly words, Coo needs help!, Robot route, Sledge ride
+- Pin the whole app from the home screen (📌) so children can wander anywhere in it but not out of it;
+  Grown-ups → Screen pinning turns the home 📌 and each game's 📌 on or off
 - "Who's playing?" when the app opens: children come in from EveryCoo by themselves; one child goes straight in.
   A big "Hello, Ava!" across the sky (said by the narrator) while Coo hops, waves and walks to his hill.
   The child's picture on the home screen switches child

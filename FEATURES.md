@@ -20,8 +20,24 @@ EveryCoo: Learn & Play: calm, ad-free learning and play for children aged about 
   Counting, Matching pairs, Colours & shapes, Opposites, What comes next?, Letters & sounds, Colouring,
   Build & race (draw a road, race it), Trace it (numbers and letters), Gadget workshop (build a machine of
   wheels and sticks to push the ball home; 5 levels and free play, each level tested to be solvable)
+- **New games**
+  - **Find Coo**: Coo hides in a busy picture (park, beach, farm, town, under the sea, space); 10 levels, each
+    busier, Coo smaller, and from level 3 other birds to fool you
+  - **Spot them all**: eight things to find in one big picture, ticked off along the bottom; 10 levels
+  - **Silly words**: pick a thing and any describing or doing words, and it acts them out ("a lazy, hungry,
+    big tiger" lies down, chomps, and is huge); 36 things, 23 words, up to 5 at once
+  - **Coo needs help!**: 9 little problems (kite up a tree, too dark, a bonfire, rain, a river, a melting lolly,
+    a hungry duck, a rock in the way, lonely Coo); make a thing, with words, and see if it helps: a ladder or
+    a giraffe gets the kite, and so does a *flying* pig. A hint after two tries
+  - **Robot route**: put arrows in a row and the robot follows them to the flag; 12 levels adding jumps over
+    rocks, a key for a door, and ×2/×3 repeats with fewer slots (every level tested to be solvable)
+  - **Sledge ride**: draw hills and ramps (and speedy rocket lines), press Go, and the sledge slides down them
+    with real physics, collecting stars; the world is two screens wide
 - To close a game: hold ✕ and, still holding, tap the second ✕ on the other side
-- Child lock while playing (system bars hidden, back gesture blocked at the edges) and optional screen pinning
+- Child lock while playing (system bars hidden, back gesture blocked at the edges)
+- Screen pinning: 📌 on the home screen pins the whole app, so children can explore anywhere but not leave it
+  (unpinning needs the grown-ups check); or 📌 inside a game pins just that game. Grown-ups choose whether the
+  home 📌 shows, and which games have a 📌
 
 - **Stories** (Play → Stories): picture books starring Coo, tap-and-play books, your own books made in Canva,
   and books that read themselves in a grown-up's recorded voice

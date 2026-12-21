@@ -79,6 +79,7 @@ Begin with Part 1 now.
 | 16–17 | game tiles: 🙆 🧵 🃏 🎴 📷 🎵 🔎 🔊 🔢 · ➡️ 🔤 ↔️ 🎨 ⭐ |
 | 18 | 🖍️ 🪣 🏎️ (three cars) 🏁 🔧 and the Gadget workshop's wheel, stick and ball |
 | 19–20 | the plain game backgrounds |
+| later | new games: tiles 🔍 👀 🐯 🪄 🤖 🛷; Silly words / Coo needs help things (art name `thing-<id>`, ids in src/screens/learn/words.js: tiger, giraffe, dragon, ladder, umbrella, torch, bucket, snowman…) and words (`word-<id>`: big, giant, tiny, flying, lazy, hungry, rainbow…); robot 🤖 🌳 🪨 🔑 🚪 🏁; a sledge 🛷 |
 
 ## More Coo frames (optional)
 

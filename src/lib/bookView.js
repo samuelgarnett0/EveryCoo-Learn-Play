@@ -42,4 +42,10 @@ export async function setPinned(on) {
   } catch { /* not allowed on this phone */ }
   return false;
 }
+/** Pinned from the home screen: the whole app stays pinned, closing a game or book doesn't unpin it. */
+let appPin = false;
+export const appPinned = () => appPin;
+export async function setAppPinned(on) { appPin = on ? await setPinned(true) : (await setPinned(false), false); return appPin; }
+/** Closing a game or book: unpin only if the pin was theirs, not the whole app's. */
+export function releasePin() { if (!appPin) setPinned(false); }
 export async function isPinned() { if (!Screen) return false; try { return (await Screen.pinned()).pinned; } catch { return false; } }

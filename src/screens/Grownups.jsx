@@ -7,6 +7,7 @@ import { PhotoCards, GAMES } from './Learn.jsx';
 import { applyLook } from '../lib/night.js';
 import { UpdateCard } from '../ui/UpdateCard.jsx';
 import { musicRefresh } from '../lib/music.js';
+import { canPin } from '../lib/bookView.js';
 
 export const SUPPORT_EMAIL = 'EveryCoo.app@gmail.com';
 const COLOURS = ['#e8937d', '#8fc3e6', '#9cc58a', '#f2c96b', '#c9a3d9', '#f0a868'];
@@ -94,6 +95,18 @@ export function Grownups({ go }) {
         </Field>
         <Field label="Look">
           <div class="seg">{[['system', 'Like the phone'], ['light', 'Light'], ['dark', 'Dark']].map(([v, l]) => <button type="button" key={v} class={s.settings.theme === v ? 'on' : ''} onClick={() => set({ theme: v })}>{l}</button>)}</div>
+        </Field>
+      </Card>
+      <Card>
+        <h2>Screen pinning 📌</h2>
+        <p class="small">Pinning keeps a child in the app: home, other apps and notifications are blocked until a grown-up unpins.
+          {canPin ? '' : ' (Only in the Android app.)'} Pin the whole app from the home screen so they can explore anywhere, or pin one game at a time.</p>
+        <label class="switch-row"><span class="grow">📌 on the home screen (pins the whole app)</span><input type="checkbox" checked={s.settings.pinHome !== false} onChange={(e) => set({ pinHome: e.currentTarget.checked })} /></label>
+        <Field label="📌 inside these games">
+          <div class="pin-games">{[...GAMES, { id: 'stories', icon: '📚', label: 'Stories' }].map((g) => {
+            const on = !(s.settings.pinOff || []).includes(g.id);
+            return <button type="button" key={g.id} class={`chip ${on ? 'on' : ''}`} aria-pressed={on} onClick={() => set({ pinOff: on ? [...(s.settings.pinOff || []), g.id] : (s.settings.pinOff || []).filter((x) => x !== g.id) })}>{g.icon} {g.label}</button>;
+          })}</div>
         </Field>
       </Card>
       <Card>

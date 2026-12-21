@@ -16,9 +16,13 @@ import { Colouring, PICTURES } from './learn/Colouring.jsx';
 import { Tracing, SETS as TRACE_SETS } from './learn/Tracing.jsx';
 import { Racetrack } from './learn/Racetrack.jsx';
 import { Gadgets, LEVELS } from './learn/Gadgets.jsx';
+import { Robot, LEVELS as ROBOT_LEVELS } from './learn/Robot.jsx';
+import { SillyWords, CooHelp, PROBLEMS } from './learn/Words.jsx';
+import { Sledge } from './learn/Sledge.jsx';
+import { Seek, LEVELS as SEEK_LEVELS } from './learn/Seek.jsx';
 import { createPortal } from 'preact/compat';
 import { kidTap, KidClose } from '../ui/kidSafe.jsx';
-import { setBookView, setChildLock, setPinned, canPin } from '../lib/bookView.js';
+import { setBookView, setChildLock, setPinned, canPin, releasePin, appPinned } from '../lib/bookView.js';
 
 // ---------- picture packs: [picture, word, sound it makes] ----------
 export const DECKS = [
@@ -74,9 +78,15 @@ const GAMES = [
   { id: 'race', icon: '🏎️', label: 'Build & race', from: 30, desc: 'Draw a road with a finger, then race it' },
   { id: 'trace', icon: '✍️', label: 'Trace it', from: 36, desc: 'Follow the star to write numbers and letters' },
   { id: 'gadgets', icon: '🔧', label: 'Gadget workshop', from: 42, desc: 'Build a machine of wheels and sticks to get the ball home' },
+  { id: 'findcoo', icon: '🔍', label: 'Find Coo', from: 24, desc: 'Coo is hiding in a busy picture; each one is trickier' },
+  { id: 'spot', icon: '👀', label: 'Spot them all', from: 30, desc: 'Eight things to find in one big picture' },
+  { id: 'silly', icon: '🐯', label: 'Silly words', from: 24, desc: 'Pick a thing and some words: a lazy, hungry tiger!' },
+  { id: 'help', icon: '🪄', label: 'Coo needs help!', from: 30, desc: 'Make something to solve the problem: a flying pig?' },
+  { id: 'robot', icon: '🤖', label: 'Robot route', from: 36, desc: 'Put arrows in a row to get the robot to the flag' },
+  { id: 'sledge', icon: '🛷', label: 'Sledge ride', from: 30, desc: 'Draw hills and ramps, then watch the sledge go' },
 ];
 // drawing and building games: Coo stays out of the way of little fingers
-const NO_COO = ['rhymes', 'colouring', 'race', 'trace', 'gadgets'];
+const NO_COO = ['rhymes', 'colouring', 'race', 'trace', 'gadgets', 'findcoo', 'spot', 'silly', 'help', 'robot', 'sledge'];
 
 const shuffle = (a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 const sayCard = (c) => say(c.letter ? `${c[2].split(' ')[1]}. ${c[1]}` : c[2] ? `${c[1]}. ${c[2]}` : c[1]);
@@ -319,10 +329,14 @@ export function PhotoCards() {
 
 // ---------- the page ----------
 const DECK_CHIPS = { look: DECKS, find: DECKS, colours: DECKS.filter((d) => d.id === 'colours' || d.id === 'shapes'), photos: [{ id: 'look', icon: '🎴', label: 'Look & say' }, { id: 'find', icon: '🔎', label: 'Find it' }],
-  colouring: PICTURES, trace: TRACE_SETS, gadgets: LEVELS.map((l) => ({ id: String(l.id), icon: l.goal ? String(l.id) : '⭐', label: l.name })) };
-const FIRST_DECK = { look: 'animals', find: 'animals', colours: 'colours', photos: 'look', colouring: 'fish', trace: 'num', gadgets: '1' };
+  colouring: PICTURES, trace: TRACE_SETS, gadgets: LEVELS.map((l) => ({ id: String(l.id), icon: l.goal ? String(l.id) : '⭐', label: l.name })),
+  robot: ROBOT_LEVELS.map((l) => ({ id: String(l.id), icon: String(l.id), label: l.name })),
+  help: PROBLEMS.map((q) => ({ id: q.id, icon: q.icon, label: q.ask })),
+  findcoo: SEEK_LEVELS.map((l) => ({ id: String(l.id), icon: String(l.id), label: l.theme.name })),
+  spot: SEEK_LEVELS.map((l) => ({ id: String(l.id), icon: String(l.id), label: l.theme.name })) };
+const FIRST_DECK = { look: 'animals', find: 'animals', colours: 'colours', photos: 'look', colouring: 'fish', trace: 'num', gadgets: '1', robot: '1', help: 'kite', findcoo: '1', spot: '1' };
 
-function Game({ id, m, deckId }) {
+function Game({ id, m, deckId, setDeck }) {
   const choices = choicesFor(m);
   const word = (t) => ({ say: `Where's the ${t[1]}?`, show: <>Where's the <b>{t[1]}</b>?</> });
   if (id === 'look' || id === 'find') {
@@ -350,6 +364,12 @@ function Game({ id, m, deckId }) {
   if (id === 'trace') return <Tracing setId={deckId} />;
   if (id === 'race') return <Racetrack />;
   if (id === 'gadgets') return <Gadgets levelId={deckId} />;
+  const next = () => { const l = DECK_CHIPS[id]; const i = l.findIndex((d) => d.id === deckId); haptic('light'); setDeck(l[(i + 1) % l.length].id); };
+  if (id === 'robot') return <Robot levelId={deckId} onNext={next} />;
+  if (id === 'silly') return <SillyWords />;
+  if (id === 'help') return <CooHelp problemId={deckId} onNext={next} />;
+  if (id === 'sledge') return <Sledge />;
+  if (id === 'findcoo' || id === 'spot') return <Seek mode={id === 'findcoo' ? 'coo' : 'spot'} levelId={deckId} onNext={next} />;
   return null;
 }
 
@@ -358,7 +378,7 @@ let current = null;
 const subs = new Set();
 const setCurrent = (v) => { current = v; subs.forEach((f) => f(v)); };
 export function openLearnGame(id) { haptic('light'); setCurrent({ id, key: Date.now() }); }
-const closeGame = () => { setPinned(false); endSession(); setCurrent(null); };
+const closeGame = () => { releasePin(); endSession(); setCurrent(null); };
 
 export function LearnHost() {
   const [g, setG] = useState(current);
@@ -377,9 +397,10 @@ function Player({ id }) {
   const tell = (h) => { setHint(h); clearTimeout(hintT.current); hintT.current = setTimeout(() => setHint(''), 3200); };
   useEffect(() => { setBookView(true); setChildLock(true); return () => { setBookView(false); setChildLock(false); clearTimeout(hintT.current); }; }, []);
   useEffect(() => onBack(() => tell('Hold ✕ and, still holding, tap the ✕ on the other side to close the game')), []);
-  const [pinned, setPin] = useState(false);
+  const [pinned, setPin] = useState(appPinned());
+  const pinOk = useStore((s) => !(s.settings.pinOff || []).includes(id));
   const pin = async () => {
-    if (pinned) { tell('Pinned 📌 Close the game with ✕ to unpin'); return; }
+    if (pinned) { tell(appPinned() ? 'The whole app is pinned 📌 Unpin it from the home screen' : 'Pinned 📌 Close the game with ✕ to unpin'); return; }
     haptic('light'); tell('Tap Pin or Start if your phone asks');
     const ok = await setPinned(true);
     setPin(ok);
@@ -394,9 +415,9 @@ function Player({ id }) {
         {chips && <div class="lf-decks">{chips.map((d) => (
           <button type="button" key={d.id} class={`lf-deck ${deckId === d.id ? 'on' : ''} ${/^[\w ]+$/.test(d.icon) ? 'txt' : ''}`} {...kidTap(() => { haptic('light'); setDeck(d.id); })} aria-label={d.label}><Art name={`deck-${id}-${d.id}`} emoji={d.icon} /></button>
         ))}</div>}
-        {canPin && <button type="button" class={`sr-btn ${pinned ? 'on' : ''}`} onClick={pin} aria-label={pinned ? 'Screen pinned' : 'Pin the screen'}>📌</button>}
+        {canPin && (pinOk || pinned) && <button type="button" class={`sr-btn ${pinned ? 'on' : ''}`} onClick={pin} aria-label={pinned ? 'Screen pinned' : 'Pin the screen'}>📌</button>}
       </div>
-      <div class="sr-stage lf-stage"><Game id={id} m={m} deckId={deckId} key={`${id}-${deckId}`} /></div>
+      <div class="sr-stage lf-stage"><Game id={id} m={m} deckId={deckId} setDeck={setDeck} key={`${id}-${deckId}`} /></div>
       {!NO_COO.includes(id) && <Coo roam={false} size="min(26vh, 20vw)" class="coo-game" />}
       {hint && <div class="sr-hint" role="status">{hint}</div>}
     </div>

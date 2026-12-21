@@ -2,7 +2,9 @@
 // with Coo on his hill at the bottom left. Two big choices – Learn and Play – then a few big tiles for that
 // choice, the ones for the child's age first. Everything squishes, bounces and answers a tap.
 import { useState, useEffect } from 'preact/hooks';
+import { toast } from '../ui/kit.jsx';
 import { Avatar } from './Landing.jsx';
+import { canPin, appPinned, setAppPinned } from '../lib/bookView.js';
 import { useStore, setState, currentChild, ageMonths, getState } from '../lib/store.js';
 import { GAMES, openLearnGame, photosOf } from './Learn.jsx';
 import { parentGate } from '../ui/ParentGate.jsx';
@@ -15,9 +17,9 @@ import { useUpdate, hasUpdate } from '../lib/updater.js';
 
 export const CATEGORIES = [
   { id: 'learn', label: 'Learn', icon: '🔤', mini: ['🐶', '🔢', '🍎'], tone: 't0', hello: "Let's learn!",
-    games: ['look', 'find', 'sounds', 'photos', 'feel', 'count', 'colours', 'opposites', 'order', 'letters', 'trace'] },
+    games: ['look', 'find', 'sounds', 'photos', 'feel', 'count', 'colours', 'findcoo', 'silly', 'opposites', 'order', 'spot', 'letters', 'trace', 'robot'] },
   { id: 'play', label: 'Play', icon: '🎨', mini: ['🖍️', '🏎️', '🔧'], tone: 't1', hello: "Let's play!",
-    games: ['stories', 'colouring', 'pairs', 'rhymes', 'race', 'gadgets'] },
+    games: ['stories', 'colouring', 'pairs', 'rhymes', 'help', 'race', 'sledge', 'gadgets'] },
 ];
 // the story books (moved from EveryCoo) open their own library page
 const STORIES_TILE = { id: 'stories', icon: '📚', label: 'Stories', from: 0 };
@@ -71,6 +73,13 @@ export function Home({ go, greet = 0 }) {
   const [hello, setHello] = useState(fresh);
   useEffect(() => { if (!hello) return undefined; const t = setTimeout(() => setHello(false), 5200); return () => clearTimeout(t); }, []);
   const [more, setMore] = useState(false);
+  const [pinned, setPin] = useState(appPinned());
+  const togglePin = () => {
+    haptic('light');
+    if (pinned) { parentGate(async () => { await setAppPinned(false); setPin(false); toast('Unpinned'); }, 'Unpin the app'); return; }
+    toast('Tap Pin or Start if your phone asks');
+    setAppPinned(true).then((ok) => { setPin(ok); toast(ok ? 'Pinned 📌 Children can explore the whole app, but can\'t leave it' : 'Not pinned. Switch on App pinning in the phone\'s Settings (search "pin"), then try again'); });
+  };
   const upd = useUpdate();
   useEffect(() => { musicOnHome(true); return () => musicOnHome(false); }, []);
   useEffect(() => { setMore(false); }, [cat]);
@@ -100,6 +109,7 @@ export function Home({ go, greet = 0 }) {
           </button>
         )}
         {hasUpdate(upd) && <button type="button" class="update-pill" onClick={() => parentGate(() => go('grownups'), 'A new test build is ready')}>⬇ Update</button>}
+        {canPin && (s.settings.pinHome !== false || pinned) && <button type="button" class={`round-btn pin-btn ${pinned ? 'on' : ''}`} onClick={togglePin} aria-label={pinned ? 'App pinned: unpin' : 'Pin the app'}>📌</button>}
         <button type="button" class="round-btn lock-btn" onClick={() => parentGate(() => go('grownups'), 'The grown-ups area')} aria-label="Grown-ups area">🔒</button>
       </header>
 

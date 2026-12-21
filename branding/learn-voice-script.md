@@ -313,3 +313,39 @@ W
 X
 Y
 Z
+
+## Batch 9: new games (Find Coo, Spot them all, Silly words, Coo needs help!, Robot route, Sledge ride)
+Until these are recorded the phone's voice says them.
+
+Where's Coo?
+Can you find all eight things?
+You found Coo! Peekaboo!
+That bird isn't Coo! Look for his scarf
+Found it!
+You found them all! Brilliant!
+Pick a thing, then pick words to change it!
+Make it!
+Hmm, that didn't help.
+Try something else!
+Coo's kite is stuck up the tree! What could get it down?
+It's too dark for Coo to see! What could help?
+Oh no, the bonfire is too big! What could put it out?
+It's raining on Coo! What could keep him dry?
+Coo wants to cross the river. What could help?
+It's so hot, Coo's ice lolly is melting! What could cool it down?
+The duck is hungry! What could it eat?
+A big rock is in Coo's way! What could move it?
+Coo is lonely. Who could play with him?
+Help the robot get to the flag! Put arrows in a row, then press Go
+up · down · left · right · jump · two times · three times
+Got the key!
+Hooray! The robot made it!
+Bump! Try a different way
+Not there yet. Add some more
+Draw a hill from the flag, then press Go!
+One star! · Two stars! · Three stars! · All four stars!
+Whoops! Off the edge. Draw some more!
+The sledge stopped. Draw a steeper hill!
+
+Describing words, each on its own: big, giant, tiny, flying, jumping, fast, swimming, lazy, spinning, upside-down,
+dancing, happy, sad, grumpy, sleepy, hungry, noisy, rainbow, glowing, frozen, see-through, rainy, strong, and, a, an

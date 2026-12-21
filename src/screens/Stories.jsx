@@ -15,7 +15,7 @@ import { STORIES, AGE_BANDS, storiesFor, bandStories, ageText } from '../lib/sto
 import { useMediaUrl, mediaUrl } from '../lib/media.js';
 import { onBack } from '../lib/nav.js';
 import { BookSpread, BookPage, wantsSpread, spreadOf, firstOf } from '../ui/BookSpread.jsx';
-import { setBookView, setChildLock, setPinned, canPin } from '../lib/bookView.js';
+import { setBookView, setChildLock, setPinned, canPin, releasePin, appPinned } from '../lib/bookView.js';
 import { kidTap, KidClose } from '../ui/kidSafe.jsx';
 import { filesToPages, createBook, deleteBook, renameBook, bookAsStory, narrationFor, saveNarrationPage, clearNarration, recorderType } from '../lib/storybooks.js';
 
@@ -212,7 +212,7 @@ let reader = null;
 const rsubs = new Set();
 const setReader = (v) => { reader = v; rsubs.forEach((f) => f(v)); };
 export function openStory(story, opts = {}) { haptic('light'); setReader({ story, opts, key: Date.now() }); }
-const closeReader = () => { setPinned(false); setReader(null); };
+const closeReader = () => { releasePin(); setReader(null); };
 
 export function StoryHost() {
   const [r, setR] = useState(reader);
@@ -584,7 +584,8 @@ function Reader({ story, opts }) {
   const say = (h) => { setHint(h); clearTimeout(hintT.current); hintT.current = setTimeout(() => setHint(''), 3200); };
   useEffect(() => onBack(() => say('Hold ✕ and, still holding, tap the ✕ on the other side to close the book')), []);
   useEffect(() => { setChildLock(true); return () => { setChildLock(false); clearTimeout(hintT.current); }; }, []);
-  const [pinned, setPin] = useState(false);
+  const [pinned, setPin] = useState(appPinned());
+  const pinOk = !(getState().settings.pinOff || []).includes('stories');
   const pin = async () => {
     if (pinned) { say('Pinned 📌 Hold ✕ and, still holding, tap the ✕ on the other side to close the book and unpin'); return; }
     haptic('light');
@@ -710,7 +711,7 @@ function Reader({ story, opts }) {
         {picture && !play && (bookView || !wide) && mode !== 'record' && mode !== 'record-setup' && (
           <button type="button" class={`sr-btn ${bookView ? 'on' : ''}`} onClick={toggleBook} aria-label={bookView ? 'Leave book view' : 'Book view: sideways, full screen'}>{bookView ? '↙' : '⛶'}</button>
         )}
-        {canPin && <button type="button" class={`sr-btn ${pinned ? 'on' : ''}`} onClick={pin} aria-label={pinned ? 'Screen pinned' : 'Pin the screen'}>📌</button>}
+        {canPin && (pinOk || pinned) && <button type="button" class={`sr-btn ${pinned ? 'on' : ''}`} onClick={pin} aria-label={pinned ? 'Screen pinned' : 'Pin the screen'}>📌</button>}
         {mode !== 'record' && mode !== 'record-setup' && <button type="button" class="sr-btn" onClick={() => parentGate(() => setMode('record-setup'), 'Recording yourself reading')} aria-label="Record narration">🎙️</button>}
       </div>
 

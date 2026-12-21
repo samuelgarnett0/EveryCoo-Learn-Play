@@ -6,7 +6,7 @@ const DEFAULTS = {
   children: [],            // { id, name, birth: 'YYYY-MM-DD', colour, linked?: EveryCoo child id }
   childId: null,
   photos: {},              // childId → [{ id, word, src }]
-  settings: { haptics: true, voice: true, music: true, night: 'auto', theme: 'system' },
+  settings: { haptics: true, voice: true, music: true, night: 'auto', theme: 'system', pinHome: true, pinOff: [] },
 };
 const load = () => {
   try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) return { ...DEFAULTS, ...s, settings: { ...DEFAULTS.settings, ...s.settings } }; } catch { /* first run */ }
