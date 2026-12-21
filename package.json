@@ -20,7 +20,9 @@
     "@capacitor/haptics": "^9.0.0",
     "@fontsource/nunito": "^5.3.1",
     "@fontsource/young-serif": "^5.3.1",
+    "fflate": "^0.8.4",
     "matter-js": "^0.20.0",
+    "pdfjs-dist": "^6.5.438",
     "preact": "^11.3.0"
   },
   "devDependencies": {

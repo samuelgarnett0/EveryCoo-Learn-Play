@@ -4,6 +4,10 @@ import { createPortal } from 'preact/compat';
 
 export const Card = ({ class: c = '', children, ...p }) => <section class={`card ${c}`} {...p}>{children}</section>;
 export const Btn = ({ kind = 'primary', class: c = '', children, ...p }) => <button type="button" class={`btn btn-${kind} ${c}`} {...p}>{children}</button>;
+export const SectionTitle = ({ children, action }) => <div class="section-title"><h3>{children}</h3>{action}</div>;
+export const Chips = ({ options, value, onChange }) => (
+  <div class="chips">{options.map((o) => <button type="button" key={o.value} class={`chip ${o.value === value ? 'on' : ''}`} onClick={() => onChange(o.value === value ? null : o.value)}>{o.label}</button>)}</div>
+);
 export const Field = ({ label, children }) => <label class="field"><span class="field-label">{label}</span>{children}</label>;
 
 let pushSheet = null, pushToast = null;

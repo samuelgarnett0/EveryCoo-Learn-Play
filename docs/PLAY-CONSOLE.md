@@ -46,7 +46,9 @@ appeal to children? Yes. → The app is in the **Families programme** and must m
 - ★ No analytics, crash reporting, Firebase or tracking SDKs
 - No sign-in of any kind
 - ★ Only the permissions it needs: VIBRATE, INTERNET (normal permissions, no prompts; the web view needs
-  INTERNET to load the app's own files and nothing goes online, enforced by a Content-Security-Policy and a CI check)
+  INTERNET to load the app's own files and nothing goes online, enforced by a Content-Security-Policy and a CI check),
+  RECORD_AUDIO and MODIFY_AUDIO_SETTINGS (a grown-up recording themselves reading a story, behind the parental gate;
+  recordings stay on the device). Data safety: audio is **not collected** (it never leaves the device).
 - Parental gate in front of settings, the privacy policy, the contact email, and any future purchase or link
 - No location, camera, microphone or contacts
 - Photo cards use the system photo picker (no storage permission)

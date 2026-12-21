@@ -16,8 +16,10 @@ export const CATEGORIES = [
   { id: 'learn', label: 'Learn', icon: '🔤', mini: ['🐶', '🔢', '🍎'], tone: 't0', hello: "Let's learn!",
     games: ['look', 'find', 'sounds', 'photos', 'feel', 'count', 'colours', 'opposites', 'order', 'letters', 'trace'] },
   { id: 'play', label: 'Play', icon: '🎨', mini: ['🖍️', '🏎️', '🔧'], tone: 't1', hello: "Let's play!",
-    games: ['colouring', 'pairs', 'rhymes', 'race', 'gadgets'] },
+    games: ['stories', 'colouring', 'pairs', 'rhymes', 'race', 'gadgets'] },
 ];
+// the story books (moved from EveryCoo) open their own library page
+const STORIES_TILE = { id: 'stories', icon: '📚', label: 'Stories', from: 0 };
 const isNight = () => document.documentElement.dataset.night === '1' || document.documentElement.dataset.theme === 'dark';
 
 /** A little burst of sparkles where a finger landed. */
@@ -73,11 +75,12 @@ export function Home({ go }) {
   };
   const open = (x, ev) => {
     sparkle(ev);
+    if (x.id === 'stories') { setTimeout(() => go('stories'), 180); return; }
     if (x.id === 'photos' && !photosOf(getState()).length) { parentGate(() => go('grownups'), 'Grown-ups add photo cards'); return; }
     setTimeout(() => openLearnGame(x.id), 180);
   };
   const c = CATEGORIES.find((x) => x.id === cat);
-  const games = c ? c.games.map((id) => GAMES.find((g) => g.id === id)).filter(Boolean) : [];
+  const games = c ? c.games.map((id) => (id === 'stories' ? STORIES_TILE : GAMES.find((g) => g.id === id))).filter(Boolean) : [];
   const now = games.filter((g) => m >= g.from), later = games.filter((g) => m < g.from);
   return (
     <div class="world">

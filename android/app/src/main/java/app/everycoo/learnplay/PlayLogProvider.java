@@ -41,7 +41,7 @@ public class PlayLogProvider extends ContentProvider {
         switch (matcher.match(uri)) {
             case SESSIONS:
                 return db.query("sessions", new String[] { "_id", "seq", "session_id", "child_id", "child_name", "linked", "game", "game_label",
-                    "started_at", "ended_at", "duration_ms", "correct", "wrong", "avg_answer_ms" },
+                    "started_at", "ended_at", "duration_ms", "correct", "wrong", "avg_answer_ms", "kind", "item_count", "finished" },
                     "seq > ?", new String[] { String.valueOf(num(uri, "since", 0)) }, null, null, "seq ASC", lim);
             case ANSWERS:
                 return db.query("answers", new String[] { "_id", "session_id", "child_id", "game", "at", "item", "correct", "answer_ms" },

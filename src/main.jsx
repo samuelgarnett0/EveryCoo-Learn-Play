@@ -6,6 +6,7 @@ import './styles.css';
 import { Home } from './screens/Home.jsx';
 import { Grownups } from './screens/Grownups.jsx';
 import { Privacy } from './screens/Privacy.jsx';
+import { StoriesScreen, StoryHost } from './screens/Stories.jsx';
 import { LearnHost } from './screens/Learn.jsx';
 import { ParentGateHost } from './ui/ParentGate.jsx';
 import { Overlays } from './ui/kit.jsx';
@@ -33,9 +34,11 @@ function App() {
         <main class="scroller">
           {page === 'grownups' && <Grownups go={go} />}
           {page === 'privacy' && <Privacy go={go} />}
+          {page === 'stories' && <StoriesScreen go={go} />}
         </main>
       )}
       <LearnHost />
+      <StoryHost />
       <ParentGateHost />
       <Overlays />
     </>

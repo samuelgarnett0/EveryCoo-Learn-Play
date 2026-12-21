@@ -49,7 +49,8 @@ jobs:
       - name: Check the web app never goes online
         run: |
           # no remote scripts, fonts, images or API calls: only the app's own files (mailto: is the one link out)
-          if grep -rhoE "https?://[a-zA-Z0-9.-]+" dist --include=*.js --include=*.css --include=*.html | sort -u | grep -vE '^https?://(www\.w3\.org|localhost)$'; then
+          # (the PDF library has XML namespace names (w3.org, adobe, xfa) and two placeholder addresses in its code; it never fetches them)
+          if grep -rahoE "https?://[a-zA-Z0-9.-]+" dist --include=*.js --include=*.mjs --include=*.css --include=*.html | sort -u | grep -vE '^https?://(www\.w3\.org|localhost|foo\.bar|example\.com)$'; then
             echo "::error::the web app mentions an online address (above)"; exit 1; fi
           if grep -rqiE 'firebase|google-analytics|googletagmanager|gtag\(|crashlytics|sentry\.io|admob|doubleclick\.net|connect\.facebook|graph\.facebook' dist; then echo "::error::tracking or ads code in the web app"; exit 1; fi
 
@@ -100,7 +101,7 @@ jobs:
             PERMS=$($AAPT2 dump permissions $f | sed -n "s/^uses-permission: name='\([^']*\)'.*/\1/p" | sort)
             echo "$f permissions:"; echo "$PERMS"
             # the only permissions this app may ever ask for; the personal OG build may also install its own updates
-            ALLOWED='^(android\.permission\.INTERNET|android\.permission\.VIBRATE|app\.everycoo\.permission\.FAMILY_DATA(_SIDELOAD)?|app\.everycoo\.learnplay(\.og)?\.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION)$'
+            ALLOWED='^(android\.permission\.INTERNET|android\.permission\.VIBRATE|android\.permission\.RECORD_AUDIO|android\.permission\.MODIFY_AUDIO_SETTINGS|app\.everycoo\.permission\.FAMILY_DATA(_SIDELOAD)?|app\.everycoo\.learnplay(\.og)?\.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION)$'
             if [ "$f" = "learn-play-og.apk" ]; then ALLOWED="${ALLOWED%)\$}|android\.permission\.REQUEST_INSTALL_PACKAGES)\$"; fi
             if echo "$PERMS" | grep -vE "$ALLOWED" | grep .; then echo "::error::$f asks for a permission that isn't allowed (above)"; exit 1; fi
             MAN=$($AAPT2 dump xmltree --file AndroidManifest.xml $f)

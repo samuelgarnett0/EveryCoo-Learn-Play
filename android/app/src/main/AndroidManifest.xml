@@ -15,6 +15,11 @@
     <!-- The web view loads the app's own files only (see the Content-Security-Policy in index.html); nothing goes online -->
     <uses-permission android:name="android.permission.INTERNET" />
 
+    <!-- Story books: a grown-up can record themselves reading (behind the grown-ups check). Recordings stay on
+         this device. Android asks the grown-up first. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+
     <!-- A children's app: never an advertising ID, and nothing that a library might try to add -->
     <uses-permission android:name="com.google.android.gms.permission.AD_ID" tools:node="remove" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove" />

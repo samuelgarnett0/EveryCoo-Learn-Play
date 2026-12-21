@@ -1,6 +1,9 @@
 # Changelog
 
 ## 0.1.0 (not released yet)
+- Story books moved over from EveryCoo: Play → Stories. The built-in painted and tap-and-play books, your own books
+  (Canva PDF, zip or pictures) and recording yourself reading them; grown-up actions are behind the grown-ups check.
+  Every book read is shared with EveryCoo (kind "story", pages, finished)
 - The shared-data permission is named per signing key (test builds: FAMILY_DATA_SIDELOAD, Play: FAMILY_DATA), so
   hand-installed and Play builds of both apps can sit on one phone without a "duplicate permission" install error
 - Coo's idle is a seamless 17-second loop with his eyes open: a clean stretch played forwards and backwards (no

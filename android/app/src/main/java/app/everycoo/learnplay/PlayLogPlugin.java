@@ -50,6 +50,9 @@ public class PlayLogPlugin extends Plugin {
             v.put("correct", call.getInt("correct", 0));
             v.put("wrong", call.getInt("wrong", 0));
             v.put("avg_answer_ms", call.getInt("avgAnswerMs", 0));
+            v.put("kind", call.getString("kind", "game"));
+            v.put("item_count", call.getInt("itemCount", 0));
+            v.put("finished", Boolean.TRUE.equals(call.getBoolean("finished", false)) ? 1 : 0);
             if (db.update("sessions", v, "session_id = ?", new String[] { call.getString("sessionId") }) == 0) db.insert("sessions", null, v);
             db.setTransactionSuccessful();
             call.resolve();

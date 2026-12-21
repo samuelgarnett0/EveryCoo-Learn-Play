@@ -19,11 +19,11 @@ const write = (d) => {
 
 let open = null;   // the session being played now
 
-/** Start timing a game for a child. Ends any session still open. */
-export function startSession(child, game) {
+/** Start timing a game (or a book: kind 'story', itemCount = pages) for a child. Ends any session still open. */
+export function startSession(child, game, { kind = 'game', itemCount = 0 } = {}) {
   if (open) endSession();
   open = { id: uid(), childId: child.linked || child.id, childName: child.name || '', linked: !!child.linked, game: game.id, gameLabel: game.label,
-    startedAt: Date.now(), endedAt: null, correct: 0, wrong: 0, answerMs: 0, answers: [] };
+    kind, itemCount, finished: false, startedAt: Date.now(), endedAt: null, correct: 0, wrong: 0, answerMs: 0, answers: [] };
   save();
   return open.id;
 }
@@ -38,6 +38,9 @@ export function logAnswer(item, correct, ms) {
   Native?.answer({ sessionId: open.id, childId: open.childId, game: open.game, ...a }).catch(() => {});
   save(false);
 }
+
+/** The book (or game) was finished. */
+export function sessionFinished() { if (open && !open.finished) { open.finished = true; save(); } }
 
 export function endSession() {
   if (!open) return;
@@ -56,7 +59,8 @@ function save(toNative = true) {
   if (toNative && Native) Native.session(sessionRow(open)).catch(() => {});
 }
 const sessionRow = (s) => ({ sessionId: s.id, childId: s.childId, childName: s.childName, linked: s.linked, game: s.game, gameLabel: s.gameLabel,
-  startedAt: s.startedAt, endedAt: s.endedAt || Date.now(), correct: s.correct, wrong: s.wrong, avgAnswerMs: s.correct ? Math.round(s.answerMs / s.correct) : 0 });
+  startedAt: s.startedAt, endedAt: s.endedAt || Date.now(), correct: s.correct, wrong: s.wrong, avgAnswerMs: s.correct ? Math.round(s.answerMs / s.correct) : 0,
+  kind: s.kind || 'game', itemCount: s.itemCount || 0, finished: !!s.finished });
 
 // a game left open when the app goes to the background still counts the time played
 if (typeof document !== 'undefined') document.addEventListener('visibilitychange', () => { if (document.hidden && open) { open.endedAt = Date.now(); save(); open.endedAt = null; } });

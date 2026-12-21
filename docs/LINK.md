@@ -67,7 +67,7 @@ One row.
 | column | type | meaning |
 |---|---|---|
 | `db_id` | text | Random id for this history. **It changes when the parent clears play history.** If it differs from the one you saved, delete what you imported from this device and start again from 0. |
-| `schema_version` | int | 1. Columns are only ever added, never renamed or removed, within a major version. |
+| `schema_version` | int | 2 (2 added `kind`, `item_count`, `finished` to sessions). Columns are only ever added, never renamed or removed. |
 | `seq` | int | The highest `seq` given to a session so far. |
 | `last_answer_id` | int | The highest answer `_id` so far. |
 
@@ -85,14 +85,17 @@ when a game opens and **updated** while it's played and when it closes. Each wri
 | `child_id` | text | **EveryCoo's child id** when `linked` = 1, else Learn & Play's own child id |
 | `child_name` | text | the name at the time of play |
 | `linked` | int | 1 if the child came from EveryCoo |
-| `game` | text | game id: `look`, `photos`, `rhymes`, `find`, `sounds`, `feel`, `count`, `pairs`, `colours`, `opposites`, `order`, `letters` (more will be added) |
-| `game_label` | text | the game's name to show, e.g. "Find it" |
+| `game` | text | game id: `look`, `photos`, `rhymes`, `find`, `sounds`, `feel`, `count`, `pairs`, `colours`, `opposites`, `order`, `letters`, `colouring`, `race`, `trace`, `gadgets`; `story` for a book (more may be added) |
+| `game_label` | text | the game's name to show, e.g. "Find it"; for a book, its title, e.g. "Goodnight, Coo" |
 | `started_at` | int | ms since 1970 (UTC) |
 | `ended_at` | int | ms since 1970 (UTC); still-open sessions show the last time they were saved |
 | `duration_ms` | int | `ended_at - started_at` |
 | `correct` | int | right answers |
 | `wrong` | int | "not yet" answers |
 | `avg_answer_ms` | int | average time to a **right** answer, ms (0 if none) |
+| `kind` | text | `game` or `story` (schema 2) |
+| `item_count` | int | for a story, its number of pages; 0 for games (schema 2) |
+| `finished` | int | 1 if the book was read to the end (or the game finished), else 0 (schema 2) |
 
 ### `content://app.everycoo.learnplay.play/answers?after=<_id>&limit=<n>`
 
@@ -105,7 +108,7 @@ Every answer, **ordered by `_id` ascending**, only rows with `_id > after`. Rows
 | `child_id` | text | as in sessions |
 | `game` | text | game id |
 | `at` | int | ms since 1970 (UTC) |
-| `item` | text | what was asked, e.g. `dog`, `count 4 ducks`, `pair cat`, `Bedtime: bath` |
+| `item` | text | what was asked, e.g. `dog`, `count 4 ducks`, `pair cat`, `Bedtime: bath`, `trace a`, `gadget level 2`; in books: `find: …`, `sounds: 3 animals`, `count 5` |
 | `correct` | int | 1 right, 0 not yet |
 | `answer_ms` | int | ms from the question to this answer (0 where it doesn't apply, e.g. pairs) |
 
@@ -124,6 +127,16 @@ do { rows = query(/answers?after=saved.ans&limit=500); insert each; saved.ans = 
 
 Do this when EveryCoo opens and when it comes to the foreground. A `SecurityException` means the apps aren't
 signed with the same key; a `null` cursor means Learn & Play isn't installed. Hide the feature quietly in both cases.
+
+### What EveryCoo's parent view can work out (all on EveryCoo's side, by grouping)
+
+- **Time played and read, per child per day and week:** sum `duration_ms` by `child_id` and day of `started_at`, split by `kind`.
+- **Right vs "not yet", per game:** sum `correct` and `wrong` by `game`.
+- **Average answer time:** `avg_answer_ms` weighted by `correct`.
+- **Favourite games:** most total `duration_ms`, and most sessions, by `game` (books by `game_label` where `kind` = `story`).
+- **Books finished:** sessions with `kind` = `story` and `finished` = 1.
+- **What needs practice:** `/answers` grouped by `item` where `correct` = 0, most first (ignore rows with `answer_ms` = 0
+  for timing). Rhymes and colouring have time but no answers.
 
 Learn & Play keeps about 120 days in the app's own view, and everything in the database until the parent clears it.
 

@@ -14,6 +14,7 @@ To work, the app keeps a few things on your phone or tablet only:
 
 - the children you add: a first name or nickname, a birthday (to pick games for their age) and a colour
 - photo cards you choose to add, as small copies
+- story books you add yourself (their pages, as pictures) and any recordings of you reading them aloud
 - play history: which games were played, for how long, and which answers were right or not yet
 - your settings
 
@@ -25,7 +26,7 @@ If you also use our baby tracker EveryCoo on the same device, EveryCoo can read 
 
 ## Permissions
 
-The app asks for no permissions that need your approval. It can make a gentle vibration on taps (you can turn this off). Words are spoken by your device's own text-to-speech engine.
+The app can use the **microphone** only when a grown-up chooses to record themselves reading a story book (behind the grown-ups check); your device asks your permission first. Recordings stay on your device and are never sent anywhere. The app can also make a gentle vibration on taps (you can turn this off). Words are spoken by your device's own text-to-speech engine or by recordings that come with the app.
 
 ## Test builds
 

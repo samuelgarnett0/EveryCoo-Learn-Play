@@ -20,6 +20,9 @@ EveryCoo: Learn & Play: calm, ad-free learning and play for children aged about 
 - To close a game: hold ✕ and, still holding, tap the second ✕ on the other side
 - Child lock while playing (system bars hidden, back gesture blocked at the edges) and optional screen pinning
 
+- **Stories** (Play → Stories): picture books starring Coo, tap-and-play books, your own books made in Canva,
+  and books that read themselves in a grown-up's recorded voice
+
 ## For grown-ups (behind a parental gate)
 - Several children, each with name, birthday and colour; or bring them in from EveryCoo on the same phone
 - Photo cards per child
