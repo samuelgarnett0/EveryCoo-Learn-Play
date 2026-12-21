@@ -47,6 +47,10 @@ EveryCoo: Learn & Play: calm, ad-free learning and play for children aged about 
   - **Sledge ride**: draw hills and ramps (and speedy rocket lines), press Go, and the sledge slides down them
     with real physics, collecting stars; the world is two screens wide
 - Back on the home screen asks "Leave Learn & Play?" (big "Stay and play"); Back again means stay
+- **Colouring**: tap a part to fill it (the background too), or scribble with the crayon. When every part is
+  coloured, a big ▶ appears and the picture comes to life in the child's colours: the fish swims through,
+  the car drives off with spinning wheels, the rocket blasts off, the house's chimney smokes and door opens,
+  the flower sways, the rainbow shimmers, the teddy dances and waves; 🖍️ goes back to colouring
 - To close a game: hold ✕ and, still holding, tap the second ✕ on the other side
 - Child lock while playing (system bars hidden, back gesture blocked at the edges)
 - Screen pinning: 📌 on the home screen pins the whole app, so children can explore anywhere but not leave it

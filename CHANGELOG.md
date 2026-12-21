@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.1.0 (not released yet)
+- Colouring: the background can be coloured too, and a finished picture gets a ▶ that brings it to life
 - Dress up: make your own picture ("Me") and dress Coo (colours, hats, glasses, neckwear, shoes, a friend)
 - Coins for learning and reading, to spend on Dress up and extra levels; grown-ups can give coins, and EveryCoo
   can send chore rewards (docs/LINK.md, /coins); unlimited coins for testing in the OG build
