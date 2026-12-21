@@ -11,6 +11,7 @@ import { startSession, endSession, logAnswer } from '../lib/playlog.js';
 import { Card, Btn, Field, openSheet, toast, confirmDelete } from '../ui/kit.jsx';
 import { onBack } from '../lib/nav.js';
 import { Coo } from '../ui/Mascot.jsx';
+import { musicHold } from '../lib/music.js';
 import { Colouring, PICTURES } from './learn/Colouring.jsx';
 import { Tracing, SETS as TRACE_SETS } from './learn/Tracing.jsx';
 import { Racetrack } from './learn/Racetrack.jsx';
@@ -369,6 +370,7 @@ function Player({ id }) {
   const g = GAMES.find((x) => x.id === id);
   const m = ageMonths(useStore((s) => currentChild(s).birth));
   useEffect(() => { startSession(currentChild(), g); return endSession; }, []);
+  useEffect(() => { musicHold(true); return () => musicHold(false); }, []);   // quiet while playing
   const [deckId, setDeck] = useState(FIRST_DECK[id]);
   const [hint, setHint] = useState('');
   const hintT = useRef(null);

@@ -9,6 +9,7 @@ import { haptic } from '../lib/native.js';
 import { say } from '../lib/speak.js';
 import { Coo, cooReact } from '../ui/Mascot.jsx';
 import { Art } from '../lib/art.jsx';
+import { musicOnHome } from '../lib/music.js';
 import { useUpdate, hasUpdate } from '../lib/updater.js';
 
 export const CATEGORIES = [
@@ -64,6 +65,7 @@ export function Home({ go }) {
   const [cat, setCat] = useState(null);
   const [more, setMore] = useState(false);
   const upd = useUpdate();
+  useEffect(() => { musicOnHome(true); return () => musicOnHome(false); }, []);
   useEffect(() => { setMore(false); }, [cat]);
   const choose = (c, ev) => {
     haptic('medium'); sparkle(ev); say(c.hello); cooReact({ say: c.hello }); cooReact('tap');

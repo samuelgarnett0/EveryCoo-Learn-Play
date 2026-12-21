@@ -6,6 +6,7 @@ import { Card, Btn, Field, openSheet, toast, confirmDelete } from '../ui/kit.jsx
 import { PhotoCards, GAMES } from './Learn.jsx';
 import { applyLook } from '../lib/night.js';
 import { UpdateCard } from '../ui/UpdateCard.jsx';
+import { musicRefresh } from '../lib/music.js';
 
 export const SUPPORT_EMAIL = 'EveryCoo.app@gmail.com';
 const COLOURS = ['#e8937d', '#8fc3e6', '#9cc58a', '#f2c96b', '#c9a3d9', '#f0a868'];
@@ -96,6 +97,7 @@ export function Grownups({ go }) {
       <Card>
         <h2>Settings</h2>
         <label class="switch-row"><span class="grow">Say words aloud</span><input type="checkbox" checked={s.settings.voice} onChange={(e) => set({ voice: e.currentTarget.checked })} /></label>
+        <label class="switch-row"><span class="grow">Music on the home screen</span><input type="checkbox" checked={s.settings.music !== false} onChange={(e) => { set({ music: e.currentTarget.checked }); musicRefresh(); }} /></label>
         <label class="switch-row"><span class="grow">Gentle buzz on taps</span><input type="checkbox" checked={s.settings.haptics} onChange={(e) => set({ haptics: e.currentTarget.checked })} /></label>
         <Field label="Dim at night">
           <div class="seg">{[['auto', '7pm–7am'], ['always', 'Always'], ['off', 'Never']].map(([v, l]) => <button type="button" key={v} class={s.settings.night === v ? 'on' : ''} onClick={() => set({ night: v })}>{l}</button>)}</div>

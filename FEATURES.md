@@ -11,6 +11,7 @@ EveryCoo: Learn & Play: calm, ad-free learning and play for children aged about 
 - **Two big choices, Learn and Play**, then big, bouncy tiles: the games for the child's age, with "More"
   for the rest
 - Games open full screen and sideways, with forgiving taps for little hands
+- Coo's gentle tune on the home screen (softer at night, quiet during games, can be turned off), and his chirps when tapped
 - Words said aloud: recorded voice clips when there are some, else the phone's own voice
 - 16 games: Look & say, My people & things (family photos), Rhymes, Find it, Who says that?, Feelings,
   Counting, Matching pairs, Colours & shapes, Opposites, What comes next?, Letters & sounds, Colouring,
