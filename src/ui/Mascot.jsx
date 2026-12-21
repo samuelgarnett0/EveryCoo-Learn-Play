@@ -182,8 +182,13 @@ export function Coo({ roam = true, size = '200px', range = 0.5, greet = '', clas
     const me = ++run.current;
     try { await fn(); } catch { /* interrupted */ }
     if (me !== run.current) return;
-    if (!(await playClip('idle', true))) await setPose('idle', false);
-    await wait((isNight() ? 4000 : 900) + Math.random() * (isNight() ? 6000 : 2200));
+    // rest: the whole idle clip, start to finish (twice at night), then something new; without a clip, a pause
+    if (clips?.clips?.idle) {
+      for (let i = 0; i < (isNight() ? 2 : 1) && me === run.current; i++) await playClip('idle');
+    } else {
+      await setPose('idle', false);
+      await wait((isNight() ? 4000 : 900) + Math.random() * (isNight() ? 6000 : 2200));
+    }
     if (me === run.current) start(doAction(choose()));
   };
 
