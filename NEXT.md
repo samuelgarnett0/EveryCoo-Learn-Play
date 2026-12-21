@@ -6,6 +6,13 @@
 - Coo video clips (branding/coo-animation-prompts.md): idle done; the rest as they arrive (scripts/video-to-clip.py)
 
 ## Then
+- **Book ideas handed over from EveryCoo** (its Developer list; full prompts in EveryCoo's git history, commit c3b5dbb, src/lib/devIdeas.js):
+  - Moving pictures in your own books: GIF, WebP, MP4 and Lottie pages, also inside a ZIP
+  - New art for the built-in books: one Canva picture per page instead of blown-up emoji (WebP, about 1200 px)
+  - Vibrations shaped like the sound: a cow's long moo, a duck's two quacks, a star's twinkle; off, gentle or full setting
+  - Tap and drag pieces in your own books: transparent PNGs from Canva on a page that wiggle, play a sound, or drag to a spot
+  - Drawing and colouring in books: a crayon over any page, and Canva line-art pages that fill when tapped
+  - Wide pages on big screens and foldables: phones show the safe middle, tablets reveal more of the picture
 - New games, first versions (polish later): Find Coo / Spot them all pictures drawn properly (Gemini scenes
   instead of emoji), more Coo needs help! problems, Sledge ride with saved tracks, Robot route with loops
 - Children's own avatars (made in the app, shown on "Who's playing?")
