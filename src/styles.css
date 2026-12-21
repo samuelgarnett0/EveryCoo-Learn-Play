@@ -426,11 +426,14 @@ a { color: inherit; text-decoration: none; }
 .coo-stage.home-coo { position: absolute; z-index: 4; left: max(1vw, env(safe-area-inset-left)); bottom: calc(var(--hill-h) * .52 - var(--coo-size) * .1); }
 /* portrait: choices stacked above, Coo smaller */
 @media (orientation: portrait) {
-  .world { --coo-size: min(26vh, 46vw); --hill-h: 30vh; --coo-top: calc(var(--hill-h) * .52 + var(--coo-size) * .9 + 8px); }
+  .world { --coo-size: min(30vh, 54vw); --hill-h: 30vh; --coo-top: calc(var(--hill-h) * .52 + var(--coo-size) * .9 + 8px); }
   .world-main { padding: calc(var(--safe-top) + 80px) 16px var(--coo-top) 16px; place-items: start center; }
   .game-grid { --tile: clamp(84px, 26vw, 150px); }
-  .cats { flex-direction: column; gap: 3vh; }
-  .cat { width: min(60vw, 25vh); }
+  .world-main:not(.in) { place-items: center; }
+  .cats { flex-direction: row; gap: 4vw; }
+  .cat { width: min(43vw, 30vh); }
+  .cat-ico { font-size: min(18vw, 12vh); }
+  .cat-label { font-size: min(8vw, 5vh); }
   .world-top .brand b { display: none; }
   .world-top .kids { justify-content: flex-start; overflow-x: auto; }
   .kid-name { max-width: 22vw; overflow: hidden; text-overflow: ellipsis; }

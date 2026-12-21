@@ -1,6 +1,8 @@
 # Changelog
 
 ## 0.1.0 (not released yet)
+- Coo's idle back at a full 24 frames a second (12 made it look steppy; phones play 24 without dropping frames)
+- Portrait home: Learn and Play side by side in the middle, Coo bigger on his hill, nothing overlapping
 - The OG build updates itself: an Update button appears on the home screen when a newer build is on GitHub
   (behind the grown-ups check), and Grown-ups → Updates shows what's new and installs it
 - Smoother on phones: the home screen does about a quarter of the work it did (clouds glide on the graphics chip,

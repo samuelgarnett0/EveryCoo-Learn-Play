@@ -4,8 +4,8 @@ Every frame: the green is keyed out with soft edges and no green fringe. Coo is 
 cut-out poses and placed so his feet stand on the same spot, so clips and poses blend into each other.
 Writes public/mascot/clips/<name>.webm (VP9 with transparency) and updates public/mascot/clips.json.
 
-Run:  python3 -I scripts/video-to-clip.py idle [--loop] [--fps 12] [--start 0] [--end 10]
-(12 a second is plenty for Gemini's clips, which change drawing about 6 times a second; use 24 for smoother ones.)
+Run:  python3 -I scripts/video-to-clip.py idle [--loop] [--fps 24] [--start 0] [--end 10]
+(24 a second keeps every in-between movement; phones play it without dropping frames.)
 """
 import json, subprocess, sys, tempfile, argparse
 from pathlib import Path
@@ -29,7 +29,7 @@ def key(rgb):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('name'); ap.add_argument('--loop', action='store_true'); ap.add_argument('--fps', type=int, default=12)
+    ap.add_argument('name'); ap.add_argument('--loop', action='store_true'); ap.add_argument('--fps', type=int, default=24)
     ap.add_argument('--start', type=float, default=0); ap.add_argument('--end', type=float, default=None)
     ap.add_argument('--src', default=None)
     a = ap.parse_args()
