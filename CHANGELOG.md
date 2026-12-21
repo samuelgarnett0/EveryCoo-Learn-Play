@@ -1,8 +1,11 @@
 # Changelog
 
 ## 0.1.0 (not released yet)
-- Coo's idle is now a seamless 9-second loop (no visible reset), made from the longer idle videos with the head turns
-  left out
+- Coo's idle is a seamless 17-second loop with his eyes open: a clean stretch played forwards and backwards (no
+  join to see), blinking about every 6–8 seconds instead of shutting his eyes half the time; no head turns
+- Tapping Coo plays one of his own little noises, cut from his videos (quieter at night, off with the voice setting)
+- Game tiles, Learn/Play, topic chips and game titles switch to drawn art as soon as it exists
+- Recorded voice lines are joined from pieces automatically ("Where's the" + "dog"); full voice script updated
 - Calm Coo: his idle clip loops, a little faster than drawn (gentler at night), and only every 45–90 seconds does he
   do something else (2–4 minutes at night); tapping him still makes him react
 - Coo's idle back at a full 24 frames a second (12 made it look steppy; phones play 24 without dropping frames)

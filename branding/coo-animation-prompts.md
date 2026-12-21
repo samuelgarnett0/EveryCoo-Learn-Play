@@ -15,8 +15,9 @@ Until the clips arrive, the app animates Coo smoothly from single poses (hops, s
 4. Download the MP4 and send it to Claude with its name from the list (e.g. "wave"). A few at a time is fine.
    Claude saves it as `branding/coo-clips/<name>.mp4` and runs `python3 -I scripts/video-to-clip.py <name>`.
 
-**Done so far:** idle. Made from the 30 s idle (the original plus two extensions): head turns cut out, the best
-stretch joined seamlessly end to start (`python3 -I scripts/idle-loop.py idle-ext30 idle-loop`), 9 s, loops.
+**Done so far:** idle. Made from the 30 s idle: the clean stretch 11.55–15.0 s played forwards and backwards, so the
+loop has no join and blinks only every ~8 s (`python3 -I scripts/idle-pingpong.py idle-ext30 idle-loop 11.55 15.0 3`).
+His noises from the video play when he's tapped (`python3 -I scripts/coo-sounds.py idle-ext30`).
 
 **Why the first idle looks a little steppy:** Gemini drew about 6 new drawings a second and held each for 4
 frames (old-style cartoon "on fours"). Software in-betweening was tried and makes his eyes ghost, so the fix

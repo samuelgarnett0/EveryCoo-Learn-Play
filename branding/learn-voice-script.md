@@ -1,26 +1,25 @@
-# Voice script for Google AI Studio
+# Voice lines for Google AI Studio
 
-Recorded voice clips for the games. Anything without a clip is said by the phone's own voice, so clips can
-arrive a few at a time.
+Every line the app says, split into pieces that it joins together ("Where's the…" + "dog"). Each piece is
+recorded once. A line is spoken in the recorded voice when every piece of it has a recording; otherwise the
+phone's own voice says that line, so batches can arrive one at a time.
 
 ## How to record
 
-1. Open Google AI Studio → **Generate speech** (single speaker). Pick one warm voice and keep it for every
-   batch (Sulafat, Leda, Aoede or Achird are good starting points).
+1. Open **Google AI Studio → Generate speech** (single speaker). Pick one warm voice and keep it for every batch
+   (Sulafat, Leda, Aoede or Achird are good to try).
 2. Paste this into the **style** box, the same for every batch:
 
    > Read each line on its own, slowly and warmly, like a kind British children's TV presenter talking to a
    > toddler. Smile as you speak. Leave a clear two-second silence after every line. Don't add any words.
+   > Lines ending in "…" are the start of a sentence: say them as if the sentence carries on.
 
-3. Paste one batch below (one line per line), generate, and download it as `voice-N.wav` (N = batch number).
-4. Send the files to Claude. Claude splits each one at the pauses into named clips (`public/voice/`), and the
-   app joins them where needed ("Where's the…" + "dog").
+3. Paste one batch (one line per line), generate, download it, and send it to Claude named `voice-<batch>.wav`
+   (e.g. `voice-1.wav`). Claude cuts it at the silences into one clip per line.
+4. Check Google's terms on using generated audio in an app before release.
 
-Tips:
-- Lines ending in "…" should be read as if the sentence carries on.
-- Phonics letter sounds (the "sss" in sun) are better recorded in your own voice.
-- Your own voice works for everything, if you'd rather record it yourself.
-- Check Google's terms on using the audio commercially before release.
+Tip: phonics letter sounds (the "sss" in sun) are better recorded in your own voice; your own voice works for
+everything if you'd rather.
 
 ## Batch 1: words (part 1)
 
@@ -40,13 +39,10 @@ big
 bike
 bird
 biscuit
-black
-blue
 boat
 book
 bread
 breakfast
-brown
 brush
 bus
 car
@@ -87,7 +83,6 @@ fox
 frog
 get dressed
 grapes
-green
 hair
 hand
 happy
@@ -114,14 +109,12 @@ octopus
 off
 on
 open
-orange
 out the door
 oval
 park
 pasta
 pig
 poorly
-purple
 pyjamas
 
 ## Batch 3: words (part 3)
@@ -130,7 +123,6 @@ queen
 quiet
 rabbit
 rainbow
-red
 rinse the brush
 sad
 scared
@@ -167,13 +159,11 @@ up
 van
 wake up
 water
-white
-yellow
 yo-yo
 yummy
 zebra
 
-## Batch 4: sounds
+## Batch 4: animal and vehicle sounds
 
 Woof woof!
 Meow!
@@ -198,7 +188,7 @@ Ring ring!
 Brrrm!
 Nee naw!
 
-## Batch 5: phrases
+## Batch 5: questions and joining words
 
 Where's the…
 Where's…
@@ -207,19 +197,15 @@ Find…
 Who says…
 Who feels…
 What's the opposite of…
-Yes!
-Yes! The…
 That's the…
 That's…
+Yes!
+the…
 says…
 and…
 then…
 is for…
 That face is…
-Well done!
-Brilliant!
-Clever you!
-You found them all!
 Let's count the…
 What comes first?
 What's next?
@@ -229,29 +215,10 @@ Bedtime.
 Teeth.
 Going out.
 Planting.
-Let's play!
-Tap the picture!
-Have another go!
-Bye bye! See you soon!
+Well done!
+You found them all!
 Let's write…
 capital…
-Draw a longer road first!
-Three
-Two
-One
-Go!
-You won! Brilliant driving!
-Second place! Well done!
-Third! Great racing!
-The red car
-The blue car
-The yellow car
-Build a machine to take the ball to the green flag
-Build anything you like!
-Here is a car with a bumper. Press Go!
-Add a wheel first
-Build inside the dashed box
-You did it! The ball is home!
 red
 orange
 yellow
@@ -262,8 +229,53 @@ pink
 brown
 black
 white
+circle
+square
+triangle
+star
+heart
+diamond
+moon
+oval
 
-## Batch 6: numbers and letters
+## Batch 6: Build & race, Gadget workshop
+
+Three
+Two
+One
+Go!
+You won! Brilliant driving!
+Second place! Well done!
+Third! Great racing!
+The red car
+The blue car
+The yellow car
+Draw a longer road first!
+Build a machine to take the ball to the green flag
+Build anything you like!
+Here is a car with a bumper. Press Go!
+Add a wheel first
+Build inside the dashed box
+You did it! The ball is home!
+
+## Batch 7: Coo
+
+Hello!
+Hello there!
+Let's learn!
+Let's play!
+Peekaboo!
+Hooray!
+Brilliant!
+Clever you!
+Have another go!
+Oops!
+Your turn!
+Tap the picture!
+Bye bye! See you soon!
+Night night!
+
+## Batch 8: numbers and letters
 
 One!
 Two!

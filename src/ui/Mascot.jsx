@@ -8,6 +8,7 @@
 // On the home screen he potters about on his hill and does things at random (sleepier at night). Tap him and he
 // giggles. Games tell him how it's going (cooReact) and he can point and say things (cooSay).
 import { useState, useEffect, useRef } from 'preact/hooks';
+import { getState } from '../lib/store.js';
 
 const P = {
   idle: 's1-idle', idle2: 's2-idle', hello: 's1-hello', wave: 's1-waving', waveHigh: 's2-high', welcome: 's1-welcome',
@@ -35,6 +36,17 @@ const ready = fetch('./mascot/frames.json').then((r) => (r.ok ? r.json() : null)
 // Smooth video clips of Coo (scripts/video-to-clip.py), used instead of a pose whenever there is one
 let clips = null;
 const clipsReady = fetch('./mascot/clips.json').then((r) => (r.ok ? r.json() : null)).then((c) => { clips = c; }).catch(() => {});
+
+// Coo's own little noises (cut from his videos by scripts/coo-sounds.py), played when he's tapped
+let noises = [], lastNoise = -1;
+fetch('./sounds/sounds.json').then((r) => (r.ok ? r.json() : null)).then((j) => { noises = (j?.coo || []).map((f) => `./sounds/${f}`); }).catch(() => {});
+function cooNoise() {
+  if (!noises.length || !getState().settings.voice) return;
+  let k = Math.floor(Math.random() * noises.length);
+  if (noises.length > 1 && k === lastNoise) k = (k + 1) % noises.length;
+  lastNoise = k;
+  try { const a = new Audio(noises[k]); a.volume = isNight() ? .45 : .8; a.play().catch(() => {}); } catch { /* no sound */ }
+}
 
 const listeners = new Set();
 /** Tell Coo what happened: 'right', 'wrong', 'done', 'start', 'tap', or { say: 'text' }, { point: 'right' | 'left' }. */
@@ -207,7 +219,7 @@ export function Coo({ roam = true, size = '200px', range = 0.5, greet = '', clas
         right: async () => { burst(['⭐', '✨', '💛'], 5); await hop(20, pick(['cheer', 'yay'])); await setPose('wellDone'); await wait(700); },
         wrong: async () => { await setPose(pick(['scratch', 'listen'])); await sway(3, 2, 900); },
         done: ACTIONS.spin, start: async () => { await setPose('yourTurn'); await wait(1200); },
-        tap: async () => { burst(['💛', '⭐', '✨'], 6); await hop(16, 'giggle'); await setPose('giggle'); await sway(3, 4, 800); },
+        tap: async () => { cooNoise(); burst(['💛', '⭐', '✨'], 6); await hop(16, 'giggle'); await setPose('giggle'); await sway(3, 4, 800); },
       }[w];
       const f = f0 && REACTION_CLIP[w] ? clipFirst(pick(REACTION_CLIP[w]), f0) : f0;
       if (f) start(f);

@@ -8,6 +8,7 @@ import { parentGate } from '../ui/ParentGate.jsx';
 import { haptic } from '../lib/native.js';
 import { say } from '../lib/speak.js';
 import { Coo, cooReact } from '../ui/Mascot.jsx';
+import { Art } from '../lib/art.jsx';
 import { useUpdate, hasUpdate } from '../lib/updater.js';
 
 export const CATEGORIES = [
@@ -102,7 +103,7 @@ export function Home({ go }) {
           <div class="cats">
             {CATEGORIES.map((x, i) => (
               <button type="button" key={x.id} class={`cat ${x.tone}`} style={{ '--i': i }} onClick={(ev) => choose(x, ev)}>
-                <span class="cat-ico">{x.icon}</span>
+                <Art name={`cat-${x.id}`} emoji={x.icon} class="cat-ico" />
                 <b class="cat-label">{x.label}</b>
                 <span class="cat-mini">{x.mini.map((e) => <i key={e}>{e}</i>)}</span>
               </button>
@@ -115,7 +116,7 @@ export function Home({ go }) {
             <div class="game-grid">
               {[...now, ...(more ? later : [])].map((x, i) => (
                 <button type="button" key={x.id} class={`game t${i % 5}`} style={{ '--i': i }} onClick={(ev) => open(x, ev)}>
-                  <span class="game-ico">{x.icon}</span><b>{x.label}</b>
+                  <Art name={`game-${x.id}`} emoji={x.icon} class="game-ico" /><b>{x.label}</b>
                 </button>
               ))}
               {later.length > 0 && !more && <button type="button" class="game more" style={{ '--i': now.length }} onClick={() => { haptic('light'); setMore(true); }}><span class="game-ico">＋</span><b>More</b></button>}

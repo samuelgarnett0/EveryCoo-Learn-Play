@@ -15,6 +15,7 @@ SRC = f'branding/coo-clips/{src}.mp4'
 W, H, FPS = 1280, 720, 24
 XF = 6                    # cross-fade length at each join, frames
 MARGIN = 10               # frames left out either side of a head turn
+MAX_BLINK = 6            # frames: a quick blink; anything longer is cut
 SEARCH = 16               # how far either side of a join to look for the best-matching frames
 
 raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', SRC, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True, check=True).stdout
@@ -36,13 +37,31 @@ usual = np.nanmedian(off)
 turn = np.abs(off - usual) > .018                      # beak well off its usual place: head turned
 bad = np.zeros(n, bool)
 for i in np.nonzero(turn)[0]: bad[max(0, i - MARGIN): i + MARGIN + 1] = True
-# stretches without head turns, at least 1.5 s long
+# long eyes-shut moments (smiling with his eyes closed) make him look sleepy: keep only quick blinks
+def eyes(f):
+    f = f.astype(np.int16)
+    r, g, b = f[..., 0], f[..., 1], f[..., 2]
+    coo = (g - np.maximum(r, b)) < 30
+    ys, xs = np.nonzero(coo); top, bot = ys.min(), ys.max(); h = bot - top
+    band = np.zeros_like(coo); band[int(top + .15 * h): int(top + .34 * h), max(0, int(xs.mean() - .25 * h)): int(xs.mean() + .25 * h)] = True
+    return int((band & coo & (np.maximum(np.maximum(r, g), b) < 110)).sum())
+eye = np.array([eyes(f) for f in mid])
+shut = eye < np.median(eye) * .55
+i = 0
+while i < n:
+    if not shut[i]: i += 1; continue
+    j = i
+    while j < n and shut[j]: j += 1
+    if j - i > MAX_BLINK: bad[max(0, i - 4): j + 4] = True      # longer than a blink: leave it out
+    i = j
+print(f'eyes shut {shut.mean() * 100:.0f}% of the source; leaving out shut spells longer than {MAX_BLINK / FPS:.2f} s')
+# stretches without head turns or long shut eyes, at least 1.5 s long
 runs, i = [], 0
 while i < n:
     if bad[i]: i += 1; continue
     j = i
     while j < n and not bad[j]: j += 1
-    if j - i >= FPS * 1.5: runs.append([i, j])
+    if j - i >= FPS * 1.0: runs.append([i, j])
     i = j
 print('kept stretches (s):', [(round(a / FPS, 2), round(b / FPS, 2)) for a, b in runs])
 

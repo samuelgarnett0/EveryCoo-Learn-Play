@@ -6,7 +6,7 @@ import { useState, useMemo, useEffect, useRef } from 'preact/hooks';
 import { useStore, getState, setState, uid, currentChild, ageMonths } from '../lib/store.js';
 import { haptic } from '../lib/native.js';
 import { say } from '../lib/speak.js';
-import { useArt } from '../lib/art.js';
+import { useArt, Art } from '../lib/art.jsx';
 import { startSession, endSession, logAnswer } from '../lib/playlog.js';
 import { Card, Btn, Field, openSheet, toast, confirmDelete } from '../ui/kit.jsx';
 import { onBack } from '../lib/nav.js';
@@ -388,9 +388,9 @@ function Player({ id }) {
     <div class="sr-full learn-full">
       <div class="sr-top">
         <KidClose onClose={closeGame} onHint={tell} what="the game" />
-        <b class="sr-title">{g.icon} {g.label}</b>
+        <b class="sr-title"><Art name={`game-${g.id}`} emoji={g.icon} class="sr-title-ico" /> {g.label}</b>
         {chips && <div class="lf-decks">{chips.map((d) => (
-          <button type="button" key={d.id} class={`lf-deck ${deckId === d.id ? 'on' : ''} ${/^[\w ]+$/.test(d.icon) ? 'txt' : ''}`} {...kidTap(() => { haptic('light'); setDeck(d.id); })} aria-label={d.label}>{d.icon}</button>
+          <button type="button" key={d.id} class={`lf-deck ${deckId === d.id ? 'on' : ''} ${/^[\w ]+$/.test(d.icon) ? 'txt' : ''}`} {...kidTap(() => { haptic('light'); setDeck(d.id); })} aria-label={d.label}><Art name={`deck-${id}-${d.id}`} emoji={d.icon} /></button>
         ))}</div>}
         {canPin && <button type="button" class={`sr-btn ${pinned ? 'on' : ''}`} onClick={pin} aria-label={pinned ? 'Screen pinned' : 'Pin the screen'}>📌</button>}
       </div>

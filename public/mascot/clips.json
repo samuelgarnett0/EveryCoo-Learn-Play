@@ -10,15 +10,15 @@
   "idle": {
    "file": "idle.webm",
    "poster": "idle.webp",
-   "frames": 221,
+   "frames": 404,
    "fps": 24,
    "loop": true,
    "speed": 1.4,
    "box": [
-    160,
-    140,
-    198,
-    306
+    164,
+    146,
+    190,
+    300
    ]
   }
  }

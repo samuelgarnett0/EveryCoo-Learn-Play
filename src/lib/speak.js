@@ -12,6 +12,23 @@ loadClips();
 /** A clip's key: lower case, letters and numbers only, words joined by '-' ("Where's the dog?" → wheres-the-dog). */
 export const clipKey = (t) => String(t).toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
+/**
+ * Cover a whole line with recorded pieces, fewest pieces first: "Where's the dog?" → "where's the" + "dog".
+ * Returns the clip files in order, or null if any word has no recording (then the phone's voice says it all).
+ */
+function cover(line, map) {
+  const words = String(line).toLowerCase().replace(/['’]/g, '').split(/[^a-z0-9]+/).filter(Boolean);
+  if (!words.length) return null;
+  const best = new Array(words.length + 1).fill(null); best[words.length] = [];
+  for (let i = words.length - 1; i >= 0; i--) {
+    for (let j = words.length; j > i; j--) {
+      const f = map[words.slice(i, j).join('-')];
+      if (f && best[j] && (!best[i] || best[j].length + 1 < best[i].length)) best[i] = [f, ...best[j]];
+    }
+  }
+  return best[0];
+}
+
 function stop() {
   if (playing) { playing.cancelled = true; playing.audio?.pause(); playing = null; }
   try { if (!isNative && typeof speechSynthesis !== 'undefined') speechSynthesis.cancel(); } catch { /* none */ }
@@ -53,7 +70,7 @@ export async function say(line) {
   const parts = (Array.isArray(line) ? line : [line]).filter(Boolean);
   stop();
   const map = await loadClips();
-  const files = parts.map((p) => map[clipKey(p)]);
-  if (files.length && files.every(Boolean)) { playClips(files); return true; }
+  const files = cover(parts.join(' '), map);
+  if (files) { playClips(files); return true; }
   return phoneVoice(parts.join(' '));
 }

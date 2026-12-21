@@ -9,3 +9,10 @@ export function useArt() {
   useEffect(() => { ready.then(() => set(1)); }, []);
   return (word) => (map[word] ? `./art/${map[word]}` : null);
 }
+
+/** A symbol: its drawn picture when there is one (public/art, art.json), else the emoji. */
+export function Art({ name, emoji, class: c = '' }) {
+  const art = useArt();
+  const src = name && art(name);
+  return src ? <img class={`art ${c}`} src={src} alt="" draggable={false} /> : <span class={c}>{emoji}</span>;
+}
