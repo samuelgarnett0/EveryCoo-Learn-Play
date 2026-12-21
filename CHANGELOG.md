@@ -1,6 +1,8 @@
 # Changelog
 
 ## 0.1.0 (not released yet)
+- Coo's idle is now a seamless 9-second loop (no visible reset), made from the longer idle videos with the head turns
+  left out
 - Calm Coo: his idle clip loops, a little faster than drawn (gentler at night), and only every 45–90 seconds does he
   do something else (2–4 minutes at night); tapping him still makes him react
 - Coo's idle back at a full 24 frames a second (12 made it look steppy; phones play 24 without dropping frames)

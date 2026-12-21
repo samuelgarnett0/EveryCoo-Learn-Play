@@ -15,7 +15,8 @@ Until the clips arrive, the app animates Coo smoothly from single poses (hops, s
 4. Download the MP4 and send it to Claude with its name from the list (e.g. "wave"). A few at a time is fine.
    Claude saves it as `branding/coo-clips/<name>.mp4` and runs `python3 -I scripts/video-to-clip.py <name>`.
 
-**Done so far:** idle (10 s, loops: breathing, blinks and glances; it works really well).
+**Done so far:** idle. Made from the 30 s idle (the original plus two extensions): head turns cut out, the best
+stretch joined seamlessly end to start (`python3 -I scripts/idle-loop.py idle-ext30 idle-loop`), 9 s, loops.
 
 **Why the first idle looks a little steppy:** Gemini drew about 6 new drawings a second and held each for 4
 frames (old-style cartoon "on fours"). Software in-betweening was tried and makes his eyes ghost, so the fix
@@ -81,6 +82,13 @@ Action:
 | `coo-sleep.mp4` | 4, loops | Coo sits on the floor fast asleep, eyes closed, breathing slowly, head nodding gently. |
 | `coo-wake-up.mp4` | 3 | Coo, sitting asleep, wakes up, rubs his eyes, smiles and stands up. |
 | `coo-flap.mp4` | 3 | Coo flaps his wings fast and lifts a little off the floor, hovers happily, and lands softly. |
+
+**Slow motion (recommended, your idea):** add this line to every action:
+*"The whole action happens in slow motion, at exactly half its normal speed, smooth and continuous."*
+The app then plays the clip at double speed (`--speed 2` when converting), so every second of movement has twice
+as many in-between drawings. Clips that aren't slowed down are played at 1.4×.
+
+**No head turns in idle clips:** add *"He keeps facing the viewer the whole time; no turning or tilting his head."*
 
 Loops: for the clips marked "loops", it helps to add *"The last frame matches the first frame, for a seamless loop."*
 

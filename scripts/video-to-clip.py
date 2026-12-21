@@ -32,6 +32,7 @@ def main():
     ap.add_argument('name'); ap.add_argument('--loop', action='store_true'); ap.add_argument('--fps', type=int, default=24)
     ap.add_argument('--start', type=float, default=0); ap.add_argument('--end', type=float, default=None)
     ap.add_argument('--src', default=None)
+    ap.add_argument('--speed', type=float, default=1.4, help='how fast the app plays it: 1.4 for normal Gemini clips, 2 for ones made at half speed')
     a = ap.parse_args()
     src = Path(a.src) if a.src else ROOT / 'branding/coo-clips' / f'{a.name}.mp4'
     OUT.mkdir(parents=True, exist_ok=True)
@@ -71,7 +72,7 @@ def main():
     man = OUT.parent / 'clips.json'
     m = json.loads(man.read_text()) if man.exists() else {}
     m['canvas'] = {'width': W, 'height': H, 'footX': FOOT_X, 'groundY': GROUND, 'body': BODY}
-    m.setdefault('clips', {})[a.name] = {'file': f'{a.name}.webm', 'poster': f'{a.name}.webp', 'frames': len(files), 'fps': a.fps, 'loop': a.loop, 'box': [x0, y0, x1 - x0, y1 - y0]}
+    m.setdefault('clips', {})[a.name] = {'file': f'{a.name}.webm', 'poster': f'{a.name}.webp', 'frames': len(files), 'fps': a.fps, 'loop': a.loop, 'speed': a.speed, 'box': [x0, y0, x1 - x0, y1 - y0]}
     man.write_text(json.dumps(m, indent=1))
     size = (OUT / f'{a.name}.webm').stat().st_size
     print(f'{a.name}: {len(files)} frames, {size // 1024} KB, scale {k:.2f}')
