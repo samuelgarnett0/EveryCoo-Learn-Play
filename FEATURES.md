@@ -8,8 +8,10 @@ EveryCoo: Learn & Play: calm, ad-free learning and play for children aged about 
 - Big game tiles, with the games for the child's age first
 - Games open full screen and sideways, with forgiving taps for little hands
 - Words said aloud: recorded voice clips when there are some, else the phone's own voice
-- 12 games: Look & say, My people & things (family photos), Rhymes, Find it, Who says that?, Feelings,
-  Counting, Matching pairs, Colours & shapes, Opposites, What comes next?, Letters & sounds
+- 16 games: Look & say, My people & things (family photos), Rhymes, Find it, Who says that?, Feelings,
+  Counting, Matching pairs, Colours & shapes, Opposites, What comes next?, Letters & sounds, Colouring,
+  Build & race (draw a road, race it), Trace it (numbers and letters), Gadget workshop (build a machine of
+  wheels and sticks to push the ball home; 5 levels and free play, each level tested to be solvable)
 - To close a game: hold ✕ and, still holding, tap the second ✕ on the other side
 - Child lock while playing (system bars hidden, back gesture blocked at the edges) and optional screen pinning
 

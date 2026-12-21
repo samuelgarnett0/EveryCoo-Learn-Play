@@ -32,11 +32,13 @@ when the apps are signed with the same certificate.
 ### Package visibility (Android 11+)
 
 Learn & Play's manifest has `<queries>` for `app.eyebaby.tracker` and `app.eyebaby.tracker.store`.
-**EveryCoo needs the same the other way:** `<queries><package android:name="app.everycoo.learnplay" /></queries>`.
+**EveryCoo needs the same the other way:** `<queries>` with `<package android:name="app.everycoo.learnplay" />` and `<package android:name="app.everycoo.learnplay.og" />`.
 
 ## Learn & Play → EveryCoo: play history
 
-Authority: **`app.everycoo.learnplay.play`** (read only; `insert`/`update`/`delete` throw).
+Authority: **`app.everycoo.learnplay.play`** for the Google Play app, **`app.everycoo.learnplay.og.play`** for
+the personal OG build (same contract). EveryCoo should read whichever is installed (both, if both are).
+Read only; `insert`/`update`/`delete` throw.
 Every query ignores `selection`, `selectionArgs` and `sortOrder`: paging uses the query parameters below only.
 `limit` is 1 to 500, default 200.
 

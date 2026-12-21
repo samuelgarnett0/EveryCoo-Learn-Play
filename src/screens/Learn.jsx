@@ -11,6 +11,10 @@ import { startSession, endSession, logAnswer } from '../lib/playlog.js';
 import { Card, Btn, Field, openSheet, toast, confirmDelete } from '../ui/kit.jsx';
 import { onBack } from '../lib/nav.js';
 import { Coo } from '../ui/Mascot.jsx';
+import { Colouring, PICTURES } from './learn/Colouring.jsx';
+import { Tracing, SETS as TRACE_SETS } from './learn/Tracing.jsx';
+import { Racetrack } from './learn/Racetrack.jsx';
+import { Gadgets, LEVELS } from './learn/Gadgets.jsx';
 import { createPortal } from 'preact/compat';
 import { kidTap, KidClose } from '../ui/kidSafe.jsx';
 import { setBookView, setChildLock, setPinned, canPin } from '../lib/bookView.js';
@@ -65,7 +69,13 @@ const GAMES = [
   { id: 'opposites', icon: '↔️', label: 'Opposites', from: 30, desc: 'Big and small, hot and cold' },
   { id: 'order', icon: '➡️', label: 'What comes next?', from: 30, desc: 'Put the steps of the day in order' },
   { id: 'letters', icon: '🔤', label: 'Letters & sounds', from: 36, desc: 'a is for apple – getting ready for school' },
+  { id: 'colouring', icon: '🖍️', label: 'Colouring', from: 18, desc: 'Tap to fill, or scribble with a crayon' },
+  { id: 'race', icon: '🏎️', label: 'Build & race', from: 30, desc: 'Draw a road with a finger, then race it' },
+  { id: 'trace', icon: '✍️', label: 'Trace it', from: 36, desc: 'Follow the star to write numbers and letters' },
+  { id: 'gadgets', icon: '🔧', label: 'Gadget workshop', from: 42, desc: 'Build a machine of wheels and sticks to get the ball home' },
 ];
+// drawing and building games: Coo stays out of the way of little fingers
+const NO_COO = ['rhymes', 'colouring', 'race', 'trace', 'gadgets'];
 
 const shuffle = (a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 const sayCard = (c) => say(c.letter ? `${c[2].split(' ')[1]}. ${c[1]}` : c[2] ? `${c[1]}. ${c[2]}` : c[1]);
@@ -307,8 +317,9 @@ export function PhotoCards() {
 }
 
 // ---------- the page ----------
-const DECK_CHIPS = { look: DECKS, find: DECKS, colours: DECKS.filter((d) => d.id === 'colours' || d.id === 'shapes'), photos: [{ id: 'look', icon: '🎴', label: 'Look & say' }, { id: 'find', icon: '🔎', label: 'Find it' }] };
-const FIRST_DECK = { look: 'animals', find: 'animals', colours: 'colours', photos: 'look' };
+const DECK_CHIPS = { look: DECKS, find: DECKS, colours: DECKS.filter((d) => d.id === 'colours' || d.id === 'shapes'), photos: [{ id: 'look', icon: '🎴', label: 'Look & say' }, { id: 'find', icon: '🔎', label: 'Find it' }],
+  colouring: PICTURES, trace: TRACE_SETS, gadgets: LEVELS.map((l) => ({ id: String(l.id), icon: l.goal ? String(l.id) : '⭐', label: l.name })) };
+const FIRST_DECK = { look: 'animals', find: 'animals', colours: 'colours', photos: 'look', colouring: 'fish', trace: 'num', gadgets: '1' };
 
 function Game({ id, m, deckId }) {
   const choices = choicesFor(m);
@@ -334,6 +345,10 @@ function Game({ id, m, deckId }) {
   if (id === 'letters') return <LookSay logWord={false} cards={LETTER_CARDS} />;
   if (id === 'rhymes') return <Rhymes />;
   if (id === 'photos') return <Photos choices={choices} mode={deckId} />;
+  if (id === 'colouring') return <Colouring pictureId={deckId} />;
+  if (id === 'trace') return <Tracing setId={deckId} />;
+  if (id === 'race') return <Racetrack />;
+  if (id === 'gadgets') return <Gadgets levelId={deckId} />;
   return null;
 }
 
@@ -375,12 +390,12 @@ function Player({ id }) {
         <KidClose onClose={closeGame} onHint={tell} what="the game" />
         <b class="sr-title">{g.icon} {g.label}</b>
         {chips && <div class="lf-decks">{chips.map((d) => (
-          <button type="button" key={d.id} class={`lf-deck ${deckId === d.id ? 'on' : ''}`} {...kidTap(() => { haptic('light'); setDeck(d.id); })} aria-label={d.label}>{d.icon}</button>
+          <button type="button" key={d.id} class={`lf-deck ${deckId === d.id ? 'on' : ''} ${/^[\w ]+$/.test(d.icon) ? 'txt' : ''}`} {...kidTap(() => { haptic('light'); setDeck(d.id); })} aria-label={d.label}>{d.icon}</button>
         ))}</div>}
         {canPin && <button type="button" class={`sr-btn ${pinned ? 'on' : ''}`} onClick={pin} aria-label={pinned ? 'Screen pinned' : 'Pin the screen'}>📌</button>}
       </div>
       <div class="sr-stage lf-stage"><Game id={id} m={m} deckId={deckId} key={`${id}-${deckId}`} /></div>
-      {id !== 'rhymes' && <Coo roam={false} size="22cqmin" class="coo-game" />}
+      {!NO_COO.includes(id) && <Coo roam={false} size="22cqmin" class="coo-game" />}
       {hint && <div class="sr-hint" role="status">{hint}</div>}
     </div>
   );

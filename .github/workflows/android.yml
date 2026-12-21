@@ -66,9 +66,10 @@ jobs:
             (umask 077; echo "$SIDELOAD_KEYSTORE_B64" | base64 -d > "$SIDELOAD_KEYSTORE_FILE")
           fi
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon --stacktrace
+          ./gradlew assemblePlayDebug assembleOgDebug --no-daemon --stacktrace
           rm -f "$RUNNER_TEMP/sideload.jks"
-          cp app/build/outputs/apk/debug/app-debug.apk ../learn-play.apk
+          cp app/build/outputs/apk/play/debug/app-play-debug.apk ../learn-play.apk
+          cp app/build/outputs/apk/og/debug/app-og-debug.apk ../learn-play-og.apk
 
       - name: Build the Play Store bundle (.aab), signed with the upload key
         working-directory: android
@@ -82,25 +83,25 @@ jobs:
             export UPLOAD_KEYSTORE_FILE="$RUNNER_TEMP/upload.jks"
             (umask 077; echo "$UPLOAD_KEYSTORE_B64" | base64 -d > "$UPLOAD_KEYSTORE_FILE")
           fi
-          ./gradlew bundleRelease --no-daemon --stacktrace
+          ./gradlew bundlePlayRelease --no-daemon --stacktrace
           rm -f "$RUNNER_TEMP/upload.jks"
           if [ "$HAS_UPLOAD_KEY" != "true" ]; then echo "No upload key secrets yet: the bundle built (unsigned) but isn't published."; exit 0; fi
-          cp app/build/outputs/bundle/release/app-release.aab ../learn-play.aab
+          cp app/build/outputs/bundle/playRelease/app-play-release.aab ../learn-play.aab
           keytool -printcert -jarfile ../learn-play.aab | grep -E "Owner|SHA256" | head -3
           if keytool -printcert -jarfile ../learn-play.aab | grep -q "CN=Android Debug"; then echo "::error::bundle is debug-signed"; exit 1; fi
 
       - name: Children's app checks (Google Play Families)
         run: |
           AAPT2=$(ls -d $ANDROID_HOME/build-tools/*/ | sort -V | tail -1)aapt2
-          for f in learn-play.apk; do
+          for f in learn-play.apk learn-play-og.apk; do
             PERMS=$($AAPT2 dump permissions $f | sed -n "s/^uses-permission: name='\([^']*\)'.*/\1/p" | sort)
             echo "$f permissions:"; echo "$PERMS"
             # the only permissions this app may ever ask for
-            ALLOWED='^(android\.permission\.INTERNET|android\.permission\.VIBRATE|app\.everycoo\.permission\.FAMILY_DATA|app\.everycoo\.learnplay\.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION)$'
+            ALLOWED='^(android\.permission\.INTERNET|android\.permission\.VIBRATE|app\.everycoo\.permission\.FAMILY_DATA|app\.everycoo\.learnplay(\.og)?\.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION)$'
             if echo "$PERMS" | grep -vE "$ALLOWED" | grep .; then echo "::error::$f asks for a permission that isn't allowed (above)"; exit 1; fi
             MAN=$($AAPT2 dump xmltree --file AndroidManifest.xml $f)
             # the shared-data permission must be signature level (protectionLevel 0x2)
-            if ! echo "$MAN" | grep -A3 'E: permission' | grep -q 'protectionLevel.*=0x2'; then echo "::error::FAMILY_DATA isn't signature-protected"; exit 1; fi
+            if ! echo "$MAN" | grep -A4 'FAMILY_DATA"' | grep -q 'protectionLevel.*=0x0*2$'; then echo "::error::FAMILY_DATA isn't signature-protected"; exit 1; fi
             if ! echo "$MAN" | grep -A6 'PlayLogProvider' | grep -q 'readPermission.*FAMILY_DATA'; then echo "::error::the play-history provider isn't protected"; exit 1; fi
             if echo "$MAN" | grep -q 'allowBackup.*=0xffffffff'; then echo "::error::cloud backup is on"; exit 1; fi
             if echo "$MAN" | grep -qE 'android\.permission\.DUMP|AD_ID|REQUEST_INSTALL_PACKAGES'; then echo "::error::$f mentions DUMP, AD_ID or REQUEST_INSTALL_PACKAGES"; exit 1; fi
@@ -116,6 +117,7 @@ jobs:
           name: learn-play
           path: |
             learn-play.apk
+            learn-play-og.apk
             learn-play.aab
 
       - name: Publish to "latest" release
@@ -128,8 +130,11 @@ jobs:
           make_latest: ${{ github.ref_name == 'main' }}
           body: |
             Built from ${{ github.sha }} on `${{ github.ref_name }}`.
-            **learn-play.apk** – install on an Android phone or tablet (allow "Install unknown apps" when asked).
+            **learn-play-og.apk** – your personal build, "Learn & Play OG": everything unlocked, installs next to the Play one.
+            **learn-play.apk** – a preview of the Google Play version (allow "Install unknown apps" when asked).
             **learn-play.aab** (when the upload key secrets are set) – the signed bundle for Google Play.
           files: |
             learn-play.apk
+            learn-play-og.apk
+            learn-play-og.apk
             learn-play.aab

@@ -1,6 +1,6 @@
 # Google Play Console answers
 
-App: **EveryCoo: Learn & Play** · package `app.everycoo.learnplay` (to confirm) · support email **EveryCoo.app@gmail.com**
+App: **EveryCoo: Learn & Play** · package `app.everycoo.learnplay` · support email **EveryCoo.app@gmail.com**
 
 ## Before the first upload: app signing (important)
 

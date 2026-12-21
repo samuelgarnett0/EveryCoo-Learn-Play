@@ -61,6 +61,9 @@
             </intent-filter>
         </activity>
 
+        <!-- androidx's profile installer brings a receiver guarded by android.permission.DUMP: not wanted here -->
+        <receiver android:name="androidx.profileinstaller.ProfileInstallReceiver" tools:node="remove" />
+
         <!-- Play history for EveryCoo: read only, signature permission only (docs/LINK.md) -->
         <provider
             android:name=".PlayLogProvider"

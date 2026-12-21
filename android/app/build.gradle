@@ -45,6 +45,22 @@ android {
             }
         }
     }
+    // Two apps from one project, installable side by side:
+    //  play – the Google Play app (app.everycoo.learnplay)
+    //  og   – the personal test build (app.everycoo.learnplay.og), "Learn & Play OG", everything unlocked
+    flavorDimensions = ['channel']
+    productFlavors {
+        play {
+            dimension 'channel'
+        }
+        og {
+            dimension 'channel'
+            applicationIdSuffix '.og'
+            resValue 'string', 'app_name', 'Learn & Play OG'
+            resValue 'string', 'title_activity_main', 'Learn & Play OG'
+        }
+    }
+    buildFeatures { buildConfig = true; resValues = true }
     buildTypes {
         debug {
             if (System.getenv('SIDELOAD_KEYSTORE_FILE')) signingConfig signingConfigs.sideload

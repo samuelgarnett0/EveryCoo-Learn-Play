@@ -64,7 +64,15 @@ def cut(path, cols, names, sheet_no):
             # only low down (between the legs and feet): his eyes are pure white too and must stay
             cy = ndimage.center_of_mass(np.ones_like(plab), plab, range(1, pn + 1))
             body = np.nonzero(~outside)[0]; top, bot = body.min(), body.max()
-            big = [i + 1 for i, z in enumerate(area) if z > 160 and cy[i][0] > top + .68 * (bot - top)]
+            # …or ringed by the red neckerchief (gaps between the tie's ends)
+            red = (crop[..., 0] > 170) & (crop[..., 1].astype(int) < 150) & (crop[..., 2].astype(int) < 130)
+            big = []
+            for i, z in enumerate(area):
+                if z > 160 and cy[i][0] > top + .68 * (bot - top): big.append(i + 1); continue
+                if z < 25: continue
+                pocket = plab == i + 1
+                ring = ndimage.binary_dilation(pocket, iterations=4) & ~pocket
+                if red[ring].mean() > .12: big.append(i + 1)
             outside |= ndimage.binary_dilation(np.isin(plab, big), iterations=1)
         inside = ~outside
         for f in LABEL_ROWS:
@@ -86,6 +94,17 @@ def cut(path, cols, names, sheet_no):
         safe = np.maximum(alpha, 1e-3)[..., None]
         rgb = np.where(band[..., None], np.clip((c - (1 - alpha[..., None]) * 255) / safe, 0, 255), c)
         crop = rgb.astype(np.uint8)
+        # the ground shadow: a pale grey-blue ellipse under the feet. Make it a soft, darker, see-through
+        # shadow, so whatever Coo stands on shows through it.
+        ys_, xs_ = np.nonzero(alpha > .5); top2, bot2 = ys_.min(), ys_.max()
+        yy = np.arange(alpha.shape[0])[:, None]
+        cf = crop.astype(int)
+        shade = (alpha > 0) & (yy > bot2 - .09 * (bot2 - top2)) & (cf[..., 2] >= cf[..., 0] - 4) & (cf.min(axis=2) > 175)
+        shade = ndimage.binary_opening(shade, iterations=1)
+        if shade.any():
+            soft = ndimage.gaussian_filter(shade.astype(np.float32), 2.5)
+            crop = np.where(shade[..., None], np.array([46, 42, 58], np.uint8), crop)
+            alpha = np.where(shade | ((alpha < .99) & (soft > .05) & (yy > bot2 - .09 * (bot2 - top2))), np.minimum(soft * 1.3, 1) * .5, alpha)
         rgba = np.dstack([crop, (alpha * 255).round().astype(np.uint8)])
         ys, xs = np.nonzero(alpha > .5)
         bottom = ys.max()

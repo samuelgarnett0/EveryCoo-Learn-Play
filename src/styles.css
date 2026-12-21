@@ -281,3 +281,64 @@ a { color: inherit; text-decoration: none; }
 .coo:active img { scale: .96; }
 .coo-game { position: absolute; z-index: 3; left: max(8px, env(safe-area-inset-left)); bottom: max(4px, env(safe-area-inset-bottom)); width: 22cqmin; min-width: 70px; }
 .coo-game .coo { left: 50% !important; }
+
+/* Colouring, Trace it, Build & race, Gadget workshop (from EveryCoo, in this app's colours) */
+.lf-deck.txt { font-size: 14px; font-weight: 800; color: var(--g-ink); }
+.col-wrap, .tr-wrap, .rt-wrap, .gw-wrap { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; gap: 2cqw; }
+.col-tools, .col-palette, .rt-side, .gw-parts, .gw-actions { display: flex; flex-direction: column; gap: 1.6cqmin; align-items: center; justify-content: center; flex: none; }
+.col-palette { display: grid; grid-template-columns: repeat(2, auto); }
+.col-tool, .gw-part, .rt-btn { width: 15cqmin; height: 15cqmin; min-width: 48px; min-height: 48px; border-radius: 18px; border: 2px solid var(--g-line); background: var(--g-chip); color: var(--g-ink); font-size: 7cqmin; display: grid; place-items: center; touch-action: none; }
+.col-tool.on, .gw-part.on { background: var(--g-card); border-color: var(--terracotta); box-shadow: 0 0 0 3px color-mix(in srgb, var(--terracotta) 35%, transparent); }
+.col-swatch { width: 12.5cqmin; height: 12.5cqmin; min-width: 42px; min-height: 42px; border-radius: 50%; border: 3px solid var(--g-line); box-shadow: inset 0 -4px 0 rgba(0,0,0,.18); }
+.col-swatch.on { border-color: var(--g-card); transform: scale(1.12); box-shadow: 0 0 0 4px color-mix(in srgb, var(--g-ink) 30%, transparent), inset 0 -4px 0 rgba(0,0,0,.18); }
+.col-page { height: 100%; max-height: 100cqh; width: auto; aspect-ratio: 4 / 3; max-width: 70cqw; touch-action: none; border-radius: 14px; box-shadow: 0 6px 18px rgba(30,50,80,.15); }
+:root[data-theme='dark'] .col-page, :root[data-theme='dark'] .tr-board, :root[data-theme='dark'] .gw-canvas { filter: brightness(.85); }
+.col-page.crayon { cursor: crosshair; }
+.col-fills > * { stroke: none; transition: fill .2s; }
+.col-lines polyline { fill: none; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.col-outline > * { fill: none; stroke: #2b2420; stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; pointer-events: none; }
+.col-outline > .solid { fill: #2b2420; }
+.tr-board { height: 100%; width: auto; aspect-ratio: 120 / 155; max-width: 60cqw; touch-action: none; }
+.tr-paper { fill: #f3ecdf; }
+.tr-rule { stroke: #b9b0a0; stroke-width: .8; } .tr-rule.dash { stroke-dasharray: 3 3; } .tr-rule.base { stroke: #8a8070; stroke-width: 1.2; }
+.tr-ghost { fill: none; stroke: #ddd3c2; stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; }
+.tr-guide { fill: none; stroke: #9e9484; stroke-width: 1.4; stroke-dasharray: 2.5 3.5; stroke-linecap: round; }
+.tr-ink { fill: none; stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; }
+.tr-start { fill: #7fae6e; stroke: #fff; stroke-width: 1.5; }
+.tr-num { fill: #fff; font-size: 7.5px; font-weight: 800; text-anchor: middle; pointer-events: none; }
+.tr-star { font-size: 11px; text-anchor: middle; dominant-baseline: central; pointer-events: none; opacity: .9; }
+.tr-head { fill: #fff; stroke: #2b2420; stroke-width: 1.5; }
+.tr-board.done .tr-ink { animation: tr-pop .6s ease; }
+@keyframes tr-pop { 50% { stroke-width: 16; } }
+.rt-field { height: 100%; width: auto; aspect-ratio: 16 / 9; max-width: 78cqw; touch-action: none; border-radius: 18px; }
+.rt-grass { fill: #86a06a; }
+:root[data-theme='dark'] .rt-grass { fill: #4d5f45; }
+.rt-deco { font-size: 34px; text-anchor: middle; dominant-baseline: central; opacity: .85; pointer-events: none; }
+.rt-tip { fill: rgba(255,250,240,.9); font-size: 30px; font-weight: 800; text-anchor: middle; pointer-events: none; }
+.rt-kerb { fill: none; stroke: #e8e2d6; stroke-width: 62; stroke-linecap: round; stroke-linejoin: round; }
+.rt-road { fill: none; stroke: #55545c; stroke-width: 52; stroke-linecap: round; stroke-linejoin: round; }
+.rt-line { fill: none; stroke: #f3ecdf; stroke-width: 3; stroke-dasharray: 16 14; stroke-linecap: round; }
+.rt-start { fill: #fff; stroke: #222; stroke-width: 2; }
+.rt-flag { font-size: 34px; text-anchor: middle; }
+.rt-count { font-size: 140px; font-weight: 900; fill: #fffaf0; text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: rgba(0,0,0,.3); stroke-width: 8; }
+.rt-me { filter: drop-shadow(0 0 6px rgba(255,255,255,.8)); }
+.rt-pick { width: 13cqmin; height: 13cqmin; min-width: 44px; min-height: 44px; border-radius: 50%; border: 3px solid var(--g-line); font-size: 6cqmin; }
+.rt-pick.on { border-color: var(--g-card); transform: scale(1.12); }
+.rt-btn { width: auto; padding: 0 2.4cqmin; font-size: 5.2cqmin; font-weight: 800; white-space: nowrap; }
+.rt-btn.go { background: #7fae6e; border-color: #a3c993; color: #fff; }
+.rt-btn.off { opacity: .5; }
+.rt-pedal { width: 30cqmin; height: 30cqmin; min-width: 96px; min-height: 96px; border-radius: 50%; border: 5px solid #a3c993; background: #6f9d5f; color: #fff; font-size: 9cqmin; font-weight: 900; box-shadow: 0 8px 0 #4b6e40; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.rt-pedal.on { transform: translateY(6px); box-shadow: 0 2px 0 #4b6e40; background: #7fae6e; }
+.rt-lap { color: var(--g-ink); font-weight: 800; font-size: 4.6cqmin; }
+.gw-canvas { flex: 1; min-width: 0; height: 100%; touch-action: none; }
+.gw-part span { color: var(--c, var(--g-ink)); font-weight: 900; }
+.gw-part:disabled { opacity: .4; }
+.gw-won { font-size: 12cqmin; animation: fc-in .5s cubic-bezier(.3,.7,.3,1.3); }
+@container (max-aspect-ratio: 6 / 5) {
+  .col-wrap, .tr-wrap, .rt-wrap, .gw-wrap { flex-direction: column; }
+  .col-tools, .rt-side, .gw-parts, .gw-actions { flex-direction: row; flex-wrap: wrap; }
+  .col-palette { grid-template-columns: repeat(5, auto); }
+  .col-page, .rt-field { height: auto; width: 100%; max-width: none; max-height: 60cqh; }
+  .tr-board { height: auto; max-height: 80cqh; width: 100%; max-width: 86cqw; }
+  .gw-canvas { width: 100%; height: auto; flex: 1; min-height: 0; }
+}

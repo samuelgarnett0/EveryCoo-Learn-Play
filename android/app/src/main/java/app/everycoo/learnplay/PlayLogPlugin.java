@@ -21,6 +21,15 @@ public class PlayLogPlugin extends Plugin {
 
     private SQLiteDatabase db() { return PlayLogDb.get(getContext()).getWritableDatabase(); }
 
+    /** Which build this is: "og" (personal, everything unlocked) or "play". */
+    @PluginMethod
+    public void build(PluginCall call) {
+        JSObject r = new JSObject();
+        r.put("flavor", BuildConfig.FLAVOR);
+        r.put("version", BuildConfig.VERSION_NAME);
+        call.resolve(r);
+    }
+
     @PluginMethod
     public void session(PluginCall call) {
         SQLiteDatabase db = db();
