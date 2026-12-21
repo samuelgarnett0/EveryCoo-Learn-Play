@@ -1,44 +1,127 @@
-// The child's home: who's playing, and big game tiles – games for their age first.
+// The child's home: a little world. Sky, drifting clouds, the sun (or the moon at night) and rolling hills,
+// with Coo on his hill at the bottom left. Two big choices – Learn and Play – then a few big tiles for that
+// choice, the ones for the child's age first. Everything squishes, bounces and answers a tap.
+import { useState, useEffect } from 'preact/hooks';
 import { useStore, setState, currentChild, ageMonths, getState } from '../lib/store.js';
 import { GAMES, openLearnGame, photosOf } from './Learn.jsx';
 import { parentGate } from '../ui/ParentGate.jsx';
 import { haptic } from '../lib/native.js';
-import { Coo } from '../ui/Mascot.jsx';
+import { say } from '../lib/speak.js';
+import { Coo, cooReact } from '../ui/Mascot.jsx';
+
+export const CATEGORIES = [
+  { id: 'learn', label: 'Learn', icon: '🔤', mini: ['🐶', '🔢', '🍎'], tone: 't0', hello: "Let's learn!",
+    games: ['look', 'find', 'sounds', 'photos', 'feel', 'count', 'colours', 'opposites', 'order', 'letters', 'trace'] },
+  { id: 'play', label: 'Play', icon: '🎨', mini: ['🖍️', '🏎️', '🔧'], tone: 't1', hello: "Let's play!",
+    games: ['colouring', 'pairs', 'rhymes', 'race', 'gadgets'] },
+];
+const isNight = () => document.documentElement.dataset.night === '1' || document.documentElement.dataset.theme === 'dark';
+
+/** A little burst of sparkles where a finger landed. */
+export function sparkle(ev, chars = ['✨', '⭐', '💛']) {
+  const x = ev?.clientX ?? innerWidth / 2, y = ev?.clientY ?? innerHeight / 2;
+  for (let i = 0; i < 6; i++) {
+    const s = document.createElement('span'); s.className = 'sparkle'; s.textContent = chars[i % chars.length];
+    s.style.left = `${x}px`; s.style.top = `${y}px`;
+    const a = (i / 6) * Math.PI * 2; s.style.setProperty('--dx', `${Math.cos(a) * 60}px`); s.style.setProperty('--dy', `${Math.sin(a) * 60}px`);
+    document.body.appendChild(s); setTimeout(() => s.remove(), 900);
+  }
+}
+
+function Sky() {
+  const night = isNight();
+  const [poke, setPoke] = useState({});
+  const tap = (k) => (ev) => { haptic('light'); sparkle(ev, k === 'sun' ? ['☀️', '✨'] : k === 'moon' ? ['⭐', '✨'] : ['💧', '☁️']); setPoke((p) => ({ ...p, [k]: (p[k] || 0) + 1 })); };
+  return (
+    <div class="sky" aria-hidden="true">
+      {night && <div class="stars">{Array.from({ length: 18 }, (_, i) => <i key={i} style={{ left: `${(i * 37) % 100}%`, top: `${(i * 23) % 45}%`, animationDelay: `${(i % 6) * .7}s` }} />)}</div>}
+      <button type="button" tabIndex={-1} class={`orb ${night ? 'moon' : 'sun'}`} key={`o${poke.sun || 0}${poke.moon || 0}`} onClick={tap(night ? 'moon' : 'sun')} />
+      {[0, 1, 2].map((i) => <button type="button" tabIndex={-1} key={`c${i}-${poke[`c${i}`] || 0}`} class={`cloud c${i} ${poke[`c${i}`] ? 'poked' : ''}`} onClick={tap(`c${i}`)} />)}
+    </div>
+  );
+}
+
+function Hills() {
+  const [wig, setWig] = useState(-1);
+  return (
+    <div class="hills" aria-hidden="true">
+      <svg viewBox="0 0 1200 300" preserveAspectRatio="none" class="hill back"><path d="M0 150 C200 60 380 90 560 140 C760 195 940 70 1200 120 L1200 300 L0 300 Z" /></svg>
+      <svg viewBox="0 0 1200 300" preserveAspectRatio="none" class="hill mid"><path d="M0 200 C260 150 520 230 760 190 C960 160 1080 200 1200 180 L1200 300 L0 300 Z" /></svg>
+      <svg viewBox="0 0 1200 300" preserveAspectRatio="none" class="hill front"><path d="M0 150 C120 110 300 110 420 170 C560 240 900 230 1200 240 L1200 300 L0 300 Z" /></svg>
+      <div class="flowers">{['🌼', '🌷', '🌼', '🌸', '🌼'].map((f, i) => (
+        <button type="button" tabIndex={-1} key={i} class={`flower f${i} ${wig === i ? 'wig' : ''}`} onClick={(ev) => { haptic('light'); sparkle(ev, ['🐝', '✨']); setWig(i); setTimeout(() => setWig(-1), 700); }}>{f}</button>
+      ))}</div>
+    </div>
+  );
+}
 
 export function Home({ go }) {
   const s = useStore();
   const kid = currentChild(s);
   const m = ageMonths(kid.birth);
-  const now = GAMES.filter((x) => m >= x.from), later = GAMES.filter((x) => m < x.from);
-  const open = (x) => {
-    if (x.id === 'photos' && !photosOf(getState()).length) { parentGate(() => go('grownups'), 'Grown-ups add photo cards'); return; }
-    openLearnGame(x.id);
+  const [cat, setCat] = useState(null);
+  const [more, setMore] = useState(false);
+  useEffect(() => { setMore(false); }, [cat]);
+  const choose = (c, ev) => {
+    haptic('medium'); sparkle(ev); say(c.hello); cooReact({ say: c.hello }); cooReact('tap');
+    setTimeout(() => setCat(c.id), 260);
   };
-  const tile = (x, i) => (
-    <button type="button" key={x.id} class={`tile t${i % 5}`} onClick={() => open(x)}>
-      <span class="tile-ico">{x.icon}</span><b>{x.label}</b>
-    </button>
-  );
+  const open = (x, ev) => {
+    sparkle(ev);
+    if (x.id === 'photos' && !photosOf(getState()).length) { parentGate(() => go('grownups'), 'Grown-ups add photo cards'); return; }
+    setTimeout(() => openLearnGame(x.id), 180);
+  };
+  const c = CATEGORIES.find((x) => x.id === cat);
+  const games = c ? c.games.map((id) => GAMES.find((g) => g.id === id)).filter(Boolean) : [];
+  const now = games.filter((g) => m >= g.from), later = games.filter((g) => m < g.from);
   return (
-    <div class="screen home">
-      <header class="home-head">
-        <div class="brand"><span class="brand-mark" aria-hidden="true" /><div><h1>Learn &amp; Play</h1><small>EveryCoo</small></div></div>
-        <button type="button" class="grown-btn" onClick={() => parentGate(() => go('grownups'), 'The grown-ups area')} aria-label="Grown-ups area">🔒 Grown-ups</button>
+    <div class="world">
+      <Sky />
+      <Hills />
+      <header class="world-top">
+        {c ? <button type="button" class="round-btn back-btn" onClick={() => { haptic('light'); setCat(null); }} aria-label="Back">‹</button>
+          : <div class="brand"><span class="brand-mark" aria-hidden="true" /><b>Learn &amp; Play</b></div>}
+        {s.children.length > 1 && (
+          <div class="kids" role="radiogroup" aria-label="Who's playing?">
+            {s.children.map((k) => (
+              <button type="button" key={k.id} role="radio" aria-checked={k.id === kid.id} class={`kid ${k.id === kid.id ? 'on' : ''}`} style={{ '--kc': k.colour }}
+                onClick={() => { haptic('light'); setState({ childId: k.id }); cooReact({ say: `Hello, ${k.name}!` }); }}>
+                <span class="kid-dot">{k.name.slice(0, 1).toUpperCase()}</span><span class="kid-name">{k.name}</span>
+              </button>
+            ))}
+          </div>
+        )}
+        <button type="button" class="round-btn lock-btn" onClick={() => parentGate(() => go('grownups'), 'The grown-ups area')} aria-label="Grown-ups area">🔒</button>
       </header>
-      {s.children.length > 1 && (
-        <div class="kids" role="radiogroup" aria-label="Who's playing?">
-          {s.children.map((c) => (
-            <button type="button" key={c.id} role="radio" aria-checked={c.id === kid.id} class={`kid ${c.id === kid.id ? 'on' : ''}`} style={{ '--kc': c.colour }}
-              onClick={() => { haptic('light'); setState({ childId: c.id }); }}>
-              <span class="kid-dot">{c.name.slice(0, 1).toUpperCase()}</span>{c.name}
-            </button>
-          ))}
-        </div>
-      )}
-      <Coo size="min(34vw, 170px)" class="home-coo" />
-      {kid.name && <p class="hello">Hello, <b>{kid.name}</b>! What shall we play?</p>}
-      <div class="tiles">{now.map(tile)}</div>
-      {later.length > 0 && <><h3 class="tiles-h">When you're a little older</h3><div class="tiles later">{later.map(tile)}</div></>}
+
+      <main class={`world-main ${c ? 'in' : ''}`} key={cat || 'home'}>
+        {!c && (
+          <div class="cats">
+            {CATEGORIES.map((x, i) => (
+              <button type="button" key={x.id} class={`cat ${x.tone}`} style={{ '--i': i }} onClick={(ev) => choose(x, ev)}>
+                <span class="cat-ico">{x.icon}</span>
+                <b class="cat-label">{x.label}</b>
+                <span class="cat-mini">{x.mini.map((e) => <i key={e}>{e}</i>)}</span>
+              </button>
+            ))}
+          </div>
+        )}
+        {c && (
+          <div class="games">
+            <h2 class="games-h">{c.icon} {c.label}</h2>
+            <div class="game-grid">
+              {[...now, ...(more ? later : [])].map((x, i) => (
+                <button type="button" key={x.id} class={`game t${i % 5}`} style={{ '--i': i }} onClick={(ev) => open(x, ev)}>
+                  <span class="game-ico">{x.icon}</span><b>{x.label}</b>
+                </button>
+              ))}
+              {later.length > 0 && !more && <button type="button" class="game more" style={{ '--i': now.length }} onClick={() => { haptic('light'); setMore(true); }}><span class="game-ico">＋</span><b>More</b></button>}
+            </div>
+          </div>
+        )}
+      </main>
+
+      <Coo size="var(--coo-size)" class="home-coo" greet={kid.name ? `Hello, ${kid.name}!` : 'Hello!'} />
     </div>
   );
 }

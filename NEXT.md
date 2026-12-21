@@ -3,6 +3,7 @@
 ## Waiting on
 - Signing secrets in this repo (see README)
 - Sticker sheets and voice clips from the user: cut up into `public/art` and `public/voice`
+- Coo video clips (branding/coo-animation-prompts.md): turn into frames, key out the green, play them as clips
 
 ## Then
 - **One-off unlock** (decided): some games free, the rest unlocked once with Google Play Billing, in the Play
@@ -10,5 +11,4 @@
   games are free, and the price
 - EveryCoo side of the link (in EveryCoo's chat, from docs/LINK.md; agree which game stats EveryCoo shows): `.family` provider, `<queries>` for this app, reading play history
 - A golden/badged launcher icon for the OG build, so the two are easy to tell apart
-- More Coo frames if wanted (see notes in the chat)
 - A child playing on a different tablet: ask the user

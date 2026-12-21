@@ -27,11 +27,12 @@ function App() {
   useEffect(() => { setWindowBg(getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#1b1d24'); });
   return (
     <>
-      <main class="scroller">
-        {page === 'home' && <Home go={go} />}
-        {page === 'grownups' && <Grownups go={go} />}
-        {page === 'privacy' && <Privacy go={go} />}
-      </main>
+      {page === 'home' ? <Home go={go} /> : (
+        <main class="scroller">
+          {page === 'grownups' && <Grownups go={go} />}
+          {page === 'privacy' && <Privacy go={go} />}
+        </main>
+      )}
       <LearnHost />
       <ParentGateHost />
       <Overlays />

@@ -395,7 +395,7 @@ function Player({ id }) {
         {canPin && <button type="button" class={`sr-btn ${pinned ? 'on' : ''}`} onClick={pin} aria-label={pinned ? 'Screen pinned' : 'Pin the screen'}>📌</button>}
       </div>
       <div class="sr-stage lf-stage"><Game id={id} m={m} deckId={deckId} key={`${id}-${deckId}`} /></div>
-      {!NO_COO.includes(id) && <Coo roam={false} size="22cqmin" class="coo-game" />}
+      {!NO_COO.includes(id) && <Coo roam={false} size="min(26vh, 20vw)" class="coo-game" />}
       {hint && <div class="sr-hint" role="status">{hint}</div>}
     </div>
   );

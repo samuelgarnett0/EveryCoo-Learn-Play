@@ -1,6 +1,10 @@
 # Changelog
 
 ## 0.1.0 (not released yet)
+- New home: a little world with Coo on his hill, two big choices (Learn, Play), then a few big bouncy tiles
+- Coo moves smoothly: one clean pose at a time with real animation (no more jerky frame-flicking), his own
+  shadow that shrinks when he jumps, and a speech bubble
+- Games: the close buttons always sit above the game, so they can't get stuck behind it
 - New app, split from EveryCoo: 16 games, full screen and sideways, with the two-handed close
 - Gadget workshop: the ready-made car has a real bumper and pushes the ball; the ball can't be climbed;
   invisible walls keep machines on the screen; levels 4 and 5 reshaped so every level can be solved (tested)
