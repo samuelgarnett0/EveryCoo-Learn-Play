@@ -1,6 +1,8 @@
 # Changelog
 
 ## 0.1.0 (not released yet)
+- Coo's first real animation: a smooth 24-frames-a-second idle (breathing, blinking, glancing) from a Gemini video,
+  with the green keyed out; more clips replace his pose animations as they arrive
 - New home: a little world with Coo on his hill, two big choices (Learn, Play), then a few big bouncy tiles
 - Coo moves smoothly: one clean pose at a time with real animation (no more jerky frame-flicking), his own
   shadow that shrinks when he jumps, and a speech bubble

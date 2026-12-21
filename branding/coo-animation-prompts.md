@@ -12,7 +12,10 @@ Until the clips arrive, the app animates Coo smoothly from single poses (hops, s
 1. In Gemini, choose **Video** (Veo).
 2. Attach **`branding/coo-standing-hires.png`** (the big standing Coo) as the reference picture every time.
 3. Paste the **shared prompt**, then the clip's own line from the list at the end of it.
-4. Download the MP4 and name it as in the list (e.g. `coo-wave.mp4`). Send them to Claude, a few at a time is fine.
+4. Download the MP4 and send it to Claude with its name from the list (e.g. "wave"). A few at a time is fine.
+   Claude saves it as `branding/coo-clips/<name>.mp4` and runs `python3 -I scripts/video-to-clip.py <name>`.
+
+**Done so far:** idle (10 s, loops: breathing, blinks and glances; it works really well).
 5. If a clip comes out wrong (Coo changes shape, the camera moves, the background isn't plain green), just
    make it again. GIFs are fine too if that's easier, as long as the background is the same flat green.
 

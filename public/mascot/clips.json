@@ -1,0 +1,18 @@
+{
+ "canvas": {
+  "width": 520,
+  "height": 480,
+  "footX": 260,
+  "groundY": 440,
+  "body": 288
+ },
+ "clips": {
+  "idle": {
+   "file": "idle.webm",
+   "poster": "idle.webp",
+   "frames": 240,
+   "fps": 24,
+   "loop": true
+  }
+ }
+}

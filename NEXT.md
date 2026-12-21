@@ -3,7 +3,7 @@
 ## Waiting on
 - Signing secrets in this repo (see README)
 - Sticker sheets and voice clips from the user: cut up into `public/art` and `public/voice`
-- Coo video clips (branding/coo-animation-prompts.md): turn into frames, key out the green, play them as clips
+- Coo video clips (branding/coo-animation-prompts.md): idle done; the rest as they arrive (scripts/video-to-clip.py)
 
 ## Then
 - **One-off unlock** (decided): some games free, the rest unlocked once with Google Play Billing, in the Play

@@ -28,6 +28,10 @@ const ready = fetch('./mascot/frames.json').then((r) => (r.ok ? r.json() : null)
   if (m) Object.values(P).forEach((f) => { const i = new Image(); i.src = `./mascot/frames/${f}.webp`; });
 }).catch(() => {});
 
+// Smooth video clips of Coo (scripts/video-to-clip.py), used instead of a pose whenever there is one
+let clips = null;
+const clipsReady = fetch('./mascot/clips.json').then((r) => (r.ok ? r.json() : null)).then((c) => { clips = c; }).catch(() => {});
+
 const listeners = new Set();
 /** Tell Coo what happened: 'right', 'wrong', 'done', 'start', 'tap', or { say: 'text' }, { point: 'right' | 'left' }. */
 export function cooReact(what) { listeners.forEach((f) => f(what)); }
@@ -50,8 +54,33 @@ export function Coo({ roam = true, size = '200px', range = 0.5, greet = '', clas
     const a = e.animate(frames, { fill: 'forwards', ...opts });
     return a.finished.catch(() => {});
   };
+  // ---- video clips ----
+  const fadeTo = (showVideo) => {
+    const s = state.current, v = el.current.v, img = [el.current.a, el.current.b][s.front];
+    if (!v || !img) return;
+    v.animate([{ opacity: showVideo ? 0 : 1 }, { opacity: showVideo ? 1 : 0 }], { duration: 160, fill: 'forwards' });
+    img.animate([{ opacity: showVideo ? 1 : 0 }, { opacity: showVideo ? 0 : 1 }], { duration: 160, fill: 'forwards' });
+  };
+  /** Play a clip if there is one (returns false if not). A looping clip keeps going until a pose takes over. */
+  const playClip = async (name, loop = false) => {
+    const c = clips?.clips?.[name], v = el.current.v, s = state.current;
+    if (!c || !v) return false;
+    if (v.dataset.name !== name) { v.src = `./mascot/clips/${c.file}`; v.dataset.name = name; }
+    v.loop = loop;
+    try { v.currentTime = 0; await v.play(); } catch { return false; }
+    if (!s.clip) { s.clip = true; fadeTo(true); }
+    if (!loop) await new Promise((r) => { v.onended = r; });
+    return true;
+  };
+  const stopClip = () => {
+    const s = state.current, v = el.current.v;
+    if (!s.clip || !v) return;
+    s.clip = false; fadeTo(false); setTimeout(() => { if (!state.current.clip) v.pause(); }, 200);
+  };
+
   const setPose = async (key, pop = true) => {
     const f = P[key] || key; const s = state.current;
+    if (s.clip) stopClip();
     if (s.pose === f) return;
     s.pose = f;
     const imgs = [el.current.a, el.current.b]; const next = imgs[1 - s.front], cur = imgs[s.front];
@@ -137,19 +166,22 @@ export function Coo({ roam = true, size = '200px', range = 0.5, greet = '', clas
     return 'wave';
   };
 
+  // a clip for an action, when there is one, plays instead of the pose version
+  const doAction = (name) => async () => { if (!(await playClip(name))) await ACTIONS[name](); };
+
   // one thing at a time: start(fn) cancels the loop, does fn, then carries on pottering about
   const start = async (fn) => {
     const me = ++run.current;
     try { await fn(); } catch { /* interrupted */ }
     if (me !== run.current) return;
-    await setPose('idle', false);
+    if (!(await playClip('idle', true))) await setPose('idle', false);
     await wait((isNight() ? 4000 : 1800) + Math.random() * (isNight() ? 6000 : 3500));
-    if (me === run.current) start(ACTIONS[choose()]);
+    if (me === run.current) start(doAction(choose()));
   };
 
   useEffect(() => {
     let alive = true;
-    ready.then(() => { if (!alive) return; setReady(1); requestAnimationFrame(() => start(async () => { await ACTIONS.hello(); if (greet) say(greet); })); });
+    Promise.all([ready, clipsReady]).then(() => { if (!alive) return; setReady(1); requestAnimationFrame(() => start(async () => { await ACTIONS.hello(); if (greet) say(greet); })); });
     const react = (w) => {
       if (w && typeof w === 'object') {
         if (w.say) say(w.say);
@@ -177,6 +209,9 @@ export function Coo({ roam = true, size = '200px', range = 0.5, greet = '', clas
         <div class="coo-jump" ref={(e) => (el.current.jump = e)}>
           <div class="coo-flip" ref={(e) => (el.current.flip = e)} style={{ transformOrigin: origin }}>
             <div class="coo-body" ref={(e) => (el.current.body = e)} style={{ transformOrigin: origin }}>
+              {clips?.canvas && (() => { const c = clips.canvas, fx = meta.footX ?? meta.width / 2, k = (meta.body || 288) / c.body;
+                return <video ref={(e) => (el.current.v = e)} class="coo-clip" muted playsInline preload="auto" disablePictureInPicture aria-hidden="true"
+                  style={{ left: `${((fx - c.footX * k) / meta.width) * 100}%`, top: `${((meta.groundY - c.groundY * k) / meta.height) * 100}%`, width: `${((c.width * k) / meta.width) * 100}%`, height: `${((c.height * k) / meta.height) * 100}%` }} />; })()}
               <button type="button" class="coo-breathe" style={{ transformOrigin: origin, aspectRatio: `${meta.width} / ${meta.height}` }} aria-label="Coo" tabIndex={-1}
                 onClick={() => cooReact('tap')}>
                 <img ref={(e) => (el.current.a = e)} src={`./mascot/frames/${P.idle}.webp`} alt="" draggable={false} />

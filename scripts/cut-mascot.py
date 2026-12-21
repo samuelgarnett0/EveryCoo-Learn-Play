@@ -129,7 +129,7 @@ def main():
         canvas = Image.new('RGBA', (cw, ch), (0, 0, 0, 0))
         canvas.paste(im, (round((left - f['ax']) * k) + 2, round((up - f['ay']) * k) + 2), im)
         canvas.save(OUT / f"{f['name']}.webp", 'WEBP', quality=86, method=6)
-    meta = {'width': cw, 'height': ch, 'groundY': round(up * k) + 2, 'frames': [f['name'] for f in frames]}
+    meta = {'width': cw, 'height': ch, 'groundY': round(up * k) + 2, 'footX': round(left * k) + 2, 'frames': [f['name'] for f in frames]}
     (OUT.parent / 'frames.json').write_text(json.dumps(meta, indent=1))
     print(f'{len(frames)} frames, canvas {cw}x{ch}')
 

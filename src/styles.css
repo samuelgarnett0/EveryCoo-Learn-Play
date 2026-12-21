@@ -461,3 +461,4 @@ a { color: inherit; text-decoration: none; }
 .kid-close-2 { z-index: 200; }
 
 @media (orientation: landscape) and (max-height: 520px) { .games-h { display: none; } .world-main { padding-top: calc(var(--safe-top) + 72px); } .game-grid { --tile: clamp(84px, min(14vw, (100vh - var(--safe-top) - 110px - var(--hill-h) * .45) / 2.2), 150px); max-height: calc(100vh - var(--safe-top) - 96px - var(--hill-h) * .4); } }
+.coo-clip { position: absolute; opacity: 0; pointer-events: none; object-fit: contain; }
