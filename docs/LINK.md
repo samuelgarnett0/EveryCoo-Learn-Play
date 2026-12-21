@@ -142,10 +142,13 @@ Learn & Play keeps about 120 days in the app's own view, and everything in the d
 
 ## EveryCoo → Learn & Play: children
 
-Learn & Play reads, in this order, the first that answers:
+Learn & Play reads the first of these that answers. The OG (test) build tries EveryCoo's own hand-installed
+build first; the Play build tries EveryCoo from the Play Store first:
 
-- `content://app.eyebaby.tracker.store.family/children`
-- `content://app.eyebaby.tracker.family/children`
+| Learn & Play build | first | then |
+|---|---|---|
+| OG (`app.everycoo.learnplay.og`) | `content://app.eyebaby.tracker.family/children` | `content://app.eyebaby.tracker.store.family/children` |
+| Play (`app.everycoo.learnplay`) | `content://app.eyebaby.tracker.store.family/children` | `content://app.eyebaby.tracker.family/children` |
 
 So EveryCoo provides authority **`${applicationId}.family`**, path `/children`, protected by the same
 permission (`android:readPermission="app.everycoo.permission.FAMILY_DATA"`, `exported="true"`), read only, with:

@@ -1,6 +1,10 @@
 # Changelog
 
 ## 0.1.0 (not released yet)
+- Find Coo is properly hard by level 10: hundreds of things, fake Coos in other scarf colours, Coo partly
+  hidden; zoom and a clue for when it's too hard
+- Back on the home screen asks before leaving the app; with Learn or Play open, Back goes back to the two choices
+- The OG build reads children from EveryCoo's own test build first (the Play build from EveryCoo on Play first)
 - Six new games: Find Coo, Spot them all, Silly words, Coo needs help!, Robot route, Sledge ride
 - Pin the whole app from the home screen (📌) so children can wander anywhere in it but not out of it;
   Grown-ups → Screen pinning turns the home 📌 and each game's 📌 on or off

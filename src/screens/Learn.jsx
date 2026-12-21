@@ -9,7 +9,7 @@ import { say } from '../lib/speak.js';
 import { useArt, Art } from '../lib/art.jsx';
 import { startSession, endSession, logAnswer } from '../lib/playlog.js';
 import { Card, Btn, Field, openSheet, toast, confirmDelete } from '../ui/kit.jsx';
-import { onBack } from '../lib/nav.js';
+import { onBack } from '../lib/nav.jsx';
 import { Coo } from '../ui/Mascot.jsx';
 import { musicHold } from '../lib/music.js';
 import { Colouring, PICTURES } from './learn/Colouring.jsx';

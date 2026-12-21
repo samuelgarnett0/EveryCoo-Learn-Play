@@ -16,6 +16,7 @@ export const THEMES = [
   { id: 'space', name: 'In space', bg: ['#2b3150', '#4a4f78'], fill: '🚀🛸🪐🌙⭐🌟☄️👽🛰️🌍👩‍🚀🔭🌌✨'.match(/\p{Extended_Pictographic}(\u200D\p{Extended_Pictographic})?\uFE0F?/gu) },
 ];
 const DECOYS = ['🐦', '🐤', '🐧', '🦜', '🕊️', '🐥'];
+const FAKE_HUES = ['hue-rotate(170deg)', 'hue-rotate(250deg)', 'grayscale(1) brightness(1.05)', 'hue-rotate(90deg)', 'hue-rotate(300deg) saturate(1.4)'];
 export const LEVELS = Array.from({ length: 10 }, (_, i) => ({ id: i + 1, theme: THEMES[i % THEMES.length] }));
 
 function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
@@ -23,19 +24,30 @@ function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>>
 /** Lay out a picture: a jittered grid of things, a few overlapping. */
 function scene(level, mode) {
   const r = rng(level * 7919 + (mode === 'spot' ? 17 : 0)), th = LEVELS[(level - 1) % LEVELS.length].theme;
-  const n = mode === 'coo' ? 14 + level * 9 : 30 + level * 6;
+  // Find Coo gets properly hard: up to ~250 things, overlapping, Coo down to a few % of the picture
+  const n = mode === 'coo' ? Math.round(30 + level * level * 2.2 + level * 4) : 30 + level * 6;
   const cols = Math.ceil(Math.sqrt(n * 16 / 9)), rows = Math.ceil(n / cols);
   const items = [];
-  const size = mode === 'coo' ? Math.max(4.2, 9 - level * 0.5) : Math.max(5, 8 - level * 0.3);   // % of the picture's width
+  const size = mode === 'coo' ? Math.max(3.2, 8.5 - level * 0.55) : Math.max(5, 8 - level * 0.3);   // % of the picture's width
   for (let k = 0; k < cols * rows && items.length < n; k++) {
     const c = k % cols, rw = Math.floor(k / cols);
     items.push({ e: th.fill[Math.floor(r() * th.fill.length)], x: ((c + 0.15 + r() * 0.7) / cols) * 100, y: ((rw + 0.15 + r() * 0.7) / rows) * 100, s: size * (0.8 + r() * 0.5), rot: (r() - 0.5) * 30, flip: r() < 0.5 });
   }
   for (let i = items.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [items[i], items[j]] = [items[j], items[i]]; }
   if (mode === 'coo') {
-    if (level >= 3) for (let d = 0; d < Math.min(8, level - 1); d++) items[d + 1].e = DECOYS[d % DECOYS.length];
-    const coo = items[0];   // first in the list = drawn first, so later things can overlap him a little
-    return { th, items: items.slice(1), coo: { x: coo.x, y: coo.y, s: size * (level < 4 ? 1.3 : 1.05) } };
+    if (level >= 3) for (let d = 0; d < Math.min(14, level + 1); d++) items[d + 1].e = DECOYS[d % DECOYS.length];
+    const coo = items[0], cs = size * (level < 3 ? 1.25 : level < 6 ? 1 : 0.85);
+    // fake Coos: the same bird with a different-coloured scarf (and body tint), from level 2
+    const fakes = level < 2 ? [] : items.slice(20, 20 + Math.min(24, level * 2 + (level > 5 ? level : 0))).map((it, i) => {
+      it.fake = true; return { x: it.x, y: it.y, s: cs * (0.9 + r() * 0.2), hue: FAKE_HUES[i % FAKE_HUES.length], flip: r() < 0.5 };
+    });
+    // from level 4, a thing or two sits over part of Coo
+    const cover = [];
+    if (level >= 4) for (let k = 0; k < (level >= 7 ? 2 : 1); k++) {
+      const a = r() * Math.PI * 2, d = cs * (0.38 - level * 0.012);
+      cover.push({ e: th.fill[Math.floor(r() * th.fill.length)], x: coo.x + Math.cos(a) * d, y: coo.y + Math.sin(a) * d * 1.6, s: cs * 1.05, rot: (r() - 0.5) * 30, flip: r() < 0.5 });
+    }
+    return { th, items: [...items.slice(1).filter((it) => !it.fake), ...cover], fakes, coo: { x: coo.x, y: coo.y, s: cs } };
   }
   // spot: eight different things that appear once; the rest never use them
   const counts = {}; items.forEach((it) => { counts[it.e] = (counts[it.e] || 0) + 1; });
@@ -52,6 +64,9 @@ export function Seek({ mode, levelId, onNext }) {
   const sc = useMemo(() => scene(level, mode), [level, mode]);
   const [found, setFound] = useState([]);
   const [miss, setMiss] = useState(null);
+  const [zoom, setZoom] = useState(false);
+  const [hint, setHint] = useState(0);
+  const misses = useRef(0);
   const started = useRef(Date.now());
   const done = mode === 'coo' ? found.length > 0 : found.length === sc.targets.length;
   useEffect(() => { const t = setTimeout(() => say(mode === 'coo' ? `${sc.th.name}. Where's Coo?` : `${sc.th.name}. Can you find all ${sc.targets.length} things?`), 400); return () => clearTimeout(t); }, []);
@@ -60,21 +75,32 @@ export function Seek({ mode, levelId, onNext }) {
   const tapThing = (it, ev) => {
     if (done) return;
     if (mode === 'spot' && it.target && !found.includes(it.e)) { haptic('light'); const f = [...found, it.e]; setFound(f); say(f.length === sc.targets.length ? 'You found them all! Brilliant!' : 'Found it!'); return; }
-    const b = ev.currentTarget.closest('.sk-pic').getBoundingClientRect();
+    const b = ev.currentTarget.closest('.sk-in').getBoundingClientRect();
     setMiss({ x: ((ev.clientX - b.left) / b.width) * 100, y: ((ev.clientY - b.top) / b.height) * 100, k: Date.now() });
-    if (mode === 'coo' && DECOYS.includes(it.e)) say('That bird isn\'t Coo! Look for his scarf');
+    misses.current++;
+    if (mode === 'coo' && (it.fake || DECOYS.includes(it.e))) say(it.fake ? 'That\'s not Coo! Coo\'s scarf is orange' : 'That bird isn\'t Coo! Look for his orange scarf');
   };
   const tapCoo = () => { if (done) return; haptic('light'); setFound(['coo']); say('You found Coo! Peekaboo!'); };
   return (
     <div class="sk-wrap">
-      <div class="sk-pic" style={{ '--a': sc.th.bg[0], '--b': sc.th.bg[1] }}>
+      <div class={`sk-pic ${zoom ? 'zoom' : ''}`} style={{ '--a': sc.th.bg[0], '--b': sc.th.bg[1] }}>
+       <div class="sk-in">
         {mode === 'coo' && <img class={`sk-coo ${done ? 'found' : ''}`} src="mascot/frames/s1-idle.webp" alt="" style={{ left: `${sc.coo.x}%`, top: `${sc.coo.y}%`, width: `${sc.coo.s}%` }} onClick={tapCoo} />}
+        {mode === 'coo' && sc.fakes.map((f, i) => (
+          <img key={`f${i}`} class="sk-coo fake" src="mascot/frames/s1-idle.webp" alt="" style={{ left: `${f.x}%`, top: `${f.y}%`, width: `${f.s}%`, filter: f.hue, scale: f.flip ? '-1 1' : '1' }} onClick={(ev) => { ev.stopPropagation(); tapThing({ fake: true }, ev); }} />
+        ))}
         {sc.items.map((it, i) => (
           <span key={i} class={`sk-it ${it.target && found.includes(it.e) ? 'got' : ''}`} style={{ left: `${it.x}%`, top: `${it.y}%`, fontSize: `${it.s}cqw`, '--r': `${it.rot}deg`, '--f': it.flip ? -1 : 1 }} onClick={(ev) => { ev.stopPropagation(); tapThing(it, ev); }}>{it.e}</span>
         ))}
         {miss && <span key={miss.k} class="sk-miss" style={{ left: `${miss.x}%`, top: `${miss.y}%` }}>?</span>}
-        {done && <div class="sk-done"><span>🎉</span>{onNext && <button type="button" class="rt-btn go" {...kidTap(onNext)}>Next ➡</button>}</div>}
+        {hint > 0 && mode === 'coo' && <span key={hint} class="sk-hint" style={{ left: `${sc.coo.x + ((hint * 37) % 13) - 6}%`, top: `${sc.coo.y + ((hint * 53) % 15) - 7}%` }} />}
+       </div>
       </div>
+        {!done && <div class="sk-tools">
+          <button type="button" class={`rt-btn ${zoom ? 'on' : ''}`} {...kidTap(() => { haptic('light'); setZoom(!zoom); })} aria-label={zoom ? 'Zoom out' : 'Zoom in'}>{zoom ? '➖' : '🔍'}</button>
+          {mode === 'coo' && <button type="button" class="rt-btn" {...kidTap(() => { haptic('light'); setHint((h) => h + 1); say('Coo is somewhere in the circle'); })} aria-label="A clue">💡</button>}
+        </div>}
+        {done && <div class="sk-done"><span>🎉</span>{onNext && <button type="button" class="rt-btn go" {...kidTap(onNext)}>Next ➡</button>}</div>}
       {mode === 'spot' && (
         <div class="sk-list">{sc.targets.map((e) => <span key={e} class={`sk-want ${found.includes(e) ? 'got' : ''}`}>{e}</span>)}</div>
       )}

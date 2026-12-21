@@ -21,8 +21,10 @@ EveryCoo: Learn & Play: calm, ad-free learning and play for children aged about 
   Build & race (draw a road, race it), Trace it (numbers and letters), Gadget workshop (build a machine of
   wheels and sticks to push the ball home; 5 levels and free play, each level tested to be solvable)
 - **New games**
-  - **Find Coo**: Coo hides in a busy picture (park, beach, farm, town, under the sea, space); 10 levels, each
-    busier, Coo smaller, and from level 3 other birds to fool you
+  - **Find Coo**: Coo hides in a busy picture (park, beach, farm, town, under the sea, space); 10 levels from
+    easy (about 35 things) to properly hard (about 270 overlapping things, Coo tiny): fake Coos with blue,
+    purple, grey or green scarves from level 2, other birds from level 3, Coo partly hidden behind things
+    from level 4. 🔍 zooms in (scroll around), 💡 rings the area he's in
   - **Spot them all**: eight things to find in one big picture, ticked off along the bottom; 10 levels
   - **Silly words**: pick a thing and any describing or doing words, and it acts them out ("a lazy, hungry,
     big tiger" lies down, chomps, and is huge); 36 things, 23 words, up to 5 at once
@@ -33,6 +35,7 @@ EveryCoo: Learn & Play: calm, ad-free learning and play for children aged about 
     rocks, a key for a door, and ×2/×3 repeats with fewer slots (every level tested to be solvable)
   - **Sledge ride**: draw hills and ramps (and speedy rocket lines), press Go, and the sledge slides down them
     with real physics, collecting stars; the world is two screens wide
+- Back on the home screen asks "Leave Learn & Play?" (big "Stay and play"); Back again means stay
 - To close a game: hold ✕ and, still holding, tap the second ✕ on the other side
 - Child lock while playing (system bars hidden, back gesture blocked at the edges)
 - Screen pinning: 📌 on the home screen pins the whole app, so children can explore anywhere but not leave it

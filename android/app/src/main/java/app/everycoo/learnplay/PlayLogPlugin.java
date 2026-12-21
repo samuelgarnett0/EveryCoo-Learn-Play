@@ -17,7 +17,11 @@ import org.json.JSONObject;
 @CapacitorPlugin(name = "PlayLog")
 public class PlayLogPlugin extends Plugin {
     // EveryCoo's apps: the Play Store one first, then the personal build
-    private static final String[] EVERYCOO = { "app.eyebaby.tracker.store", "app.eyebaby.tracker" };
+    // Which EveryCoo to read the children from, first that answers. The OG (test) build reads EveryCoo's own
+    // hand-installed build (app.eyebaby.tracker) first; the Play build reads EveryCoo from the Play Store first.
+    private static final String[] EVERYCOO = "og".equals(BuildConfig.FLAVOR)
+        ? new String[] { "app.eyebaby.tracker", "app.eyebaby.tracker.store" }
+        : new String[] { "app.eyebaby.tracker.store", "app.eyebaby.tracker" };
 
     private SQLiteDatabase db() { return PlayLogDb.get(getContext()).getWritableDatabase(); }
 

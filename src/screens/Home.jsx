@@ -3,6 +3,7 @@
 // choice, the ones for the child's age first. Everything squishes, bounces and answers a tap.
 import { useState, useEffect } from 'preact/hooks';
 import { toast } from '../ui/kit.jsx';
+import { onBack } from '../lib/nav.jsx';
 import { Avatar } from './Landing.jsx';
 import { canPin, appPinned, setAppPinned } from '../lib/bookView.js';
 import { useStore, setState, currentChild, ageMonths, getState } from '../lib/store.js';
@@ -83,6 +84,7 @@ export function Home({ go, greet = 0 }) {
   const upd = useUpdate();
   useEffect(() => { musicOnHome(true); return () => musicOnHome(false); }, []);
   useEffect(() => { setMore(false); }, [cat]);
+  useEffect(() => (cat ? onBack(() => { haptic('light'); setCat(null); }) : undefined), [cat]);   // Back: out of Learn/Play first
   const choose = (c, ev) => {
     haptic('medium'); sparkle(ev); say(c.hello); cooReact('tap');
     setTimeout(() => setCat(c.id), 260);

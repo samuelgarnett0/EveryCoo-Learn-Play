@@ -13,9 +13,9 @@ import { getState, setState } from './lib/store.js';
 import { say } from './lib/speak.js';
 import { LearnHost } from './screens/Learn.jsx';
 import { ParentGateHost } from './ui/ParentGate.jsx';
-import { Overlays } from './ui/kit.jsx';
+import { Overlays, openSheet } from './ui/kit.jsx';
 import { applyLook } from './lib/night.js';
-import { onBack } from './lib/nav.js';
+import { onBack, askToLeave } from './lib/nav.jsx';
 import { setWindowBg } from './lib/bookView.js';
 import { syncChildren } from './lib/playlog.js';
 import { useStore } from './lib/store.js';
@@ -43,7 +43,7 @@ function App() {
   const kids = useStore((s) => s.children);
   useEffect(() => { syncChildren(kids); }, [kids]);
   const go = (p) => { setPage(p); document.querySelector('.scroller')?.scrollTo(0, 0); };
-  useEffect(() => (['home', 'landing', 'start'].includes(page) ? undefined : onBack(() => go(page === 'privacy' ? 'grownups' : 'home'))), [page]);
+  useEffect(() => onBack(() => (['home', 'landing', 'start'].includes(page) ? askToLeave(openSheet) : go(page === 'privacy' ? 'grownups' : 'home'))), [page]);
   useEffect(() => { setWindowBg(getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#1b1d24'); });
   return (
     <>

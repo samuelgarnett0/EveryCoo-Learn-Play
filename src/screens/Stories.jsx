@@ -13,7 +13,7 @@ import { startSession, endSession, logAnswer, sessionFinished } from '../lib/pla
 import { musicHold } from '../lib/music.js';
 import { STORIES, AGE_BANDS, storiesFor, bandStories, ageText } from '../lib/stories.js';
 import { useMediaUrl, mediaUrl } from '../lib/media.js';
-import { onBack } from '../lib/nav.js';
+import { onBack } from '../lib/nav.jsx';
 import { BookSpread, BookPage, wantsSpread, spreadOf, firstOf } from '../ui/BookSpread.jsx';
 import { setBookView, setChildLock, setPinned, canPin, releasePin, appPinned } from '../lib/bookView.js';
 import { kidTap, KidClose } from '../ui/kidSafe.jsx';
