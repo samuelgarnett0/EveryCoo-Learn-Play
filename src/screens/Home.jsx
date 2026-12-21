@@ -2,6 +2,7 @@
 // with Coo on his hill at the bottom left. Two big choices – Learn and Play – then a few big tiles for that
 // choice, the ones for the child's age first. Everything squishes, bounces and answers a tap.
 import { useState, useEffect } from 'preact/hooks';
+import { Avatar } from './Landing.jsx';
 import { useStore, setState, currentChild, ageMonths, getState } from '../lib/store.js';
 import { GAMES, openLearnGame, photosOf } from './Learn.jsx';
 import { parentGate } from '../ui/ParentGate.jsx';
@@ -60,17 +61,21 @@ function Hills() {
   );
 }
 
-export function Home({ go }) {
+let shownGreet = 0;   // Coo's entrance plays once per sign-in, not every time the home screen comes back
+export function Home({ go, greet = 0 }) {
   const s = useStore();
   const kid = currentChild(s);
   const m = ageMonths(kid.birth);
   const [cat, setCat] = useState(null);
+  const [fresh] = useState(() => { const f = greet && greet !== shownGreet; shownGreet = greet; return !!f; });
+  const [hello, setHello] = useState(fresh);
+  useEffect(() => { if (!hello) return undefined; const t = setTimeout(() => setHello(false), 5200); return () => clearTimeout(t); }, []);
   const [more, setMore] = useState(false);
   const upd = useUpdate();
   useEffect(() => { musicOnHome(true); return () => musicOnHome(false); }, []);
   useEffect(() => { setMore(false); }, [cat]);
   const choose = (c, ev) => {
-    haptic('medium'); sparkle(ev); say(c.hello); cooReact({ say: c.hello }); cooReact('tap');
+    haptic('medium'); sparkle(ev); say(c.hello); cooReact('tap');
     setTimeout(() => setCat(c.id), 260);
   };
   const open = (x, ev) => {
@@ -90,20 +95,16 @@ export function Home({ go }) {
         {c ? <button type="button" class="round-btn back-btn" onClick={() => { haptic('light'); setCat(null); }} aria-label="Back">‹</button>
           : <div class="brand"><span class="brand-mark" aria-hidden="true" /><b>Learn &amp; Play</b></div>}
         {s.children.length > 1 && (
-          <div class="kids" role="radiogroup" aria-label="Who's playing?">
-            {s.children.map((k) => (
-              <button type="button" key={k.id} role="radio" aria-checked={k.id === kid.id} class={`kid ${k.id === kid.id ? 'on' : ''}`} style={{ '--kc': k.colour }}
-                onClick={() => { haptic('light'); setState({ childId: k.id }); cooReact({ say: `Hello, ${k.name}!` }); }}>
-                <span class="kid-dot">{k.name.slice(0, 1).toUpperCase()}</span><span class="kid-name">{k.name}</span>
-              </button>
-            ))}
-          </div>
+          <button type="button" class="who-now" onClick={() => { haptic('light'); go('landing'); }} aria-label={`${kid.name} is playing. Change who's playing`}>
+            <Avatar child={kid} size="44px" /><b>{kid.name}</b>
+          </button>
         )}
         {hasUpdate(upd) && <button type="button" class="update-pill" onClick={() => parentGate(() => go('grownups'), 'A new test build is ready')}>⬇ Update</button>}
         <button type="button" class="round-btn lock-btn" onClick={() => parentGate(() => go('grownups'), 'The grown-ups area')} aria-label="Grown-ups area">🔒</button>
       </header>
 
-      <main class={`world-main ${c ? 'in' : ''}`} key={cat || 'home'}>
+      {hello && <h1 class="greet-title" aria-live="polite">Hello{kid.name ? `, ${kid.name}` : ''}!</h1>}
+      <main class={`world-main ${c ? 'in' : ''} ${hello ? 'hush' : ''}`} key={cat || 'home'}>
         {!c && (
           <div class="cats">
             {CATEGORIES.map((x, i) => (
@@ -130,7 +131,7 @@ export function Home({ go }) {
         )}
       </main>
 
-      <Coo size="var(--coo-size)" class="home-coo" greet={kid.name ? `Hello, ${kid.name}!` : 'Hello!'} />
+      <Coo size="var(--coo-size)" class="home-coo" entrance={fresh} />
     </div>
   );
 }

@@ -69,6 +69,22 @@ export const sessions = () => read().sessions;
 /** Forget all play history on this device (and in the shared database). */
 export function clearLog() { open = null; try { localStorage.removeItem(KEY); } catch { /* */ } Native?.clear().catch(() => {}); }
 
+/** Bring in EveryCoo's children (merged: a child already linked is updated, not added twice). Returns how many, or null. */
+export async function importEveryCooChildren(setState) {
+  const list = await everycooChildren();
+  if (!list) return null;
+  setState((s) => {
+    const kids = [...s.children];
+    for (const e of list) {
+      const i = kids.findIndex((k) => k.linked === e.id);
+      const c = { ...(i >= 0 ? kids[i] : { id: uid() }), linked: e.id, name: e.name, birth: e.birth || null, colour: e.colour || (i >= 0 ? kids[i].colour : '#8fc3e6') };
+      if (i >= 0) kids[i] = c; else kids.push(c);
+    }
+    return { children: kids };
+  });
+  return list.length;
+}
+
 /** EveryCoo's children (name, birthday, colour), if EveryCoo is on this phone and signed with the same key. */
 export async function everycooChildren() {
   if (!Native) return null;

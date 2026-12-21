@@ -6,6 +6,8 @@
 - Coo video clips (branding/coo-animation-prompts.md): idle done; the rest as they arrive (scripts/video-to-clip.py)
 
 ## Then
+- Children's own avatars (made in the app, shown on "Who's playing?")
+- Looking after Coo: feeding, washing, bedtime, a little home (later)
 - **One-off unlock** (decided): some games free, the rest unlocked once with Google Play Billing, in the Play
   build only (the OG build has everything). Purchase and "Restore" behind the parental gate. To decide: which
   games are free, and the price

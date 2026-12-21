@@ -6,7 +6,8 @@
 // between drawings. His shadow is drawn by the app, so it stays on the ground and shrinks when he jumps.
 //
 // On the home screen he potters about on his hill and does things at random (sleepier at night). Tap him and he
-// giggles. Games tell him how it's going (cooReact) and he can point and say things (cooSay).
+// giggles. Games tell him how it's going (cooReact). Coo never talks: he's a squeaky bird. Words come from the
+// narrator voice (speak.js), never from speech bubbles on him.
 import { useState, useEffect, useRef } from 'preact/hooks';
 import { getState } from '../lib/store.js';
 
@@ -51,15 +52,13 @@ function cooNoise() {
 const listeners = new Set();
 /** Tell Coo what happened: 'right', 'wrong', 'done', 'start', 'tap', or { say: 'text' }, { point: 'right' | 'left' }. */
 export function cooReact(what) { listeners.forEach((f) => f(what)); }
-export const cooSay = (text) => cooReact({ say: text });
 
 /**
  * roam: wander a little on the spot he stands on (home). size: CSS height of Coo.
  * range: how far he may wander either way, as a share of his own height.
  */
-export function Coo({ roam = true, size = '200px', range = 0.5, greet = '', class: cls = '' }) {
+export function Coo({ roam = true, size = '200px', range = 0.5, entrance = false, class: cls = '' }) {
   const [, setReady] = useState(0);
-  const [bubble, setBubble] = useState(null);
   const el = useRef({});
   const run = useRef(0);
   const state = useRef({ x: 0, face: 1, pose: P.idle, front: 0 });
@@ -134,7 +133,6 @@ export function Coo({ roam = true, size = '200px', range = 0.5, greet = '', clas
       host.appendChild(s); setTimeout(() => s.remove(), 1600);
     }
   };
-  const say = (text, ms = 2600) => { setBubble({ text, k: Date.now() }); setTimeout(() => setBubble((b) => (b && b.text === text ? null : b)), ms); };
 
   // ---- things Coo does ----
   const hop = async (h = 22, pose = 'jump') => {
@@ -158,7 +156,7 @@ export function Coo({ roam = true, size = '200px', range = 0.5, greet = '', clas
     peekaboo: async () => {
       await setPose('hide'); await A('body', [{ transform: 'rotate(0)' }, { transform: 'rotate(1.5deg)' }, { transform: 'rotate(-1.5deg)' }, { transform: 'rotate(0)' }], { duration: 1300, iterations: 1 });
       await setPose('peek'); await A('body', [{ transform: 'scale(1)' }, { transform: 'scale(1.12)' }, { transform: 'scale(1)' }], { duration: 380, easing: 'cubic-bezier(.3,1.6,.5,1)' });
-      say('Peekaboo!', 1600); await wait(500); await setPose('giggle'); await sway(3, 4, 900);
+      cooNoise(); await wait(500); await setPose('giggle'); await sway(3, 4, 900);
     },
     think: async () => { await setPose('wonder'); await A('body', [{ transform: 'rotate(0)' }, { transform: 'rotate(-6deg)' }], { duration: 700, easing: 'ease-in-out' }); await setPose('think', false); await wait(1100); await A('body', [{ transform: 'rotate(-6deg)' }, { transform: 'rotate(0)' }], { duration: 300 }); await setPose('idea'); burst(['💡', '✨'], 3); await hop(10, 'idea'); },
     read: async () => { await setPose('read'); await sway(2, 4, 3200); },
@@ -190,6 +188,35 @@ export function Coo({ roam = true, size = '200px', range = 0.5, greet = '', clas
     return 'wave';
   };
 
+  // The greeting: Coo pops up in the middle of the screen, chirps, waves and hops about excitedly, then walks over
+  // to his spot on the hill.
+  const arrive = async () => {
+    const root = el.current.root, stage = root?.parentElement;
+    if (!root || !stage) return ACTIONS.hello();
+    const r = stage.getBoundingClientRect();
+    const dx = Math.round(innerWidth / 2 - (r.left + r.width / 2));
+    const at = (x) => A('root', [{ transform: `translateX(${x}px)` }, { transform: `translateX(${x}px)` }], { duration: 1 });
+    await at(dx);
+    if (reduced()) { await setPose('hello'); await wait(1200); await at(0); return; }
+    await A('root', [{ transform: `translateX(${dx}px) scale(.2)`, opacity: 0 }, { transform: `translateX(${dx}px) scale(1.08)`, opacity: 1, offset: .7 }, { transform: `translateX(${dx}px) scale(1)` }], { duration: 520, easing: 'cubic-bezier(.3,1.5,.5,1)' });
+    cooNoise();
+    await setPose('hello'); await sway(6, 6, 1400);
+    await hop(24, 'cheer'); cooNoise(); await hop(18, 'yay'); await hop(12, 'cheer');
+    await setPose('waveHigh'); await sway(6, 4, 1000);
+    // walk to his spot
+    await face(dx > 0 ? -1 : 1);
+    const dist = Math.abs(dx), steps = Math.max(4, Math.round(dist / 34)), each = 260;
+    const move = A('root', [{ transform: `translateX(${dx}px)` }, { transform: 'translateX(0px)' }], { duration: steps * each, easing: 'linear' });
+    for (let k = 0; k < steps; k++) {
+      setPose(k % 2 ? 'walk' : 'step', false);
+      await A('jump', [{ transform: 'translateY(0)' }, { transform: 'translateY(-3%)' }, { transform: 'translateY(0)' }], { duration: each, easing: 'ease-in-out' });
+    }
+    await move;
+    state.current.x = 0;
+    await face(1);
+    await setPose('wave'); await sway(4, 2, 700);
+  };
+
   // a clip for an action, when there is one, plays instead of the pose version
   const doAction = (name) => async () => { if (!(await playClip(CLIP_FOR[name] || name))) await ACTIONS[name](); };
 
@@ -207,10 +234,9 @@ export function Coo({ roam = true, size = '200px', range = 0.5, greet = '', clas
 
   useEffect(() => {
     let alive = true;
-    Promise.all([ready, clipsReady]).then(() => { if (!alive) return; setReady(1); requestAnimationFrame(() => start(async () => { await ACTIONS.hello(); if (greet) say(greet); })); });
+    Promise.all([ready, clipsReady]).then(() => { if (!alive) return; setReady(1); requestAnimationFrame(() => requestAnimationFrame(() => start(entrance ? arrive : ACTIONS.hello))); });
     const react = (w) => {
       if (w && typeof w === 'object') {
-        if (w.say) say(w.say);
         if (w.point) start(async () => { await face(w.point === 'left' ? -1 : 1); await setPose('point'); await sway(3, 2, 900); });
         return;
       }
@@ -252,7 +278,6 @@ export function Coo({ roam = true, size = '200px', range = 0.5, greet = '', clas
           </div>
         </div>
         <div class="coo-fxhost" ref={(e) => (el.current.fx = e)} />
-        {bubble && <div class="coo-bubble" key={bubble.k}>{bubble.text}</div>}
       </div>
     </div>
   );

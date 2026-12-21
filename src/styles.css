@@ -451,12 +451,8 @@ a { color: inherit; text-decoration: none; }
 .coo-fxhost { position: absolute; left: 50%; top: 30%; width: 0; height: 0; }
 .coo-fx { position: absolute; font-size: calc(var(--coo-h) * .12); translate: -50% -50%; animation: cooFx 1.4s ease-out forwards; pointer-events: none; }
 @keyframes cooFx { 0% { transform: translate(0, 0) scale(.3); opacity: 0; } 20% { opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) rotate(var(--r)) scale(1); opacity: 0; } }
-.coo-bubble { position: absolute; left: 62%; bottom: 88%; white-space: nowrap; padding: .5em .9em; border-radius: 18px 18px 18px 4px; background: #fffaf0; color: #2f3a4a; font-weight: 800;
-  font-size: clamp(14px, calc(var(--coo-h) * .085), 26px); box-shadow: 0 6px 16px rgba(40,50,70,.16); animation: bubbleIn .5s var(--spring); }
-@keyframes bubbleIn { from { transform: scale(.3) translateY(20px); opacity: 0; transform-origin: 0 100%; } }
 @media (prefers-reduced-motion: reduce) { .coo-breathe, .cloud, .cat, .cat-ico, .cat-mini i, .flower, .stars i, .orb { animation: none !important; } }
 .coo-stage.coo-game { position: absolute; z-index: 3; left: max(4px, env(safe-area-inset-left)); bottom: max(2px, env(safe-area-inset-bottom)); }
-.coo-game .coo-bubble { display: none; }
 
 /* Games: the close buttons always sit above the game, so they can't get stuck behind it */
 .learn-full .sr-top { position: relative; z-index: 30; }
@@ -783,3 +779,32 @@ img.art.game-ico { width: clamp(40px, 8vmin, 72px); height: auto; }
 .chip { padding: 8px 14px; border-radius: 99px; background: var(--chip-bg); border: 1px solid var(--line); font-weight: 800; font-size: 14px; }
 .chip.on { background: var(--accent); color: var(--accent-ink); }
 .stories-screen .story-tile { background: var(--card); border: 1px solid var(--line); color: var(--text); }
+
+/* ================= who's playing? ================= */
+.landing { position: fixed; inset: 0; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4vh; padding: 24px 16px;
+  background: linear-gradient(180deg, #b9d6e3 0%, #d9e8e4 55%, #c3d9ad 100%); --av: min(26vw, 24vh, 150px); }
+:root[data-theme='dark'] .landing { background: linear-gradient(180deg, #141b2b, #1d2638 60%, #2d3a31); }
+.landing-sky { position: absolute; inset: 0; pointer-events: none; }
+.ls-sun { position: absolute; top: 8vh; right: 10vw; width: 12vmin; height: 12vmin; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #fbe3a0, #f2c96b 60%, #e9b65a); }
+:root[data-theme='dark'] .ls-sun { background: radial-gradient(circle at 65% 35%, transparent 38%, #e9e2cc 39%); }
+.ls-cloud { position: absolute; width: 22vmin; height: 8vmin; border-radius: 99px; background: #fffaf0; opacity: .85; }
+.ls-cloud.a { top: 12vh; left: 8vw; } .ls-cloud.b { top: 24vh; left: 62vw; scale: .7; }
+:root[data-theme='dark'] .ls-cloud { background: #3a4152; opacity: .5; }
+.landing-h { position: relative; font-size: min(9vw, 7vh, 56px); text-shadow: 0 2px 0 rgba(255,250,240,.6); animation: catIn .7s var(--spring); }
+.who { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 4vmin; max-width: 900px; }
+.who-kid { display: flex; flex-direction: column; align-items: center; gap: 1.4vh; font-size: min(6vw, 4.5vh, 30px); animation: catIn .7s var(--spring) backwards calc(.15s + var(--i, 0) * 120ms); transition: transform .15s; }
+.who-kid:active { transform: scale(.9); }
+.avatar { display: grid; place-items: center; border-radius: 50%; background: var(--kc); color: #2f3a4a; box-shadow: 0 0 0 6px #fffaf0, 0 10px 24px rgba(40,50,70,.2); overflow: hidden; flex: none; }
+.avatar b { font-size: calc(var(--av) * .45); font-weight: 800; }
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+.who-now .avatar b { font-size: 20px; } .who-now .avatar { box-shadow: 0 0 0 3px #fffaf0; }
+.who-now { display: flex; align-items: center; gap: 8px; padding: 4px 14px 4px 4px; border-radius: 99px; background: rgba(255,250,240,.7); font-weight: 800; margin: 0 auto; }
+:root[data-theme='dark'] .who-now { background: rgba(38,40,47,.75); }
+.landing-grown { position: relative; padding: 10px 16px; border-radius: 99px; background: rgba(255,250,240,.7); color: var(--muted); font-weight: 800; font-size: 14px; }
+/* the greeting: a big title across the sky (the narrator says it; Coo just chirps) */
+.greet-title { position: absolute; z-index: 6; left: 0; right: 0; top: calc(var(--safe-top) + 12vh); text-align: center; font-size: min(11vw, 10vh, 72px); color: #2f3a4a;
+  text-shadow: 0 3px 0 rgba(255,250,240,.8); pointer-events: none; animation: greetIn 5.2s var(--spring) forwards; }
+:root[data-theme='dark'] .greet-title { color: #e6e0d4; text-shadow: 0 3px 0 rgba(0,0,0,.4); }
+@keyframes greetIn { 0% { transform: scale(.4); opacity: 0; } 10% { transform: scale(1.06); opacity: 1; } 16%, 82% { transform: scale(1); opacity: 1; } 100% { transform: scale(.9) translateY(-20px); opacity: 0; } }
+.world-main.hush { opacity: 0; pointer-events: none; animation: none; }
+.world-main { transition: opacity .6s ease; }

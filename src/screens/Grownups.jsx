@@ -1,7 +1,7 @@
 // The grown-ups area (behind the parental gate): children, photo cards, play time, settings, privacy and help.
 import { useState, useMemo } from 'preact/hooks';
 import { useStore, setState, getState, uid, updateSettings } from '../lib/store.js';
-import { sessions, clearLog, everycooChildren } from '../lib/playlog.js';
+import { sessions, clearLog, importEveryCooChildren } from '../lib/playlog.js';
 import { Card, Btn, Field, openSheet, toast, confirmDelete } from '../ui/kit.jsx';
 import { PhotoCards, GAMES } from './Learn.jsx';
 import { applyLook } from '../lib/night.js';
@@ -33,18 +33,8 @@ function ChildForm({ child, close }) {
 const editChild = (child) => openSheet(({ close }) => <ChildForm child={child} close={close} />, { title: child ? child.name : 'Add a child' });
 
 async function fromEveryCoo() {
-  const list = await everycooChildren();
-  if (!list) { toast('EveryCoo isn\'t on this phone, or needs updating'); return; }
-  setState((s) => {
-    const kids = [...s.children];
-    for (const e of list) {
-      const i = kids.findIndex((k) => k.linked === e.id);
-      const c = { id: i >= 0 ? kids[i].id : uid(), linked: e.id, name: e.name, birth: e.birth || null, colour: e.colour || '#8fc3e6' };
-      if (i >= 0) kids[i] = c; else kids.push(c);
-    }
-    return { children: kids, childId: s.childId || kids[0]?.id };
-  });
-  toast(`${list.length} from EveryCoo`);
+  const n = await importEveryCooChildren(setState);
+  toast(n == null ? 'EveryCoo isn\'t on this phone, or needs updating' : `${n} from EveryCoo`);
 }
 
 const mins = (ms) => (ms < 60e3 ? '<1 min' : `${Math.round(ms / 60e3)} min`);

@@ -3,11 +3,14 @@
 EveryCoo: Learn & Play: calm, ad-free learning and play for children aged about 6 months to 5 years, with a grown-up.
 
 ## For the child
+- **Who's playing?** When the app opens: the children brought in from EveryCoo (or added here) as big
+  pictures to tap; with only one child it goes straight in. Their picture on the home screen switches child.
 - **A little world on the home screen**: sky, drifting clouds, the sun (or moon and stars at night), rolling
   hills and flowers. Tap the sun, clouds and flowers and they react with sparkles.
 - **Coo**, the mascot, on his hill at the bottom left: big, and moving smoothly (breathing, hops, waves,
-  spins, peekaboo, thinking, reading, dancing, walking about, yawning at night). He greets the child by name
-  in a speech bubble. Tap him and he giggles. In games he cheers right answers and has a think after a wrong one.
+  spins, peekaboo, thinking, reading, dancing, walking about, yawning at night). Coo never talks (he's a
+  squeaky bird; the narrator does the words). On sign-in "Hello, Ava!" pops up across the sky while Coo
+  hops about excitedly, waves, then walks over to his spot. Tap him and he giggles. In games he cheers right answers and has a think after a wrong one.
 - **Two big choices, Learn and Play**, then big, bouncy tiles: the games for the child's age, with "More"
   for the rest
 - Games open full screen and sideways, with forgiving taps for little hands

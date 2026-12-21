@@ -7,6 +7,10 @@ import { Home } from './screens/Home.jsx';
 import { Grownups } from './screens/Grownups.jsx';
 import { Privacy } from './screens/Privacy.jsx';
 import { StoriesScreen, StoryHost } from './screens/Stories.jsx';
+import { Landing } from './screens/Landing.jsx';
+import { importEveryCooChildren } from './lib/playlog.js';
+import { getState, setState } from './lib/store.js';
+import { say } from './lib/speak.js';
 import { LearnHost } from './screens/Learn.jsx';
 import { ParentGateHost } from './ui/ParentGate.jsx';
 import { Overlays } from './ui/kit.jsx';
@@ -22,15 +26,28 @@ document.addEventListener('visibilitychange', () => { document.documentElement.d
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', applyLook);
 
 function App() {
-  const [page, setPage] = useState('home');
+  // start: bring in EveryCoo's children, then sign in – straight away with one child, else "Who's playing?"
+  const [page, setPage] = useState('start');
+  const [greet, setGreet] = useState(0);
+  const signIn = (k) => { const kid = k || getState().children.find((c) => c.id === getState().childId); setGreet(Date.now()); setPage('home'); setTimeout(() => say(kid?.name ? `Hello, ${kid.name}!` : 'Hello!'), 700); };
+  useEffect(() => {
+    let done = false;
+    const go2 = () => {
+      if (done) return; done = true;
+      const kids = getState().children;
+      if (kids.length === 1) { setState({ childId: kids[0].id }); signIn(kids[0]); } else setPage('landing');
+    };
+    importEveryCooChildren(setState).finally(go2);
+    setTimeout(go2, 1500);   // don't wait long if EveryCoo is slow to answer
+  }, []);
   const kids = useStore((s) => s.children);
   useEffect(() => { syncChildren(kids); }, [kids]);
   const go = (p) => { setPage(p); document.querySelector('.scroller')?.scrollTo(0, 0); };
-  useEffect(() => (page === 'home' ? undefined : onBack(() => go(page === 'privacy' ? 'grownups' : 'home'))), [page]);
+  useEffect(() => (['home', 'landing', 'start'].includes(page) ? undefined : onBack(() => go(page === 'privacy' ? 'grownups' : 'home'))), [page]);
   useEffect(() => { setWindowBg(getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#1b1d24'); });
   return (
     <>
-      {page === 'home' ? <Home go={go} /> : (
+      {page === 'start' ? <div class="world" /> : page === 'landing' ? <Landing onPick={signIn} go={go} /> : page === 'home' ? <Home go={go} greet={greet} /> : (
         <main class="scroller">
           {page === 'grownups' && <Grownups go={go} />}
           {page === 'privacy' && <Privacy go={go} />}

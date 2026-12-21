@@ -1,6 +1,10 @@
 # Changelog
 
 ## 0.1.0 (not released yet)
+- "Who's playing?" when the app opens: children come in from EveryCoo by themselves; one child goes straight in.
+  A big "Hello, Ava!" across the sky (said by the narrator) while Coo hops, waves and walks to his hill.
+  The child's picture on the home screen switches child
+- Coo no longer has speech bubbles: he's a squeaky bird, the narrator does the talking
 - Story books moved over from EveryCoo: Play → Stories. The built-in painted and tap-and-play books, your own books
   (Canva PDF, zip or pictures) and recording yourself reading them; grown-up actions are behind the grown-ups check.
   Every book read is shared with EveryCoo (kind "story", pages, finished)
