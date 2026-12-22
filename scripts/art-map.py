@@ -102,6 +102,10 @@ M = {
 for f, more in {'things/house': ['house', '🏠', '🏡'], 'animals/dog': ['🐕'], 'animals/cat': ['🐈'], 'animals/fish': ['🐠'], 'words/swimming': ['🌊']}.items():
     M[f] = M[f] + more
 
+# Coo's wardrobe (Brief D): every file in coo/ by its own name
+for f in sorted((ROOT / 'public/art/coo').glob('coo-*.webp')):
+    M[f'coo/{f.stem}'] = [f.stem]
+
 out = {}
 for f, keys in M.items():
     assert (ROOT / 'public/art' / f'{f}.webp').exists(), f

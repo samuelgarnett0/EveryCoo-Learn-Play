@@ -45,7 +45,7 @@ const clipsReady = fetch('./mascot/clips.json').then((r) => (r.ok ? r.json() : n
 let anchors = null;
 fetch('./mascot/anchors.json').then((r) => (r.ok ? r.json() : null)).then((a) => { anchors = a; }).catch(() => {});
 // how big each kind of thing is, as a share of his head's size, and which point of it sits on him
-const WEAR_FIT = { hat: [0.8, -50, -82], face: [0.66, -50, -50], neck: [0.5, -50, -25], foot: [0.3, -50, -80] };
+const WEAR_FIT = { hat: [0.8, -50, -66], face: [0.66, -50, -50], neck: [0.5, -50, -25], foot: [0.42, -50, -74] };
 
 // Coo's own little noises (cut from his videos by scripts/coo-sounds.py), played when he's tapped
 let noises = [], lastNoise = -1;
