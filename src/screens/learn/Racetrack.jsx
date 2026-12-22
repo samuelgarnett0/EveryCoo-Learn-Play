@@ -1,7 +1,7 @@
 // Build & race: draw a road with a finger, then race it. Hold the big pedal to go; let go to slow down.
 // A loop (ending near the start) races two laps; an open road races to the end.
 import { useState, useRef, useEffect } from 'preact/hooks';
-import { Art } from '../../lib/art.jsx';
+import { Art, useArt } from '../../lib/art.jsx';
 import { haptic } from '../../lib/native.js';
 import { say } from '../../lib/speak.js';
 import { kidTap } from '../../ui/kidSafe.jsx';
@@ -32,7 +32,13 @@ function placeOn(road, s, lane) {
 }
 const d = (pts) => pts.map((q, i) => `${i ? 'L' : 'M'}${q[0].toFixed(1)} ${q[1].toFixed(1)}`).join(' ');
 
-function Car({ x, y, deg, c, me }) {
+function Car({ x, y, deg, c, me, img }) {
+  if (img) return (
+    <g transform={`translate(${x} ${y}) rotate(${deg})`} class={me ? 'rt-me' : ''}>
+      {me && <ellipse cx="0" cy="0" rx="28" ry="18" fill="rgba(255,255,255,.45)" />}
+      <image href={img} x="-26" y="-17" width="52" height="34" preserveAspectRatio="xMidYMid meet" />
+    </g>
+  );
   return (
     <g transform={`translate(${x} ${y}) rotate(${deg})`} class={me ? 'rt-me' : ''}>
       <rect x="-17" y="-10" width="34" height="20" rx="7" fill={c} stroke="#2f2a28" stroke-width="2" />
@@ -83,6 +89,7 @@ const Road = ({ path }) => <>
 </>;
 
 function Race({ road, mine, again, fresh }) {
+  const art = useArt();
   const [, tick] = useState(0);
   const st = useRef({ s: [0, 0, 0], v: [0, 0, 0], go: false, count: 3, done: null, t: 0 });
   const laps = road.loop ? 2 : 1, goal = road.len * laps;
@@ -122,8 +129,8 @@ function Race({ road, mine, again, fresh }) {
         <Grass /><Road path={d(road.pts)} />
         {(() => { const a = placeOn(road, 0, 0); return <g transform={`translate(${a.x} ${a.y}) rotate(${a.deg})`}><rect x="-3" y="-24" width="6" height="48" class="rt-start" /></g>; })()}
         {!road.loop && (() => { const a = placeOn(road, road.len, 0); return <text x={a.x} y={a.y - 18} class="rt-flag">🏁</text>; })()}
-        {CARS.map((car, i) => i !== mine && <Car key={i} {...placeOn(road, S.s[i], (i - 1) * LANE * 1.6)} c={car.c} />)}
-        <Car {...placeOn(road, S.s[mine], (mine - 1) * LANE * 1.6)} c={CARS[mine].c} me />
+        {CARS.map((car, i) => i !== mine && <Car key={i} {...placeOn(road, S.s[i], (i - 1) * LANE * 1.6)} c={car.c} img={art(`race-top-${car.name}`)} />)}
+        <Car {...placeOn(road, S.s[mine], (mine - 1) * LANE * 1.6)} c={CARS[mine].c} img={art(`race-top-${CARS[mine].name}`)} me />
         {S.count > 0 && <text x={W / 2} y={H / 2} class="rt-count">{S.count}</text>}
         {S.done && <text x={W / 2} y={H / 2} class="rt-count win">{['🥇', '🥈', '🥉'][S.done - 1]}</text>}
       </svg>

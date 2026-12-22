@@ -893,7 +893,7 @@ img.art.game-ico { width: clamp(56px, 13vmin, 112px); height: auto; max-height: 
 .ch-rain { position: absolute; inset: 20% 0 0; background: repeating-linear-gradient(105deg, transparent 0 14px, rgba(95,143,191,.35) 14px 16px); animation: chRain .5s linear infinite; }
 @keyframes chRain { to { background-position: -12px 40px; } }
 .ch-stage.kite-down .p1 { top: 72% !important; left: 30% !important; }
-.ch-stage.out .p0, .ch-stage.cool .p0 { opacity: .15; scale: .5; }
+.ch-stage.cool .p0 { opacity: .15; scale: .5; } .ch-stage.out .p0 { scale: .85; }
 .ch-stage.fed .p0 { scale: 1.3; } .ch-stage.moved .p0 { left: 105% !important; }
 
 /* ================= find Coo / spot them all ================= */
@@ -1220,3 +1220,10 @@ span.cat-ico { font-size: min(15vw, 20vh, 140px); }
 .cabinet-btn b { background: none; padding: 0; font-weight: 800; font-size: min(3.2vw, 4.8vh, 26px); color: #9a7417; -webkit-text-stroke: 6px #fff; paint-order: stroke fill; filter: drop-shadow(0 2px 1px rgba(40,50,70,.18)); margin-top: -8px; }
 :root[data-theme='dark'] .cabinet-btn b { color: #e8d39a; -webkit-text-stroke-color: #23252c; }
 .spots .cab-box { border-radius: 50%; background: color-mix(in srgb, #f1d68f 80%, transparent); }
+
+/* drawn robot route pieces */
+.rb-art { width: 92%; height: 92%; object-fit: contain; }
+img.rb-art.flip { scale: -1 1; }
+.rb-tool img.rb-art { width: 1.4em; height: 1.4em; }
+img.sk-art { width: 1.2em; height: 1.2em; object-fit: contain; display: block; }
+img.ch-art { width: 1.25em; height: 1.25em; object-fit: contain; display: block; }

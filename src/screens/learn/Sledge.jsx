@@ -3,7 +3,7 @@
 // Four stars to collect. The world is two screens wide: ➡️ moves the view to draw further along, and the
 // view follows the sledge when it runs.
 import { useState, useRef, useEffect } from 'preact/hooks';
-import { Art } from '../../lib/art.jsx';
+import { Art, artImage } from '../../lib/art.jsx';
 import { haptic } from '../../lib/native.js';
 import { say } from '../../lib/speak.js';
 import { kidTap } from '../../ui/kidSafe.jsx';
@@ -106,14 +106,18 @@ export function Sledge() {
     x.fillStyle = sky; x.fillRect(0, 0, W, H);
     x.fillStyle = night ? 'rgba(255,255,255,.04)' : 'rgba(60,74,92,.05)'; for (let gx = 0; gx < W; gx += 100) x.fillRect(gx, 0, 2, H);
     x.fillStyle = '#000'; x.font = '48px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
-    STARS.forEach(([sx, sy], i) => { x.globalAlpha = L?.stars[i] ? 0.2 : 1; x.fillText('⭐', sx, sy); }); x.globalAlpha = 1;
-    x.fillText('🚩', START[0] - 40, START[1] - 10);
+    // drawn pictures when they're there (public/art), else emoji
+    const pic = (name, emoji, px, py, size, font) => { const im = artImage(name, () => draw()); if (im) { const k2 = size / Math.max(im.width, im.height); x.drawImage(im, px - im.width * k2 / 2, py - im.height * k2 / 2, im.width * k2, im.height * k2); } else { if (font) x.font = font; x.fillText(emoji, px, py); } };
+    STARS.forEach(([sx, sy], i) => { x.globalAlpha = L?.stars[i] ? 0.2 : 1; pic('sledge-star', '⭐', sx, sy, 58); }); x.globalAlpha = 1;
+    pic('sledge-flag', '🚩', START[0] - 90, START[1] - 30, 80);
     const line = (s) => { x.lineCap = 'round'; x.lineJoin = 'round'; x.strokeStyle = s.kind === 'boost' ? '#d9705a' : (night ? '#c9d2dc' : '#3c4a5c'); x.lineWidth = 10; x.beginPath(); s.pts.forEach(([px, py], i) => (i ? x.lineTo(px, py) : x.moveTo(px, py))); x.stroke(); };
     strokes.forEach(line); if (drawing.current) line(drawing.current);
     if (L) { x.strokeStyle = 'rgba(217,112,90,.3)'; x.lineWidth = 6; x.beginPath(); L.trail.forEach(([px, py], i) => (i ? x.lineTo(px, py) : x.moveTo(px, py))); x.stroke(); }
     const rp = L ? L.rider.position : { x: START[0], y: START[1] }, rv = L ? L.rider.velocity : { x: 1, y: 0 };
     x.save(); x.translate(rp.x, rp.y); x.rotate(Math.atan2(rv.y, Math.abs(rv.x) || 0.01) * Math.sign(rv.x || 1)); if (rv.x < 0) x.scale(-1, 1);
-    x.font = '54px sans-serif'; x.fillText('🛷', 0, 4); x.font = '36px sans-serif'; x.fillText('🐦', -4, -22); x.restore();
+    const speed = Math.hypot(rv.x, rv.y);
+    pic('sledge-coo-' + (speed > 9 ? 'wheee' : 'sit'), '🐦', -6, -46, 96, '36px sans-serif');
+    pic('sledge-sledge', '🛷', 0, 4, 118, '54px sans-serif'); x.restore();
   };
   useEffect(() => { draw(); });
   useEffect(() => { const ro = new ResizeObserver(() => draw()); ro.observe(cv.current); return () => ro.disconnect(); }, []);

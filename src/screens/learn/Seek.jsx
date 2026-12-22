@@ -16,7 +16,7 @@ export const THEMES = [
   { id: 'sea', name: 'Under the sea', bg: ['#a8cfe0', '#5f8fae'], fill: '🐠🐟🐡🦈🐙🦑🦀🦞🐢🐬🐳🪼🐚🪸🌿⚓💎🦐🫧🐋'.match(/\p{Extended_Pictographic}\uFE0F?/gu) },
   { id: 'space', name: 'In space', bg: ['#2b3150', '#4a4f78'], fill: '🚀🛸🪐🌙⭐🌟☄️👽🛰️🌍👩‍🚀🔭🌌✨'.match(/\p{Extended_Pictographic}(\u200D\p{Extended_Pictographic})?\uFE0F?/gu) },
 ];
-const DECOYS = ['🐦', '🐤', '🐧', '🦜', '🕊️', '🐥'];
+const DECOYS = ['🐦', '🐤', '🐧', '🦜', '🕊️', '🐥', 'bird-blue-tit', 'bird-sparrow', 'bird-pigeon', 'bird-wren', 'bird-blue-bird'];   // the drawn ones by name
 const FAKE_HUES = ['hue-rotate(170deg)', 'hue-rotate(250deg)', 'grayscale(1) brightness(1.05)', 'hue-rotate(90deg)', 'hue-rotate(300deg) saturate(1.4)'];
 export const LEVELS = Array.from({ length: 10 }, (_, i) => ({ id: i + 1, theme: THEMES[i % THEMES.length] }));
 
@@ -91,7 +91,7 @@ export function Seek({ mode, levelId, onNext }) {
           <img key={`f${i}`} class="sk-coo fake" src="mascot/frames/s1-idle.webp" alt="" style={{ left: `${f.x}%`, top: `${f.y}%`, width: `${f.s}%`, filter: f.hue, scale: f.flip ? '-1 1' : '1' }} onClick={(ev) => { ev.stopPropagation(); tapThing({ fake: true }, ev); }} />
         ))}
         {sc.items.map((it, i) => (
-          <span key={i} class={`sk-it ${it.target && found.includes(it.e) ? 'got' : ''}`} style={{ left: `${it.x}%`, top: `${it.y}%`, fontSize: `${it.s}cqw`, '--r': `${it.rot}deg`, '--f': it.flip ? -1 : 1 }} onClick={(ev) => { ev.stopPropagation(); tapThing(it, ev); }}>{it.e}</span>
+          <span key={i} class={`sk-it ${it.target && found.includes(it.e) ? 'got' : ''}`} style={{ left: `${it.x}%`, top: `${it.y}%`, fontSize: `${it.s}cqw`, '--r': `${it.rot}deg`, '--f': it.flip ? -1 : 1 }} onClick={(ev) => { ev.stopPropagation(); tapThing(it, ev); }}><Art emoji={it.e} class="sk-art" /></span>
         ))}
         {miss && <span key={miss.k} class="sk-miss" style={{ left: `${miss.x}%`, top: `${miss.y}%` }}>?</span>}
         {hint > 0 && mode === 'coo' && <span key={hint} class="sk-hint" style={{ left: `${sc.coo.x + ((hint * 37) % 13) - 6}%`, top: `${sc.coo.y + ((hint * 53) % 15) - 7}%` }} />}

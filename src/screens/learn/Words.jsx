@@ -5,21 +5,26 @@ import { haptic } from '../../lib/native.js';
 import { say } from '../../lib/speak.js';
 import { kidTap } from '../../ui/kidSafe.jsx';
 import { logAnswer } from '../../lib/playlog.js';
-import { Art } from '../../lib/art.jsx';
+import { Art, useArt } from '../../lib/art.jsx';
 import { THINGS, WORDS, PROBLEMS, phrase, tagsOf, layers } from './words.js';
 
 export { PROBLEMS };
+// what a problem's picture turns into once it's solved
+const SOLVED_ART = { 'fire-0': 'help-fire-out', 'hot-1': 'help-lolly' };
 const MAX_WORDS = 5;
 
 /** A thing doing its words. Each layer is a nested span so their animations stack. */
 export function Actor({ thing, words, class: cls = '' }) {
+  const art = useArt();
+  // sleepy and lazy things shut their eyes, when there's a drawn picture of that
+  const sleepy = words.some((w) => w.id === 'sleepy' || w.id === 'lazy') && art(`thing-${thing.id}-sleep`);
   const [size, move, turn, wiggle, look] = layers(words);
   const slow = words.some((w) => w.slow), fast = words.some((w) => w.id === 'fast');
   const extras = words.map((w) => w.extra).filter(Boolean);
   return (
     <div class={`actor ${cls}`} style={{ '--spd': slow ? 2.4 : fast ? 0.45 : 1 }}>
       <span class={`al ${size}`}><span class={`al ${move}`}><span class={`al ${turn}`}><span class={`al ${wiggle}`}>
-        <span class={`al actor-ico ${look}`}><Art name={`thing-${thing.id}`} emoji={thing.icon} /></span>
+        <span class={`al actor-ico ${look}`}><Art name={sleepy ? `thing-${thing.id}-sleep` : `thing-${thing.id}`} emoji={thing.icon} /></span>
         {extras.map((e, i) => <span key={i} class="actor-extra" style={{ '--i': i }}>{e}</span>)}
       </span></span></span></span>
     </div>
@@ -95,7 +100,7 @@ export function CooHelp({ problemId, onNext }) {
       <div class={`sw-stage ch-stage ${prob.dark ? 'dark' : ''} ${prob.river ? 'river' : ''} ${solved ? `solved ${prob.done}` : ''}`}>
         <div class="ch-ask">{prob.ask}</div>
         {prob.rain && !solved && <div class="ch-rain" aria-hidden="true" />}
-        {prob.scene.map(([e, x, y, s], i) => <span key={i} class={`ch-prop p${i}`} style={{ left: `${x}%`, top: `${y}%`, fontSize: `${s}em` }}>{e}</span>)}
+        {prob.scene.map(([e, x, y, s], i) => <span key={i} class={`ch-prop p${i}`} style={{ left: `${x}%`, top: `${y}%`, fontSize: `${s}em` }}><Art name={(solved && SOLVED_ART[`${prob.id}-${i}`]) || `help-${prob.id}-${i}`} emoji={e} class="ch-art" /></span>)}
         <img class="ch-coo" src={`mascot/frames/${solved ? 's1-hooray' : made && !made.ok ? 's1-thinking' : 's1-idle'}.webp`} alt="Coo" />
         {made && <Actor key={made.key} thing={made.thing} words={made.words} class={`pop ch-made ${made.ok ? 'ok' : 'nope'}`} />}
         {solved && <div class="ch-yay">🎉</div>}

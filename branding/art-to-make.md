@@ -10,7 +10,7 @@ in the app. Anything not made yet keeps its emoji, so the order doesn't matter a
 |---|---|---|---|---|
 | A | Picture cards (animals, food, home…) and the day and night backgrounds | 18 sheets + 2 backgrounds | **All in** except redos of Part 7 (vehicles: simpler, toy-like) and Part 9 (body parts, in Coo's style) | `branding/learn-art-gemini.md` |
 | B | Home screen, game buttons, tools and Dress up icons | 6 | **All in** | below |
-| C | Game pieces: robot, sledge, races, Gadget workshop, Coo needs help, Silly words, Find Coo, Spot them all | 18 (+2 optional) | to do | below |
+| C | Game pieces: robot, sledge, races, Gadget workshop, Coo needs help, Silly words, Find Coo, Spot them all | 18 (+2 optional) | **In**, except Part 20 (Gadget workshop) | below |
 | D | Coo's wardrobe and friends | 3 | to do (the app already pins them to him) | below; **attach a picture of Coo** |
 | E | Scenes behind the games | 18 | to do | below |
 
@@ -117,7 +117,7 @@ You are drawing game pieces for a calm learning-and-play app for children aged 1
 
 HOW WE WORK
 - Make PART 1 only now. Each time I type "next", make the next part, in order. Never skip, merge or reorder parts.
-- Start every reply with "Part N of 20: <name>". After the image, list the pictures in the order you drew them.
+- Start every reply with "Part N of 21: <name>". After the image, list the pictures in the order you drew them.
 - If I type "redo", make the same part again and fix whatever went wrong.
 - Keep exactly the same style in every part so everything looks like one set.
 
@@ -161,6 +161,7 @@ Part 17, On the farm and in town: goat, chick, corn on the cob, sheaf of wheat, 
 Part 18, In town: scooter, UK police car, shopping trolley, cupcake, cup of tea, red UK post box, traffic light, toy balloon bunch, park bench
 Part 19, Under the sea and in space: pufferfish, friendly smiling shark, jellyfish, whale, anchor, treasure gem, flying saucer, planet with rings, friendly green alien
 Part 20, Gadget workshop (side view, like the wooden wheel and red ball already made): (1) a wooden wheel with an orange rim and a curved arrow going clockwise, (2) the same wheel with a purple rim and the arrow going anticlockwise, (3) a woven goal basket on a short post with a small green flag, (4) a big wooden toolbox, (5) a springy coil spring, (6) a wooden ramp (a wedge), (7) a little wooden crate, (8) a toy hammer and spanner crossed, (9) a gold trophy cup for finishing a level
+Part 21, People for Find Coo and Spot them all (small, whole body, standing, each a different skin tone and hair): a toddler, a girl with bunches, a boy, a grown-up in a jumper, a grandma with grey hair and glasses, a grandad with a flat cap, an astronaut, a lifeguard, a child in a swimming costume
 
 Begin with Part 1 now.
 ```

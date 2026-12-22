@@ -44,7 +44,7 @@ M = {
  # parts 14 and 15: opposites and the day's routines
  'opposites/hot': ['hot', '🔥'], 'opposites/cold': ['cold', 'ice', '🧊'], 'opposites/up': ['up', '⬆'], 'opposites/down': ['down', '⬇'], 'opposites/day': ['day'],
  'opposites/night': ['night'], 'opposites/slow': ['slow', 'tortoise', '🐢'], 'opposites/on': ['on'], 'opposites/off': ['off', '🌑'],
- 'opposites/tall': ['tall', '🌲'], 'opposites/short': ['short', '🌱'], 'opposites/loud': ['loud', '🥁'], 'opposites/quiet': ['quiet', '🤫'], 'opposites/wake-up': ['wake up', '🌅'],
+ 'opposites/tall': ['tall'], 'opposites/short': ['short', '🌱'], 'opposites/loud': ['loud', '🥁'], 'opposites/quiet': ['quiet', '🤫'], 'opposites/wake-up': ['wake up', '🌅'],
  'opposites/brush': ['brush', '😁'], 'opposites/rinse': ['rinse the brush'], 'opposites/park': ['park', 'slide', '🛝'], 'opposites/watering-can': ['watering can'],
  # parts 16 and 17: game buttons
  'buttons/head': ['heads', '🙆'], 'buttons/bobbin': ['bobbin', '🧵'], 'buttons/card-back': ['card back', '🃏'], 'buttons/cards': ['cards', '🎴'],
@@ -52,7 +52,7 @@ M = {
  'buttons/blocks-123': ['blocks 123', '🔢'], 'buttons/pairs': ['pairs'], 'buttons/palette': ['palette', '🎨'], 'buttons/see-saw': ['see-saw', '↔'],
  'buttons/footsteps': ['footsteps', '➡'], 'buttons/blocks-abc': ['blocks abc', '🔤'], 'buttons/well-done': ['well done'],
  # part 18: making and building
- 'making/crayon': ['crayon', '🖍'], 'making/paint-bucket': ['paint bucket', '🪣'], 'making/car-red': ['race-red', '🏎'], 'making/car-blue': ['race-blue'],
+ 'making/crayon': ['crayon', '🖍'], 'making/paint-bucket': ['paint bucket'], 'making/car-red': ['race-red', '🏎'], 'making/car-blue': ['race-blue'],
  'making/car-yellow': ['race-yellow'], 'making/flag': ['flag', '🏁'], 'making/wheel': ['gadget-wheel'], 'making/plank': ['gadget-plank'], 'making/ball': ['gadget-ball'],
 
  # Brief B: home screen, game buttons, tools and Dress up
@@ -65,7 +65,42 @@ M = {
  **{f'games/{g}': [f'game-{g}'] for g in ['look', 'photos', 'rhymes', 'find', 'sounds', 'feel', 'count', 'pairs', 'colours', 'opposites', 'order', 'letters',
     'colouring', 'race', 'trace', 'gadgets', 'findcoo', 'spot', 'silly', 'help', 'robot', 'sledge', 'stories', 'more', 'stickers']},
  'games/coin-bag': ['coin-bag', '💰'], 'games/coin-lock': ['coin-lock'],
+
+ # Brief C: game pieces
+ **{f'robot/robot-{k}': [f'robot-{k}'] for k in ['front', 'side', 'back', 'hooray', 'dizzy', 'tree', 'rock', 'key', 'flag', 'gate', 'gate-open', 'spring', 'star', 'grass', 'path']},
+ 'sledge/sledge': ['sledge-sledge', '🛷'], 'sledge/coo-sit': ['sledge-coo-sit'], 'sledge/coo-wheee': ['sledge-coo-wheee'], 'sledge/coo-tumble': ['sledge-coo-tumble'],
+ 'sledge/snow-spray': ['snow spray'], 'sledge/pencil': ['sledge-pencil'], 'sledge/boost-pencil': ['tool-boost'], 'sledge/finish-flag': ['sledge-flag', '🚩'], 'sledge/star': ['sledge-star', '🌟'],
+ 'race/top-red': ['race-top-red'], 'race/top-blue': ['race-top-blue'], 'race/top-yellow': ['race-top-yellow'], 'race/exhaust': ['exhaust'],
+ 'race/gold': ['gold medal', '🥇'], 'race/silver': ['silver medal', '🥈'], 'race/bronze': ['bronze medal', '🥉'], 'race/arch': ['finish arch'], 'race/go-light': ['race-go'],
+ 'help/tree-kite': ['deck-help-kite'], 'help/kite': ['help-kite-1'], 'help/bonfire': ['help-fire-0', 'deck-help-fire'], 'help/bonfire2': ['help-fire-flicker'],
+ 'help/fire-out': ['help-fire-out'], 'help/rain-cloud': ['help-rain-0', 'help-rain-1', 'deck-help-rain', '🌧'], 'help/river': ['deck-help-river', '🏞'],
+ 'help/boulder': ['help-rock-0', 'deck-help-rock'], 'help/lamp': ['deck-help-dark', 'lamp'],
+ 'help/lolly': ['help-lolly', 'ice lolly', '🍭'], 'help/lolly-melt': ['help-hot-1', 'deck-help-hot'], 'help/lolly-puddle': ['puddle'], 'help/hot-sun': ['help-hot-0', '🥵'],
+ 'help/hungry-duck': ['help-duck-0', 'deck-help-duck'], 'help/lonely': ['deck-help-lonely', '💛'], 'help/bridge': ['bridge'], 'help/umbrella': ['thing-umbrella'], 'help/bread-slice': ['slice of bread'],
+ **{f'actors/{a}': [f'thing-{a}'] for a in ['tiger', 'dog', 'cat', 'elephant', 'giraffe', 'pig', 'frog', 'bear', 'dragon']},
+ **{f'actors/{a}-sleep': [f'thing-{a}-sleep'] for a in ['tiger', 'dog', 'cat', 'elephant', 'giraffe', 'pig', 'frog', 'bear', 'dragon']},
+ 'things/tiger': ['tiger', '🐯'], 'things/giraffe': ['giraffe', '🦒'], 'things/snail': ['snail', 'thing-snail', '🐌'], 'things/dragon': ['dragon', '🐉'], 'things/robot': ['thing-robot', '🤖'],
+ 'things/helicopter': ['helicopter body'], 'things/rotor': ['rotor'], 'things/rocket': ['rocket body'], 'things/flame': ['rocket flame'],
+ **{f'things/{t}': [f'thing-{t}'] for t in ['ladder', 'house', 'tent', 'torch', 'candle', 'bucket', 'snowman', 'cake', 'ice']},
+ 'vehicles2/helicopter': ['helicopter', 'thing-helicopter', '🚁'], 'vehicles2/rocket': ['rocket', 'thing-rocket', '🚀'], 'vehicles2/digger': ['digger', '🚧'],
+ **{f'words/{w}': [f'word-{w}'] for w in ['big', 'giant', 'tiny', 'flying', 'fast', 'swimming', 'lazy', 'spinning', 'upside', 'dancing', 'grumpy', 'hungry', 'noisy', 'glowing', 'frozen', 'ghostly', 'strong', 'rainy']},
+ 'words/jumping': ['word-jumping', 'kangaroo', '🦘'], 'words/happy': ['word-happy'], 'words/sad': ['word-sad'], 'words/sleepy': ['word-sleepy'], 'words/rainbow': ['word-rainbow'],
+ 'words/wren': ['bird-wren', 'wren'],
+ 'birds/blue-tit': ['bird-blue-tit'], 'birds/chick': ['chick', '🐤', '🐥', '🐣'], 'birds/penguin': ['penguin', '🐧'], 'birds/parrot': ['parrot', '🦜'], 'birds/dove': ['dove', '🕊'],
+ 'birds/robin': ['bird-robin'], 'birds/sparrow': ['bird-sparrow'], 'birds/blue-bird': ['bird-blue-bird'], 'birds/pigeon': ['bird-pigeon'],
+ 'seek/pine': ['pine tree', '🌲'], 'seek/tulip': ['tulip', '🌷'], 'seek/daisy': ['daisy', '🌼'], 'seek/basket': ['picnic basket', '🧺'], 'seek/squirrel': ['squirrel', '🐿'],
+ 'seek/acorn': ['acorn', '🍂'], 'seek/pebble': ['pebble', '🪨'], 'seek/butterfly': ['butterfly', '🦋'], 'seek/tennis': ['tennis ball', '🎾'],
+ 'seek/beach-umbrella': ['beach umbrella', '⛱'], 'seek/shell': ['shell', '🐚'], 'seek/crab': ['crab', '🦀'], 'seek/surfboard': ['surfboard', '🏄'], 'seek/dolphin': ['dolphin', '🐬'],
+ 'seek/seal': ['seal', '🦭'], 'seek/palm': ['palm tree', '🌴'], 'seek/bucket-spade': ['bucket and spade', '🪣'], 'seek/coral': ['coral', '🪸'],
+ 'seek/goat': ['goat', '🐐'], 'seek/corn': ['corn', '🌽'], 'seek/wheat': ['wheat', '🌾'], 'seek/farmer': ['farmer', '🧑‍🌾'], 'seek/logs': ['logs', '🪵'],
+ 'seek/shop': ['shop', '🏪'], 'seek/school': ['school', '🏫'], 'seek/taxi': ['taxi', '🚕'], 'seek/scooter': ['scooter', '🛴'], 'seek/police': ['police car', '🚓'],
+ 'seek/trolley': ['trolley', '🛒'], 'seek/cupcake': ['cupcake', '🧁'], 'seek/tea': ['cup of tea', '☕'], 'seek/postbox': ['postbox', '📮'], 'seek/traffic-light': ['traffic light', '🚦'],
+ 'seek/balloons': ['balloons'], 'seek/bench': ['bench'], 'seek/pufferfish': ['pufferfish', '🐡'], 'seek/shark': ['shark', '🦈'], 'seek/jellyfish': ['jellyfish', '🪼'],
+ 'seek/whale': ['whale', '🐳', '🐋'], 'seek/anchor': ['anchor', '⚓'], 'seek/gem': ['gem', '💎'], 'seek/saucer': ['flying saucer', '🛸'], 'seek/planet': ['planet', '🪐'], 'seek/alien': ['alien', '👽'],
 }
+# more names for pictures listed above
+for f, more in {'things/house': ['house', '🏠', '🏡'], 'animals/dog': ['🐕'], 'animals/cat': ['🐈'], 'animals/fish': ['🐠'], 'words/swimming': ['🌊']}.items():
+    M[f] = M[f] + more
 
 out = {}
 for f, keys in M.items():

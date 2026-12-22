@@ -1,6 +1,10 @@
 # Changelog
 
 ## 0.1.0 (not released yet)
+- Brief C in: the robot (it faces the way it walks, cheers at the flag, goes dizzy when it bumps), its trees,
+  rocks, key, gate and spring; Coo on his sledge (arms up when he's going fast), stars and flag; race cars seen
+  from above; Coo needs help's pictures (the bonfire goes out, the lolly melts); Silly words' things and words,
+  with animals that shut their eyes when sleepy or lazy; Find Coo's lookalike birds and the things in every scene
 - Home buttons are stickers: no boxes, just the drawn picture (squashing when pressed) with its name in chunky
   coloured letters under it. Grown-ups → Settings can add a soft coloured circle behind each, for children who
   find them hard to see
