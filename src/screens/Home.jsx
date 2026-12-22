@@ -103,7 +103,7 @@ export function Home({ go, greet = 0 }) {
   const games = c ? c.games.map((id) => (id === 'stories' ? STORIES_TILE : GAMES.find((g) => g.id === id))).filter(Boolean) : [];
   const now = games.filter((g) => m >= g.from), later = games.filter((g) => m < g.from);
   return (
-    <div class="world">
+    <div class={`world ${s.settings.spots ? 'spots' : ''}`}>
       <Sky />
       <Hills />
       <header class="world-top">
@@ -126,7 +126,7 @@ export function Home({ go, greet = 0 }) {
           <div class="cats">
             {CATEGORIES.map((x, i) => (
               <button type="button" key={x.id} class={`cat ${x.tone}`} style={{ '--i': i }} onClick={(ev) => choose(x, ev)}>
-                <Art name={`cat-${x.id}`} emoji={x.icon} class="cat-ico" />
+                <span class="cat-pic"><Art name={`cat-${x.id}`} emoji={x.icon} class="cat-ico" /></span>
                 <b class="cat-label">{x.label}</b>
                 <span class="cat-mini">{x.mini.map((e) => <i key={e}>{e}</i>)}</span>
               </button>
@@ -139,10 +139,10 @@ export function Home({ go, greet = 0 }) {
             <div class="game-grid">
               {[...now, ...(more ? later : [])].map((x, i) => (
                 <button type="button" key={x.id} class={`game t${i % 5}`} style={{ '--i': i }} onClick={(ev) => open(x, ev)}>
-                  <Art name={`game-${x.id}`} emoji={x.icon} class="game-ico" /><b>{x.label}</b>
+                  <span class="game-pic"><Art name={`game-${x.id}`} emoji={x.icon} class="game-ico" /></span><b>{x.label}</b>
                 </button>
               ))}
-              {later.length > 0 && !more && <button type="button" class="game more" style={{ '--i': now.length }} onClick={() => { haptic('light'); setMore(true); }}><Art name="game-more" emoji="＋" class="game-ico" /><b>More</b></button>}
+              {later.length > 0 && !more && <button type="button" class="game more" style={{ '--i': now.length }} onClick={() => { haptic('light'); setMore(true); }}><span class="game-pic"><Art name="game-more" emoji="＋" class="game-ico" /></span><b>More</b></button>}
             </div>
           </div>
         )}

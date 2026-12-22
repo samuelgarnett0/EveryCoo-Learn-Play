@@ -1186,3 +1186,37 @@ img.ico-big { width: 2.2em; height: 2.2em; object-fit: contain; }
 .cab-box:has(img.cab-ico)::before, .cab-box:has(img.cab-ico)::after { display: none; }
 img.cab-ico { width: 100%; height: 100%; object-fit: contain; margin: 0; filter: drop-shadow(0 6px 8px rgba(40,50,70,.2)); }
 .cabinet-btn.has-new img.cab-ico { animation: cabWiggle 2.4s ease-in-out infinite; }
+
+/* ---------- the home buttons are stickers: the picture is the button, its name in chunky letters under it ---------- */
+.cat, .game { --tc: var(--t0); }
+.cat.t1, .game.t1 { --tc: var(--t1); } .cat.t2, .game.t2 { --tc: var(--t4); } .game.t2 { --tc: var(--t2); } .game.t3 { --tc: var(--t3); } .game.t4 { --tc: var(--t4); }
+.cat, .game { --ink: #b4573a; --edge: #fff; }
+.cat.t1, .game.t1 { --ink: #3f6f96; } .game.t2 { --ink: #4f7d39; } .game.t3 { --ink: #9a7417; } .cat.t2, .game.t4 { --ink: #7a529c; }
+:root[data-theme='dark'] .cat, :root[data-theme='dark'] .game { --ink: color-mix(in srgb, var(--tc) 45%, #fff); --edge: #23252c; }
+.cat, .cat.t1, .cat.t2, .game, .game.t1, .game.t2, .game.t3, .game.t4, .game.more {
+  background: none; box-shadow: none; border: 0; border-radius: 0; padding: 0; aspect-ratio: auto; justify-content: flex-start; gap: 0; }
+.cat-pic, .game-pic { position: relative; display: grid; place-items: center; isolation: isolate; transition: scale .35s cubic-bezier(.2,1.6,.4,1); }
+.game-pic { width: calc(var(--tile) * .86); height: calc(var(--tile) * .86); }
+.cat-pic { width: min(24vw, 34vh, 240px); height: min(24vw, 34vh, 240px); }
+img.art.game-ico, img.art.cat-ico { width: 100%; height: 100%; max-height: none; object-fit: contain; filter: drop-shadow(0 6px 5px rgba(40,50,70,.24)); }
+span.game-ico, span.cat-ico { font-size: calc(var(--tile) * .6); }
+span.cat-ico { font-size: min(15vw, 20vh, 140px); }
+.game:nth-child(4n+1) .game-pic { rotate: -3deg; } .game:nth-child(4n+2) .game-pic { rotate: 2deg; } .game:nth-child(4n+3) .game-pic { rotate: -2deg; } .game:nth-child(4n) .game-pic { rotate: 3deg; }
+.cat:nth-child(1) .cat-pic { rotate: -3deg; } .cat:nth-child(2) .cat-pic { rotate: 2deg; } .cat:nth-child(3) .cat-pic { rotate: -2deg; }
+.game > b, .cat-label { font-weight: 800; color: var(--ink); -webkit-text-stroke: 5px var(--edge); paint-order: stroke fill; text-align: center; line-height: 1.05;
+  filter: drop-shadow(0 2px 1px rgba(40,50,70,.18)); margin-top: -6px; }
+.game > b { font-size: clamp(16px, 2.4vmin + 8px, 24px); -webkit-text-stroke-width: 6px; }
+.game-grid { row-gap: clamp(12px, 3vmin, 26px); }
+.cat-label { font-size: min(6.5vw, 9vh, 54px); -webkit-text-stroke-width: 8px; margin-top: -10px; }
+.cat-mini { display: none; }
+.cat { width: auto; }
+.cats { gap: 6vmin; }
+/* press: the sticker squashes, then springs back */
+.game:active, .cat:active { transform: none; }
+.game:active .game-pic, .cat:active .cat-pic { scale: 1.08 .88; transition: scale .12s ease-out; }
+/* for children who find them hard to see (Grown-ups, Settings): a soft coloured circle behind each picture */
+.spots .game-pic::before, .spots .cat-pic::before { content: ''; position: absolute; inset: 4%; border-radius: 50%; background: var(--tc); z-index: -1;
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--tc) 70%, #2f3a4a); }
+.cabinet-btn b { background: none; padding: 0; font-weight: 800; font-size: min(3.2vw, 4.8vh, 26px); color: #9a7417; -webkit-text-stroke: 6px #fff; paint-order: stroke fill; filter: drop-shadow(0 2px 1px rgba(40,50,70,.18)); margin-top: -8px; }
+:root[data-theme='dark'] .cabinet-btn b { color: #e8d39a; -webkit-text-stroke-color: #23252c; }
+.spots .cab-box { border-radius: 50%; background: color-mix(in srgb, #f1d68f 80%, transparent); }

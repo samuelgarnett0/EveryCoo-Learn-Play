@@ -93,6 +93,7 @@ export function Grownups({ go }) {
         <h2>Settings</h2>
         <label class="switch-row"><span class="grow">Say words aloud</span><input type="checkbox" checked={s.settings.voice} onChange={(e) => set({ voice: e.currentTarget.checked })} /></label>
         <label class="switch-row"><span class="grow">Music on the home screen</span><input type="checkbox" checked={s.settings.music !== false} onChange={(e) => { set({ music: e.currentTarget.checked }); musicRefresh(); }} /></label>
+        <label class="switch-row"><span class="grow">Coloured circles behind the buttons (easier to see)</span><input type="checkbox" checked={!!s.settings.spots} onChange={(e) => set({ spots: e.currentTarget.checked })} /></label>
         <label class="switch-row"><span class="grow">Gentle buzz on taps</span><input type="checkbox" checked={s.settings.haptics} onChange={(e) => set({ haptics: e.currentTarget.checked })} /></label>
         <Field label="Dim at night">
           <div class="seg">{[['auto', '7pm–7am'], ['always', 'Always'], ['off', 'Never']].map(([v, l]) => <button type="button" key={v} class={s.settings.night === v ? 'on' : ''} onClick={() => set({ night: v })}>{l}</button>)}</div>

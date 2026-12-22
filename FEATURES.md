@@ -37,6 +37,9 @@ EveryCoo: Learn & Play: calm, ad-free learning and play for children aged about 
   spins, peekaboo, thinking, reading, dancing, walking about, yawning at night). Coo never talks (he's a
   squeaky bird; the narrator does the words). On sign-in "Hello, Ava!" pops up across the sky while Coo
   hops about excitedly, waves, then walks over to his spot. Tap him and he giggles. In games he cheers right answers and has a think after a wrong one.
+- **Buttons are stickers**: each choice is its drawn picture, a little tilted, with its name in chunky coloured
+  letters under it; it squashes when pressed. "Coloured circles behind the buttons" (Grown-ups, Settings) adds
+  a soft circle behind each picture for children who find them hard to see
 - **Two big choices, Learn and Play**, then big, bouncy tiles: the games for the child's age, with "More"
   for the rest
 - Games open full screen and sideways, with forgiving taps for little hands

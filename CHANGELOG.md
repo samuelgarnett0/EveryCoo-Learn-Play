@@ -1,6 +1,9 @@
 # Changelog
 
 ## 0.1.0 (not released yet)
+- Home buttons are stickers: no boxes, just the drawn picture (squashing when pressed) with its name in chunky
+  coloured letters under it. Grown-ups → Settings can add a soft coloured circle behind each, for children who
+  find them hard to see
 - Drawn buttons and icons everywhere: the Learn, Play and Dress up cards, every game's tile, the trophy
   cabinet (its doors open when it's tapped), coins, the grown-ups lock, pin, back, yes and no, the
   colouring and sledge tools, the clue bulb, and the Dress up choices
