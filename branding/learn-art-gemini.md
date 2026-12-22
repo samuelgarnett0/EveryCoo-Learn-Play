@@ -3,7 +3,7 @@
 The games show emoji for now. This brief makes about 160 full-colour sticker pictures and a day and a
 night background to replace them.
 
-**How to use:** open a new Gemini chat with image generation on, paste the whole box below, and Gemini sends
+**How to use:** open a new Gemini chat with image generation on, attach `branding/coo-standing-hires.png`, paste the whole box below, and Gemini sends
 Part 1. Type **next** for each later part, and **redo** to retry one. Send each sheet to Claude: Claude slices
 the sheets, removes the backgrounds and fits the pictures (`public/art/`, listed in `art.json`). Pictures show
 up in the games as soon as they're in; anything missing keeps its emoji.
@@ -18,6 +18,7 @@ HOW WE WORK
 - Keep exactly the same art style, outline thickness, colours and lighting in every part, so all the pictures look like one set.
 
 ART STYLE (all picture sheets)
+- MATCH THE ATTACHED PICTURE OF COO (the app's mascot) EXACTLY in style: the same bold, even, dark brown outline, FLAT colours with at most one soft shade per area, no airbrushed gradients, no realistic texture or anatomy, simple dot eyes with one white highlight, flat round pink cheeks. Everything should look like it was drawn by the same artist on the same day as Coo.
 - Fun, chunky, rounded cartoon in full, cheerful but slightly soft colours: the look of a modern toddler picture book or a sticker book. Not neon, not realistic, not 3D-rendered, not photographic, not emoji-like, not line art.
 - Bold, soft, dark outlines (dark brown-grey, not pure black). Simple shapes, big forms, minimal detail, so a 1-year-old can recognise each one at a glance.
 - Every picture is drawn as a DIE-CUT STICKER: the object with a thick, clean, even WHITE border all the way round it. No drop shadows on the ground.
@@ -42,7 +43,7 @@ Part 5, At home 1: bath tub with bubbles, child's bed with a pillow and duvet, w
 Part 6, At home 2: pair of child's shoes, pair of socks, bobble hat, child's coat, child's T-shirt, child's pyjamas, child's potty, front door wide open with daylight showing, golden crown with jewels
 Part 7, Out and about: car, red bus, steam train, aeroplane, child's bike, green tractor, red fire engine, sailing boat, delivery van
 Part 8, Sky and garden: tree, flower (pink, simple), sun with rays (no face), crescent moon (no face), rainbow, yellow star, kite with a tail, open umbrella, sunflower
-Part 9, My body: nose, a pair of eyes, ear, smiling mouth, open hand (palm), a pair of bare feet, a smiling mouth showing clean teeth, a child's head of curly hair seen from behind, a smiling baby
+Part 9, My body (draw each part on a simple round cartoon child's face, like Coo's face: the part we're naming drawn big and clear, the rest of the face very simple; NOT realistic, no nostril or lip detail, no eyelashes, no ear folds): nose (a round button nose on the face), eyes (two big dot eyes with a highlight), ear (the face from the side showing one simple ear), smiling mouth, an open hand (chunky, simple, 4 fingers and a thumb), a pair of bare feet (chunky, simple toes), a big smile showing clean teeth, a child's head of curly hair seen from behind, a smiling baby. Vary skin tones across the nine
 Part 10, Feelings: one simple round-faced toddler character (the same child in every cell, just the face and shoulders) feeling: happy, sad (one tear), cross, sleepy (yawning), surprised, scared, poorly (thermometer in mouth, rosy cheeks), yummy (licking lips), and last a cuddle: two children hugging
 Part 11, Colours: nine big round paint splats, one per cell, each a single strong colour: red, orange, yellow, green, blue, purple, brown, black, white (white with a light grey outline so it shows)
 Part 12, Shapes: chunky flat shapes in different colours, no faces: circle, square, triangle, five-pointed star, heart, diamond (rhombus), crescent, oval, and last a celebration burst of confetti and stars

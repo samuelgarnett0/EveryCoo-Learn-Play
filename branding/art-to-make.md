@@ -2,7 +2,8 @@
 
 The complete list of pictures for Learn & Play, apart from Coo's videos. There are five briefs. Each is
 a box you paste into a **new** Gemini chat. Then type **next** for each part and **redo** to retry one.
-Send me the sheets as they come: I cut them up, remove the grey background, name each picture and put it
+**Attach `branding/coo-standing-hires.png` to the first message of every brief**, so everything is drawn
+in Coo's style. Send me the sheets as they come: I cut them up, remove the grey background, name each picture and put it
 in the app. Anything not made yet keeps its emoji, so the order doesn't matter and nothing breaks.
 
 | Brief | What | Sheets | Where |
@@ -79,6 +80,7 @@ HOW WE WORK
 - Keep exactly the same style, outline thickness, colours and lighting in every part, so everything looks like one set.
 
 ART STYLE
+- MATCH THE ATTACHED PICTURE OF COO (the app's mascot) EXACTLY in style: the same bold, even, dark brown outline, FLAT colours with at most one soft shade per area, no airbrushed gradients, no realistic texture or anatomy, simple dot eyes with one white highlight, flat round pink cheeks. Everything should look like it was drawn by the same artist on the same day as Coo.
 - Fun, chunky, rounded cartoon in cheerful but slightly soft, muted colours (sage, sky blue, peach, butter yellow, dusty pink, lilac), like a modern toddler picture book or sticker book. Not neon, not realistic, not glossy 3D, not emoji-like, not line art.
 - Bold, soft, dark brown-grey outlines (not pure black), even thickness. Simple big shapes, very little detail, readable at thumbnail size by a 2-year-old.
 - Every picture is a DIE-CUT STICKER: the object with a thick, clean, even WHITE border all round. No drop shadows, no ground.
@@ -118,6 +120,7 @@ HOW WE WORK
 - Keep exactly the same style in every part so everything looks like one set.
 
 ART STYLE
+- MATCH THE ATTACHED PICTURE OF COO (the app's mascot) EXACTLY in style: the same bold, even, dark brown outline, FLAT colours with at most one soft shade per area, no airbrushed gradients, no realistic texture or anatomy, simple dot eyes with one white highlight, flat round pink cheeks. Everything should look like it was drawn by the same artist on the same day as Coo.
 - Fun, chunky, rounded cartoon in cheerful but slightly soft, muted colours, like a modern toddler picture book or sticker book. Not neon, not realistic, not glossy 3D, not emoji-like.
 - Bold, soft, dark brown-grey outlines of even thickness. Simple big shapes, little detail: many of these are shown small.
 - Every picture is a DIE-CUT STICKER with a thick, clean, even WHITE border all round. No drop shadows, no ground, no scenery.
@@ -210,6 +213,7 @@ HOW WE WORK
 - If I type "redo", make the same part again and fix whatever went wrong.
 
 STYLE
+- MATCH THE ATTACHED PICTURE OF COO (the app's mascot) EXACTLY in style: the same bold, even, dark brown outline, FLAT colours with at most one soft shade per area, no airbrushed gradients, no realistic texture or anatomy, simple dot eyes with one white highlight, flat round pink cheeks. Everything should look like it was drawn by the same artist on the same day as Coo.
 - The same chunky, rounded, soft-outlined cartoon style as a modern toddler picture book, but SOFTER and PALER than the stickers (lower contrast), so pieces on top stand out. Muted, warm colours. Nothing bright, nothing glowing hard: the app is used in dark bedrooms.
 - Landscape 16:9 unless a part says otherwise. Phones crop the top and bottom and tablets crop the sides, so keep anything important in the middle 60%.
 - No characters looking at the viewer, no text, no watermarks.
