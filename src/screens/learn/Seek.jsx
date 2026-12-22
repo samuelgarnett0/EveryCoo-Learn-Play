@@ -2,6 +2,7 @@
 // birds to fool you. Spot them all: eight things to find in one picture, ticked off along the bottom.
 // Pictures are made from a fixed seed per level, so a level is always the same picture.
 import { useState, useMemo, useEffect, useRef } from 'preact/hooks';
+import { Art } from '../../lib/art.jsx';
 import { haptic } from '../../lib/native.js';
 import { say } from '../../lib/speak.js';
 import { kidTap } from '../../ui/kidSafe.jsx';
@@ -98,7 +99,7 @@ export function Seek({ mode, levelId, onNext }) {
       </div>
         {!done && <div class="sk-tools">
           <button type="button" class={`rt-btn ${zoom ? 'on' : ''}`} {...kidTap(() => { haptic('light'); setZoom(!zoom); })} aria-label={zoom ? 'Zoom out' : 'Zoom in'}>{zoom ? '➖' : '🔍'}</button>
-          {mode === 'coo' && <button type="button" class="rt-btn" {...kidTap(() => { haptic('light'); setHint((h) => h + 1); say('Coo is somewhere in the circle'); })} aria-label="A clue">💡</button>}
+          {mode === 'coo' && <button type="button" class="rt-btn" {...kidTap(() => { haptic('light'); setHint((h) => h + 1); say('Coo is somewhere in the circle'); })} aria-label="A clue"><Art name="ui-hint" emoji="💡" class="ico" /></button>}
         </div>}
         {done && <div class="sk-done"><span>🎉</span>{onNext && <button type="button" class="rt-btn go" {...kidTap(onNext)}>Next ➡</button>}</div>}
       {mode === 'spot' && (

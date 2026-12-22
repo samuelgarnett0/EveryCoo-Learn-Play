@@ -70,6 +70,7 @@ function Hills() {
 let shownGreet = 0;   // Coo's entrance plays once per sign-in, not every time the home screen comes back
 export function Home({ go, greet = 0 }) {
   const s = useStore();
+  const [cabOpen, setCabOpen] = useState(false);   // the cabinet's doors swing open when it's tapped
   const kid = currentChild(s);
   const m = ageMonths(kid.birth);
   const [cat, setCat] = useState(null);
@@ -106,7 +107,7 @@ export function Home({ go, greet = 0 }) {
       <Sky />
       <Hills />
       <header class="world-top">
-        {c ? <button type="button" class="round-btn back-btn" onClick={() => { haptic('light'); setCat(null); }} aria-label="Back">‹</button>
+        {c ? <button type="button" class="round-btn back-btn" onClick={() => { haptic('light'); setCat(null); }} aria-label="Back"><Art name="ui-back" emoji="‹" class="ico-fill" /></button>
           : <div class="brand"><span class="brand-mark" aria-hidden="true" /><b>Learn &amp; Play</b></div>}
         {s.children.length > 1 && (
           <button type="button" class="who-now" onClick={() => { haptic('light'); go('landing'); }} aria-label={`${kid.name} is playing. Change who's playing`}>
@@ -115,8 +116,8 @@ export function Home({ go, greet = 0 }) {
         )}
         <CoinCount />
         {hasUpdate(upd) && <button type="button" class="update-pill" onClick={() => parentGate(() => go('grownups'), 'A new test build is ready')}>⬇ Update</button>}
-        {canPin && (s.settings.pinHome !== false || pinned) && <button type="button" class={`round-btn pin-btn ${pinned ? 'on' : ''}`} onClick={togglePin} aria-label={pinned ? 'App pinned: unpin' : 'Pin the app'}>📌</button>}
-        <button type="button" class="round-btn lock-btn" onClick={() => parentGate(() => go('grownups'), 'The grown-ups area')} aria-label="Grown-ups area">🔒</button>
+        {canPin && (s.settings.pinHome !== false || pinned) && <button type="button" class={`round-btn pin-btn ${pinned ? 'on' : ''}`} onClick={togglePin} aria-label={pinned ? 'App pinned: unpin' : 'Pin the app'}><Art name="ui-pin" emoji="📌" class="ico-fill" /></button>}
+        <button type="button" class="round-btn lock-btn" onClick={() => parentGate(() => go('grownups'), 'The grown-ups area')} aria-label="Grown-ups area"><Art name="ui-lock" emoji="🔒" class="ico-fill" /></button>
       </header>
 
       {hello && <h1 class="greet-title" aria-live="polite">Hello{kid.name ? `, ${kid.name}` : ''}!</h1>}
@@ -141,15 +142,15 @@ export function Home({ go, greet = 0 }) {
                   <Art name={`game-${x.id}`} emoji={x.icon} class="game-ico" /><b>{x.label}</b>
                 </button>
               ))}
-              {later.length > 0 && !more && <button type="button" class="game more" style={{ '--i': now.length }} onClick={() => { haptic('light'); setMore(true); }}><span class="game-ico">＋</span><b>More</b></button>}
+              {later.length > 0 && !more && <button type="button" class="game more" style={{ '--i': now.length }} onClick={() => { haptic('light'); setMore(true); }}><Art name="game-more" emoji="＋" class="game-ico" /><b>More</b></button>}
             </div>
           </div>
         )}
       </main>
 
       {!c && (
-        <button type="button" class={`cabinet-btn ${newTrophies(kid) ? 'has-new' : ''}`} onClick={(ev) => { haptic('medium'); sparkle(ev); say('Trophies!'); setTimeout(() => go('trophies'), 180); }} aria-label="Trophies">
-          <span class="cab-box" aria-hidden="true"><Art name="trophy-cabinet" emoji="🏆" class="cab-ico" /></span>
+        <button type="button" class={`cabinet-btn ${newTrophies(kid) ? 'has-new' : ''}`} onClick={(ev) => { haptic('medium'); sparkle(ev); say('Trophies!'); setCabOpen(true); setTimeout(() => go('trophies'), 420); }} aria-label="Trophies">
+          <span class="cab-box" aria-hidden="true"><Art name={cabOpen ? 'trophy-cabinet-open' : 'trophy-cabinet'} emoji="🏆" class="cab-ico" /></span>
           <b>Trophies</b>
           {cabinetOf(kid).won.length > 0 && <span class="cab-n">{newTrophies(kid) ? `${newTrophies(kid)} new!` : cabinetOf(kid).won.length}</span>}
         </button>

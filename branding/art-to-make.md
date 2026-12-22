@@ -9,7 +9,7 @@ in the app. Anything not made yet keeps its emoji, so the order doesn't matter a
 | Brief | What | Sheets | Status | Where |
 |---|---|---|---|---|
 | A | Picture cards (animals, food, home…) and the day and night backgrounds | 18 sheets + 2 backgrounds | **All in** except redos of Part 7 (vehicles: simpler, toy-like) and Part 9 (body parts, in Coo's style) | `branding/learn-art-gemini.md` |
-| B | Home screen, game buttons, tools and Dress up icons | 6 | to do | below |
+| B | Home screen, game buttons, tools and Dress up icons | 6 | **All in** | below |
 | C | Game pieces: robot, sledge, races, Gadget workshop, Coo needs help, Silly words, Find Coo, Spot them all | 18 (+2 optional) | to do | below |
 | D | Coo's wardrobe and friends | 3 | to do (the app already pins them to him) | below; **attach a picture of Coo** |
 | E | Scenes behind the games | 18 | to do | below |

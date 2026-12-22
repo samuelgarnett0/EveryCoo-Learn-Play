@@ -43,17 +43,28 @@ M = {
  'letters/balloon': ['balloon', '🎈'], 'letters/spider': ['spider', '🕷'], 'letters/rowing-boat': ['rowing boat', '🚣'], 'letters/humpty': ['humpty'],
  # parts 14 and 15: opposites and the day's routines
  'opposites/hot': ['hot', '🔥'], 'opposites/cold': ['cold', 'ice', '🧊'], 'opposites/up': ['up', '⬆'], 'opposites/down': ['down', '⬇'], 'opposites/day': ['day'],
- 'opposites/night': ['night'], 'opposites/slow': ['slow', 'tortoise', '🐢'], 'opposites/on': ['on', '💡'], 'opposites/off': ['off', '🌑'],
+ 'opposites/night': ['night'], 'opposites/slow': ['slow', 'tortoise', '🐢'], 'opposites/on': ['on'], 'opposites/off': ['off', '🌑'],
  'opposites/tall': ['tall', '🌲'], 'opposites/short': ['short', '🌱'], 'opposites/loud': ['loud', '🥁'], 'opposites/quiet': ['quiet', '🤫'], 'opposites/wake-up': ['wake up', '🌅'],
  'opposites/brush': ['brush', '😁'], 'opposites/rinse': ['rinse the brush'], 'opposites/park': ['park', 'slide', '🛝'], 'opposites/watering-can': ['watering can'],
  # parts 16 and 17: game buttons
- 'buttons/head': ['heads', '🙆'], 'buttons/bobbin': ['bobbin', '🧵'], 'buttons/card-back': ['card back', '🃏'], 'buttons/cards': ['game-look', '🎴'],
- 'buttons/camera': ['game-photos', 'camera', '📷'], 'buttons/music': ['game-rhymes', '🎵'], 'buttons/magnifier': ['game-find', '🔎'], 'buttons/listen': ['game-sounds', '🔊'],
- 'buttons/blocks-123': ['game-count', '🔢'], 'buttons/pairs': ['game-pairs'], 'buttons/palette': ['game-colours', '🎨'], 'buttons/see-saw': ['game-opposites', '↔'],
- 'buttons/footsteps': ['game-order', '➡'], 'buttons/blocks-abc': ['game-letters', '🔤'], 'buttons/well-done': ['well done'],
+ 'buttons/head': ['heads', '🙆'], 'buttons/bobbin': ['bobbin', '🧵'], 'buttons/card-back': ['card back', '🃏'], 'buttons/cards': ['cards', '🎴'],
+ 'buttons/camera': ['camera', '📷'], 'buttons/music': ['music', '🎵'], 'buttons/magnifier': ['magnifier', '🔎'], 'buttons/listen': ['listen', 'ear'],
+ 'buttons/blocks-123': ['blocks 123', '🔢'], 'buttons/pairs': ['pairs'], 'buttons/palette': ['palette', '🎨'], 'buttons/see-saw': ['see-saw', '↔'],
+ 'buttons/footsteps': ['footsteps', '➡'], 'buttons/blocks-abc': ['blocks abc', '🔤'], 'buttons/well-done': ['well done'],
  # part 18: making and building
- 'making/crayon': ['crayon', 'game-colouring', '🖍'], 'making/paint-bucket': ['paint bucket', '🪣'], 'making/car-red': ['race-red', 'game-race', '🏎'], 'making/car-blue': ['race-blue'],
+ 'making/crayon': ['crayon', '🖍'], 'making/paint-bucket': ['paint bucket', '🪣'], 'making/car-red': ['race-red', '🏎'], 'making/car-blue': ['race-blue'],
  'making/car-yellow': ['race-yellow'], 'making/flag': ['flag', '🏁'], 'making/wheel': ['gadget-wheel'], 'making/plank': ['gadget-plank'], 'making/ball': ['gadget-ball'],
+
+ # Brief B: home screen, game buttons, tools and Dress up
+ 'ui/cat-learn': ['cat-learn'], 'ui/cat-play': ['cat-play'], 'ui/cat-dress': ['cat-dress'], 'ui/cabinet': ['trophy-cabinet'], 'ui/cabinet-open': ['trophy-cabinet-open'],
+ 'ui/coin': ['ui-coin', 'coin', '🪙'], 'ui/lock': ['ui-lock', '🔒'], 'ui/pin': ['ui-pin', '📌'], 'ui/guest': ['ui-guest'],
+ 'ui/play': ['ui-play', '▶'], 'ui/yes': ['ui-yes', '✔', '✅'], 'ui/no': ['ui-no', '✖', '❌'], 'ui/back': ['ui-back'], 'ui/hint': ['ui-hint', 'glowing', '💡'],
+ 'ui/speaker': ['ui-speaker', '🔊'], 'ui/fill': ['ui-fill'], 'ui/pencil': ['ui-pencil', 'tool-line', '✏'], 'ui/eraser': ['ui-eraser', 'tool-rub', '🧽'],
+ 'ui/slot-skin': ['slot-skin'], 'ui/slot-hair': ['slot-hair'], 'ui/slot-eyes': ['slot-eyes'], 'ui/slot-mouth': ['slot-mouth'], 'ui/slot-top': ['slot-top'],
+ 'ui/slot-hat': ['slot-hat'], 'ui/slot-extra': ['slot-extra'], 'ui/slot-bg': ['slot-bg'], 'ui/slot-colour': ['slot-colour'],
+ **{f'games/{g}': [f'game-{g}'] for g in ['look', 'photos', 'rhymes', 'find', 'sounds', 'feel', 'count', 'pairs', 'colours', 'opposites', 'order', 'letters',
+    'colouring', 'race', 'trace', 'gadgets', 'findcoo', 'spot', 'silly', 'help', 'robot', 'sledge', 'stories', 'more', 'stickers']},
+ 'games/coin-bag': ['coin-bag', '💰'], 'games/coin-lock': ['coin-lock'],
 }
 
 out = {}

@@ -3,6 +3,7 @@
 // Four stars to collect. The world is two screens wide: ➡️ moves the view to draw further along, and the
 // view follows the sledge when it runs.
 import { useState, useRef, useEffect } from 'preact/hooks';
+import { Art } from '../../lib/art.jsx';
 import { haptic } from '../../lib/native.js';
 import { say } from '../../lib/speak.js';
 import { kidTap } from '../../ui/kidSafe.jsx';
@@ -123,7 +124,7 @@ export function Sledge() {
     <div class="gw-wrap">
       <div class="gw-parts">
         {PENS.map((p) => (
-          <button type="button" key={p.id} class={`gw-part ${pen === p.id ? 'on' : ''}`} disabled={running} style={p.colour ? { '--c': p.colour } : null} {...kidTap(() => { haptic('light'); setPen(p.id); })} aria-label={p.label}><span>{p.icon}</span></button>
+          <button type="button" key={p.id} class={`gw-part ${pen === p.id ? 'on' : ''}`} disabled={running} style={p.colour ? { '--c': p.colour } : null} {...kidTap(() => { haptic('light'); setPen(p.id); })} aria-label={p.label}><Art name={`tool-${p.id}`} emoji={p.icon} class="ico-fill" /></button>
         ))}
         <button type="button" class="gw-part" disabled={running} {...kidTap(() => { haptic('light'); setCam(cam ? 0 : W - VIEW); })} aria-label={cam ? 'Go back to the start' : 'Draw further along'}><span>{cam ? '⬅️' : '➡️'}</span></button>
       </div>

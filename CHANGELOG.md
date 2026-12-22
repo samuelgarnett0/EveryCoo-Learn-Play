@@ -1,6 +1,9 @@
 # Changelog
 
 ## 0.1.0 (not released yet)
+- Drawn buttons and icons everywhere: the Learn, Play and Dress up cards, every game's tile, the trophy
+  cabinet (its doors open when it's tapped), coins, the grown-ups lock, pin, back, yes and no, the
+  colouring and sledge tools, the clue bulb, and the Dress up choices
 - Coo's outfits stay on him: hats, glasses, things round his neck and shoes follow his head, eyes, neck and
   feet in every pose and every frame of his clips, tilting with his head (glasses hide when his wings cover his eyes)
 - 78 more drawn pictures: feelings, colours, shapes, letters and rhymes, opposites, routines, game buttons,

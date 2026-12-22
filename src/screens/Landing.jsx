@@ -3,6 +3,7 @@
 // them (behind the grown-ups check), or just play. Pictures are a colour and an initial for now; children's own
 // made-up avatars go here later.
 import { useStore, setState } from '../lib/store.js';
+import { Art } from '../lib/art.jsx';
 import { haptic } from '../lib/native.js';
 import { parentGate } from '../ui/ParentGate.jsx';
 import { sparkle } from './Home.jsx';
@@ -30,12 +31,12 @@ export function Landing({ onPick, go }) {
         ))}
         {!kids.length && (
           <button type="button" class="who-kid" onClick={(ev) => pick(null, ev)}>
-            <span class="avatar" style={{ '--kc': '#f2c96b' }}><b>★</b></span>
+            <span class="avatar" style={{ '--kc': '#f2c96b' }}><Art name="ui-guest" emoji="★" class="ico-fill" /></span>
             <b>Let's play!</b>
           </button>
         )}
       </div>
-      <button type="button" class="landing-grown" onClick={() => parentGate(() => go('grownups'), kids.length ? 'Add or change children' : 'Grown-ups: add your children')}>🔒 {kids.length ? 'Grown-ups' : 'Grown-ups: add your children'}</button>
+      <button type="button" class="landing-grown" onClick={() => parentGate(() => go('grownups'), kids.length ? 'Add or change children' : 'Grown-ups: add your children')}><Art name="ui-lock" emoji="🔒" class="ico" /> {kids.length ? 'Grown-ups' : 'Grown-ups: add your children'}</button>
     </div>
   );
 }

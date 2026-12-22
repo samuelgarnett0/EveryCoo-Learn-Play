@@ -3,6 +3,7 @@
 // something to aim for. Everything is narrated, so no reading is needed.
 import { useEffect, useState } from 'preact/hooks';
 import { useStore, setState, getState, currentChild } from '../lib/store.js';
+import { Art } from '../lib/art.jsx';
 import { haptic } from '../lib/native.js';
 import { say } from '../lib/speak.js';
 import { Trophy } from '../ui/Trophy.jsx';
@@ -63,7 +64,7 @@ export function Trophies({ go }) {
   return (
     <div class="trophies">
       <header class="dress-top">
-        <button type="button" class="round-btn" onClick={() => { haptic('light'); go('home'); }} aria-label="Back">‹</button>
+        <button type="button" class="round-btn" onClick={() => { haptic('light'); go('home'); }} aria-label="Back"><Art name="ui-back" emoji="‹" class="ico-fill" /></button>
         <h1 class="tr-h">🏆 Trophies</h1>
         <span class="tr-count" aria-label={`${won.length} trophies`}>{won.length}</span>
       </header>

@@ -1,6 +1,7 @@
 // Colouring: tap a shape to fill it, or switch to the crayon and scribble. Pictures are simple outlines
 // made of separate shapes, so a toddler's tap always fills something whole.
 import { useState, useRef, useEffect } from 'preact/hooks';
+import { Art } from '../../lib/art.jsx';
 import { haptic } from '../../lib/native.js';
 import { say } from '../../lib/speak.js';
 import { kidTap } from '../../ui/kidSafe.jsx';
@@ -86,10 +87,10 @@ export function Colouring({ pictureId }) {
   return (
     <div class="col-wrap">
       <div class="col-tools">
-        {!blank && <button type="button" class={`col-tool ${tool === 'fill' ? 'on' : ''}`} {...kidTap(() => { haptic('light'); setTool('fill'); })} aria-label="Fill">🪣</button>}
-        <button type="button" class={`col-tool ${tool === 'crayon' ? 'on' : ''}`} {...kidTap(() => { haptic('light'); setTool('crayon'); })} aria-label="Crayon">🖍️</button>
+        {!blank && <button type="button" class={`col-tool ${tool === 'fill' ? 'on' : ''}`} {...kidTap(() => { haptic('light'); setTool('fill'); })} aria-label="Fill"><Art name="ui-fill" emoji="🪣" class="ico-fill" /></button>}
+        <button type="button" class={`col-tool ${tool === 'crayon' ? 'on' : ''}`} {...kidTap(() => { haptic('light'); setTool('crayon'); })} aria-label="Crayon"><Art name="crayon" emoji="🖍️" class="ico-fill" /></button>
         <button type="button" class="col-tool" {...kidTap(() => { haptic('light'); setLines((l) => l.slice(0, -1)); })} aria-label="Undo the last line">↩️</button>
-        <button type="button" class="col-tool" {...kidTap(() => { haptic('medium'); setFills({}); setLines([]); })} aria-label="Start again">🧽</button>
+        <button type="button" class="col-tool" {...kidTap(() => { haptic('medium'); setFills({}); setLines([]); })} aria-label="Start again"><Art name="ui-eraser" emoji="🧽" class="ico-fill" /></button>
       </div>
       <svg ref={svg} class={`col-page ${tool}`} viewBox="0 0 400 300" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
         <rect width="400" height="300" rx="14" fill={fills.bg || PAPER} {...(tool === 'fill' && !playing ? kidTap(() => fill('bg')) : {})} />
@@ -100,8 +101,8 @@ export function Colouring({ pictureId }) {
         </>}
         {playing && <g class="col-lines">{lines.map((l, i) => <polyline key={i} points={l.pts.map((q) => q.join(',')).join(' ')} stroke={l.c} />)}</g>}
       </svg>
-      {done && !playing && <button type="button" class="col-play" {...kidTap(play)} aria-label="Play">▶</button>}
-      {playing && <button type="button" class="col-play stop" {...kidTap(() => { haptic('light'); setPlaying(false); })} aria-label="Stop and colour">🖍️</button>}
+      {done && !playing && <button type="button" class="col-play" {...kidTap(play)} aria-label="Play"><Art name="ui-play" emoji="▶" class="ico-fill" /></button>}
+      {playing && <button type="button" class="col-play stop" {...kidTap(() => { haptic('light'); setPlaying(false); })} aria-label="Stop and colour"><Art name="crayon" emoji="🖍️" class="ico-fill" /></button>}
       <div class="col-palette">
         {COLOURS.map((cl, i) => <button type="button" key={cl} class={`col-swatch ${colour === i ? 'on' : ''}`} style={{ background: cl }} {...kidTap(() => pick(i))} aria-label={NAMES[i]} />)}
       </div>

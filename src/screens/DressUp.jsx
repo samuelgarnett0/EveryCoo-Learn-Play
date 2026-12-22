@@ -18,7 +18,7 @@ const SWATCHES = { skin: SKIN, hairC: HAIR_COLOURS, topC: TOP_COLOURS, bg: BG_CO
 export function CoinCount({ big }) {
   const n = useStore((s) => coinsOf(currentChild(s)));
   const inf = useStore((s) => !!s.settings.devUnlimited);
-  return <span class={`coin-count ${big ? 'big' : ''}`} aria-label={`${inf ? 'Unlimited' : n} coins`}>🪙 {inf ? '∞' : n}</span>;
+  return <span class={`coin-count ${big ? 'big' : ''}`} aria-label={`${inf ? 'Unlimited' : n} coins`}><Art name="ui-coin" emoji="🪙" class="ico" /> {inf ? '∞' : n}</span>;
 }
 
 /** Ask the child (pictures, big buttons) before spending coins. */
@@ -27,17 +27,17 @@ export function askToBuy(label, price, id, then) {
   if (!unlimited() && coinsOf() < price) {
     haptic('warning'); say(`You need ${price} coins. Learn and read to earn more!`);
     openSheet(({ close }) => (
-      <div class="form buy-ask"><p class="buy-big">🪙 {price}</p><p class="buy-q">You need {price} coins</p><p>You have {coinsOf()}. Learn and read stories to earn more!</p>
+      <div class="form buy-ask"><p class="buy-big"><Art name="ui-coin" emoji="🪙" class="ico" /> {price}</p><p class="buy-q">You need {price} coins</p><p>You have {coinsOf()}. Learn and read stories to earn more!</p>
         <button type="button" class="btn btn-primary full" onClick={close}>OK</button></div>
     ));
     return;
   }
   say(`${label}. ${unlimited() ? 'Free for testing' : `${price} coins`}. Get it?`);
   openSheet(({ close }) => (
-    <div class="form buy-ask"><p class="buy-big">🪙 {unlimited() ? '∞' : price}</p><p class="buy-q">Get {label}?</p>
+    <div class="form buy-ask"><p class="buy-big"><Art name="ui-coin" emoji="🪙" class="ico" /> {unlimited() ? '∞' : price}</p><p class="buy-q">Get {label}?</p>
       <div class="row gap">
-        <button type="button" class="btn btn-ghost grow buy-no" onClick={close} aria-label="No">✖️</button>
-        <button type="button" class="btn btn-primary grow buy-yes" onClick={() => { if (buy(id, price)) { haptic('success'); say('Yay! It\'s yours!'); then(); } close(); }} aria-label="Yes">✔️</button>
+        <button type="button" class="btn btn-ghost grow buy-no" onClick={close} aria-label="No"><Art name="ui-no" emoji="✖️" class="ico-big" /></button>
+        <button type="button" class="btn btn-primary grow buy-yes" onClick={() => { if (buy(id, price)) { haptic('success'); say('Yay! It\'s yours!'); then(); } close(); }} aria-label="Yes"><Art name="ui-yes" emoji="✔️" class="ico-big" /></button>
       </div></div>
   ));
 }
@@ -57,7 +57,7 @@ export function DressUp({ go }) {
   return (
     <div class="dress">
       <header class="dress-top">
-        <button type="button" class="round-btn" onClick={() => { haptic('light'); go('home'); }} aria-label="Back">‹</button>
+        <button type="button" class="round-btn" onClick={() => { haptic('light'); go('home'); }} aria-label="Back"><Art name="ui-back" emoji="‹" class="ico-fill" /></button>
         <div class="dress-who">
           <button type="button" class={`dress-tab ${who === 'me' ? 'on' : ''}`} onClick={() => switchTo('me')} aria-label="Me"><Face look={look} size="40px" /><b>Me</b></button>
           <button type="button" class={`dress-tab ${who === 'coo' ? 'on' : ''}`} onClick={() => switchTo('coo')} aria-label="Coo"><img src="mascot/frames/s1-idle.webp" alt="" /><b>Coo</b></button>
@@ -71,7 +71,7 @@ export function DressUp({ go }) {
         <div class="dress-pick">
           <div class="dress-slots">
             {(who === 'me' ? ME_SLOTS : COO_SLOTS).map(([s, icon]) => (
-              <button type="button" key={s} class={`dress-slot ${(who === 'me' ? meSlot : cooSlot) === s ? 'on' : ''}`} onClick={() => { haptic('light'); setSlot(s); }} aria-label={s}>{icon}</button>
+              <button type="button" key={s} class={`dress-slot ${(who === 'me' ? meSlot : cooSlot) === s ? 'on' : ''}`} onClick={() => { haptic('light'); setSlot(s); }} aria-label={s}><Art name={`slot-${s}`} emoji={icon} class="ico-fill" /></button>
             ))}
           </div>
           <div class="dress-grid">
@@ -87,7 +87,7 @@ export function DressUp({ go }) {
                 return (
                   <button type="button" key={id} class={`dress-opt ${look[meSlot] === id ? 'on' : ''} ${has ? '' : 'locked'}`} onClick={(ev) => pick(ev, label, price, key, () => save({ look: { ...look, [meSlot]: id } }))} aria-label={label}>
                     <Face look={{ ...look, [meSlot]: id }} />
-                    {!has && <span class="price">🪙{price}</span>}
+                    {!has && <span class="price"><Art name="ui-coin" emoji="🪙" class="ico" />{price}</span>}
                   </button>
                 );
               })}
@@ -100,7 +100,7 @@ export function DressUp({ go }) {
                     ? <img src="mascot/frames/s1-idle.webp" alt="" class={id === 'rainbow' ? 'w-rainbow' : ''} style={{ filter: emoji && id !== 'rainbow' ? emoji : 'none' }} />
                     : <span class="opt-emoji">{emoji ? <Art name={`coo-${cooSlot}-${id}`} emoji={emoji} /> : '✖️'}</span>}
                   <small>{label}</small>
-                  {!has && <span class="price">🪙{price}</span>}
+                  {!has && <span class="price"><Art name="ui-coin" emoji="🪙" class="ico" />{price}</span>}
                 </button>
               );
             })}

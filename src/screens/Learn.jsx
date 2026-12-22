@@ -429,7 +429,7 @@ function Player({ id }) {
           const price = levelPrice(id, i), locked = price > 0 && !owns(levelKey(id, d.id));
           return (
             <button type="button" key={d.id} class={`lf-deck ${deckId === d.id ? 'on' : ''} ${/^[\w ]+$/.test(d.icon) ? 'txt' : ''} ${locked ? 'locked' : ''}`} {...kidTap(() => goDeck(d.id))} aria-label={locked ? `${d.label}: ${price} coins` : d.label}>
-              {locked ? '🔒' : <Art name={`deck-${id}-${d.id}`} emoji={d.icon} />}{locked && <span class="lock-p">🪙{price}</span>}
+              {locked ? <Art name="coin-lock" emoji="🔒" /> : <Art name={`deck-${id}-${d.id}`} emoji={d.icon} />}{locked && <span class="lock-p"><Art name="ui-coin" emoji="🪙" class="ico" />{price}</span>}
             </button>
           );
         })}</div>}
