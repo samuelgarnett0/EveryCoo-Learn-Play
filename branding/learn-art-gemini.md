@@ -64,6 +64,11 @@ Part 20, Night background: the same hills at night, calm and DARK for bedtime us
 Begin with Part 1 now.
 ```
 
+## Done so far
+
+Parts 1 to 8 are in (sheets kept in `branding/art-sheets/`, cut with `scripts/cut-stickers.py`, listed in
+`public/art/art.json` by word and by emoji). Part 7 (vehicles) is in, but is due a redo: see NEXT.md.
+
 ## Which emoji each part replaces
 
 | Part | Replaces |

@@ -1,6 +1,8 @@
 # Changelog
 
 ## 0.1.0 (not released yet)
+- The first drawn pictures: 72 stickers (animals, food, home, out and about, sky and garden) replace their
+  emoji in every game that shows them
 - Trophy cabinet on the home screen: chore badges from EveryCoo as cartoon medals, cups and rosettes on
   wooden shelves; new ones arrive with a cheer, and the next few to win show as dotted shadows
 - Colouring: the background can be coloured too, and a finished picture gets a ▶ that brings it to life

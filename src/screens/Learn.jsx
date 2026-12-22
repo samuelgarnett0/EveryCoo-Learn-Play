@@ -96,14 +96,14 @@ const sayCard = (c) => say(c.letter ? `${c[2].split(' ')[1]}. ${c[1]}` : c[2] ? 
 function Pic({ p, big, w }) {
   const art = useArt();
   if (typeof p === 'object') return <img class={`fc-photo ${big ? 'big' : ''}`} src={p.src} alt="" draggable={false} />;
-  const src = w && art(w);
+  const src = (w && art(w)) || art(p);
   return src ? <span class="fc-pic"><img class="ei" src={src} alt="" draggable={false} /></span> : <span class="fc-pic">{p}</span>;
 }
 // fixed card lists, so a game doesn't reshuffle every time the page redraws
 const WORD_DECKS = DECKS.filter((d) => !['colours', 'shapes'].includes(d.id));
 const NOISY = WORD_DECKS.flatMap((d) => d.cards).filter((c) => c[2]);
 const OPP_CARDS = OPPOSITES.flatMap(([a, b]) => [Object.assign([...a], { opp: b[1] }), Object.assign([...b], { opp: a[1] })]);
-const LETTER_CARDS = LETTERS.map(([p, l, w]) => Object.assign([p, `${l} is for ${w}`, `${l.toUpperCase()} ${l}`], { letter: true }));
+const LETTER_CARDS = LETTERS.map(([p, l, w]) => Object.assign([p, `${l} is for ${w}`, `${l.toUpperCase()} ${l}`], { letter: true, word: w }));
 const choicesFor = (m) => (m < 24 ? 2 : m < 36 ? 3 : 4);
 
 /** One big card at a time. Tap it to hear the word; arrows to move along. */
@@ -117,7 +117,7 @@ function LookSay({ cards }) {
   return (
     <div class="fc-wrap fc-look">
       <button type="button" class="fc-card" key={`${i}-${pop}`} {...kidTap(() => { haptic('light'); setPop((n) => n + 1); sayCard(c); })} aria-label={`${c[1]}, tap to hear it`}>
-        <Pic p={c[0]} w={c.letter ? null : c[1]} big />
+        <Pic p={c[0]} w={c.letter ? c.word : c[1]} big />
         <span class="fc-word">{c[1]}</span>
         {c[2] && <span class="fc-sound">{c[2]}</span>}
       </button>
