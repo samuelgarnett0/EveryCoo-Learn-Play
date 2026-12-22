@@ -1,6 +1,8 @@
 # Changelog
 
 ## 0.1.0 (not released yet)
+- Sticker book: real puffy foam stickers that squash under a finger with a little buzz and spring back;
+  the gloss and holographic colours move as the phone tilts (no more twinkling stars)
 - Sticker book (Play): peel stickers off the sheet (the corner curls up), carry them and press them onto six
   scenes, where they land with a puff. Puffy, glossy stickers, and now and then a sparkly holographic one
 - The first drawn pictures: 72 stickers (animals, food, home, out and about, sky and garden) replace their

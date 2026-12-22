@@ -1096,46 +1096,57 @@ img.art.game-ico { width: clamp(40px, 8vmin, 72px); height: auto; }
 .sb-sheet::-webkit-scrollbar { display: none; }
 .sb-slot { flex: none; width: 80px; height: 80px; display: grid; place-items: center; padding: 0; touch-action: none; }
 .sb-slot .stk { --sz: 68px; }
-.sb-slot:active .stk { scale: .94; }
 .sb-hint { position: absolute; left: 50%; bottom: 8px; translate: -50% 0; font-size: 34px; margin: 0; animation: sbHint 1.6s ease-in-out infinite; }
 @keyframes sbHint { 50% { translate: -50% 8px; } }
 
-/* a sticker: puffy (a soft dome of light), glossy (a sweep of shine), maybe sparkly (holographic) */
-.stk { position: relative; display: block; width: var(--sz); height: var(--sz); filter: drop-shadow(0 2px 1.5px rgba(50,40,30,.28)); }
+/* a sticker: a puffy foam one. The light comes from the room, so it moves with the phone's tilt (--tx, --ty
+   from -1 to 1, set by useTilt): the shine slides, the shading turns, holographic ones change colour. */
+.sb-wrap { --tx: 0; --ty: 0; }
+.stk { --lx: calc(-0.55 + var(--tx) * .9); --ly: calc(-0.75 + var(--ty) * .9); --d: calc(var(--sz) * .045);
+  position: relative; display: block; width: var(--sz); height: var(--sz); transition: scale .35s cubic-bezier(.2,1.6,.4,1), translate .35s cubic-bezier(.2,1.6,.4,1);
+  /* the foam's thick edge, then its shadow on the page, both away from the light */
+  filter: drop-shadow(calc(var(--lx) * -1.2px) 1.6px 0 #e9e4da) drop-shadow(calc(var(--lx) * -1.2px) 1.6px 0 #d9d2c5)
+    drop-shadow(calc(var(--lx) * -3px) calc(2px - var(--ly) * 2px) 2.5px rgba(50,40,30,.3)); }
 .stk-face { position: absolute; inset: 0; }
 .stk-face img, .stk-flap { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
 .stk-flap { transform-origin: 0 0; }
 .stk-emo { display: grid; place-items: center; width: 100%; height: 100%; font-size: calc(var(--sz) * .7); line-height: 1;
   filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff); }
-.stk-dome, .stk-shine, .stk-holo { position: absolute; inset: 0; pointer-events: none;
+.stk-shade, .stk-shine, .stk-holo, .stk-rim { position: absolute; inset: 0; pointer-events: none;
   -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center; }
-.stk-dome { background: radial-gradient(ellipse 60% 50% at 34% 28%, rgba(255,255,255,.42), rgba(255,255,255,0) 70%),
-  radial-gradient(ellipse 70% 60% at 70% 82%, rgba(40,30,20,.16), rgba(40,30,20,0) 70%); }
-.stk-shine { background: linear-gradient(115deg, rgba(255,255,255,0) 40%, rgba(255,255,255,.75) 48%, rgba(255,255,255,.2) 52%, rgba(255,255,255,0) 58%);
-  background-size: 320% 100%; background-position: 130% 0; animation: stkSheen 5s ease-in-out infinite; animation-delay: var(--dl, 0s); }
-@keyframes stkSheen { 0%, 62% { background-position: 130% 0; } 100% { background-position: -30% 0; } }
-.stk-holo { background: linear-gradient(115deg, transparent 0 30%, rgba(255,140,170,.85) 38%, rgba(255,214,120,.85) 44%, rgba(140,230,170,.85) 50%,
-  rgba(120,190,255,.85) 56%, rgba(200,150,255,.85) 62%, transparent 70% 100%); background-size: 260% 100%;
-  mix-blend-mode: overlay; animation: stkHolo 2.6s ease-in-out infinite alternate; }
-@keyframes stkHolo { from { background-position: 100% 0; } to { background-position: 0 0; } }
+/* the dome: a blurred crescent of shade on the far side and of light on the near side, kept inside the sticker */
+.stk-blur { position: absolute; inset: 0; filter: blur(calc(var(--sz) * .035)); }
+.stk-rim { -webkit-mask-composite: source-out; mask-composite: subtract; }
+.stk-rim.dark { background: rgba(60,40,25,.32);
+  -webkit-mask-position: center, calc(50% + var(--lx) * var(--d) * 2) calc(50% + var(--ly) * var(--d) * 2); mask-position: center, calc(50% + var(--lx) * var(--d) * 2) calc(50% + var(--ly) * var(--d) * 2); }
+.stk-rim.light { background: rgba(255,255,255,.55);
+  -webkit-mask-position: center, calc(50% - var(--lx) * var(--d) * 1.4) calc(50% - var(--ly) * var(--d) * 1.4); mask-position: center, calc(50% - var(--lx) * var(--d) * 1.4) calc(50% - var(--ly) * var(--d) * 1.4); }
+.stk-shade::after { content: ''; position: absolute; inset: 0;  /* a soft sheen on the top of the dome */
+  background: radial-gradient(ellipse 45% 38% at calc(50% + var(--lx) * 22%) calc(50% + var(--ly) * 22%), rgba(255,255,255,.38), rgba(255,255,255,0) 70%); }
+/* gloss: a band of reflected light that slides across as the phone tilts */
+.stk-shine { background: linear-gradient(115deg, rgba(255,255,255,0) 42%, rgba(255,255,255,.5) 49%, rgba(255,255,255,.12) 53%, rgba(255,255,255,0) 58%);
+  background-size: 300% 100%; background-position: calc(50% - var(--tx) * 60%) 0; }
+/* holographic: the colours shift with the angle, as foil does */
+.stk-holo { background: linear-gradient(115deg, rgba(255,140,170,.8), rgba(255,214,120,.8) 17%, rgba(140,230,170,.8) 33%, rgba(120,190,255,.8) 50%,
+  rgba(200,150,255,.8) 67%, rgba(255,140,170,.8) 83%, rgba(255,214,120,.8)); background-size: 400% 400%;
+  background-position: calc(50% + var(--tx) * 50%) calc(50% + var(--ty) * 50%); mix-blend-mode: overlay; opacity: .75; }
 .stk-flap { filter: brightness(0) invert(.95) drop-shadow(-2px -2px 2px rgba(50,40,30,.25)); }
-.stk-twinkle { position: absolute; inset: -6%; pointer-events: none; }
-.stk-twinkle i { position: absolute; width: 14%; aspect-ratio: 1; background: #fff; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
-  animation: stkTwinkle 1.8s ease-in-out infinite; opacity: 0; filter: drop-shadow(0 0 3px rgba(255,236,170,.9)); }
-.stk-twinkle i:nth-child(1) { left: 8%; top: 12%; } .stk-twinkle i:nth-child(2) { right: 6%; top: 30%; animation-delay: .6s; } .stk-twinkle i:nth-child(3) { left: 40%; bottom: 4%; animation-delay: 1.2s; }
-@keyframes stkTwinkle { 50% { opacity: 1; transform: scale(1.2) rotate(45deg); } }
+/* a finger pressing the foam: it squashes down and spreads; let go and it springs back with a wobble */
+.press .stk { scale: 1.07 .9; translate: 0 4%; transition: scale .5s cubic-bezier(.2,.8,.3,1), translate .5s cubic-bezier(.2,.8,.3,1); }
+.press .stk .stk-shade::after { opacity: .4; }
+.sb-slot.tap .stk { animation: stkBoing .6s ease-out; }
 
 /* on the page */
 .sb-on { position: absolute; padding: 0; translate: -50% -50%; touch-action: none; }
 .sb-on.land .stk { animation: stkLand .5s cubic-bezier(.3,1.6,.5,1); }
-.sb-on.tap .stk { animation: stkWiggle .5s ease; }
-@keyframes stkLand { 0% { scale: 1.16; filter: drop-shadow(0 16px 10px rgba(50,40,30,.25)); } 35% { scale: 1.06 .9; } 65% { scale: .97 1.04; } 100% { scale: 1; } }
-@keyframes stkWiggle { 25% { rotate: -8deg; scale: 1.06; } 50% { rotate: 6deg; } 75% { rotate: -3deg; } }
+.sb-on.tap .stk { animation: stkBoing .6s ease-out; }
+@keyframes stkLand { 0% { scale: 1.16; } 35% { scale: 1.1 .86; } 60% { scale: .95 1.07; } 80% { scale: 1.02 .98; } 100% { scale: 1; } }
+@keyframes stkBoing { 0% { scale: 1.07 .9; } 25% { scale: .94 1.1; } 45% { scale: 1.05 .96; } 65% { scale: .98 1.02; } 100% { scale: 1; } }
 
 /* being carried: lifted off the page with a long soft shadow */
 .sb-held { position: fixed; z-index: 50; translate: -50% -50%; pointer-events: none; }
-.sb-held .stk { filter: drop-shadow(0 calc(4px + var(--lift) * 14px) calc(2px + var(--lift) * 8px) rgba(50,40,30,calc(.28 - var(--lift) * .08))); }
-.sb-held .stk-shine { animation: none; background-position: calc(130% - var(--lift) * 80%) 0; transition: background-position .2s; }
+.sb-held .stk { filter: drop-shadow(calc(var(--lx) * -1.2px) 1.6px 0 #e9e4da) drop-shadow(calc(var(--lx) * -1.2px) 1.6px 0 #d9d2c5)
+  drop-shadow(calc(var(--lx) * -6px) calc(4px + var(--lift) * 16px) calc(3px + var(--lift) * 8px) rgba(50,40,30,calc(.3 - var(--lift) * .1))); }
 
 /* the puff when a sticker lands */
 .sb-puff { position: absolute; width: 0; height: 0; pointer-events: none; }

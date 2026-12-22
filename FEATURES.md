@@ -20,8 +20,10 @@ EveryCoo: Learn & Play: calm, ad-free learning and play for children aged about 
 - **Sticker book** (Play, from 18 months): six pages (farm, wild animals, picnic, my room, on the road, in the
   garden), each with its own sheet of the drawn stickers. Drag one off and its corner peels up, showing the
   white back. It lifts with a soft shadow, follows the finger with a little tilt, and lands on the page with
-  a squash and a puff of cloud. Stickers look puffy (a soft dome of light) and glossy (a shine sweeps
-  across). About one in five comes off sparkly: a holographic rainbow and twinkles. Tap to hear the name;
+  a squash and a puff of cloud. They're puffy foam stickers: domed, with a thick edge, and a finger
+  pressing one squashes it down (with a soft buzz); let go and it springs back with a wobble and a second
+  buzz. The light comes from the room: tilt the phone and the shading turns, the gloss slides across, and
+  sparkly ones (about one in five, holographic) shift colour like foil. Tap to hear the name;
   drag one back to the sheet to peel it off. Each child's pages are kept (up to 40 stickers a page). No
   coins, so it can't be farmed
 - **Coins 🪙**, each child their own: 1 for a right answer, 3 for a level done, 5 for a book read to the end,
