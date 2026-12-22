@@ -2,6 +2,7 @@
 // Pencils: ✏️ a normal line, 🚀 a boost line (speeds the sledge up in the direction it was drawn), 🧽 rub out.
 // Four stars to collect. The world is two screens wide: ➡️ moves the view to draw further along, and the
 // view follows the sledge when it runs.
+import { oneFinger } from '../../ui/touchGuard.js';
 import { useState, useRef, useEffect } from 'preact/hooks';
 import { Art, artImage } from '../../lib/art.jsx';
 import { haptic } from '../../lib/native.js';
@@ -27,8 +28,9 @@ export function Sledge() {
 
   const toWorld = (ev) => { const b = cv.current.getBoundingClientRect(), v = view.current; return [(ev.clientX - b.left - v.ox) / v.k + v.cam, (ev.clientY - b.top - v.oy) / v.k]; };
   const [cam, setCam] = useState(0);                // which half of the world we're drawing on
+  const fg = useRef(oneFinger()).current;
   const down = (ev) => {
-    if (running) return;
+    if (running || !fg.down(ev)) return;
     const p = toWorld(ev);
     if (pen === 'rub') {
       const i = strokes.findIndex((s) => s.pts.some(([x, y]) => Math.hypot(x - p[0], y - p[1]) < 30));
@@ -39,11 +41,13 @@ export function Sledge() {
     drawing.current = { kind: pen, pts: [p], id: ev.pointerId };
   };
   const move = (ev) => {
+    if (!fg.move(ev)) return;
     const d = drawing.current; if (!d || d.id !== ev.pointerId) return;
     const p = toWorld(ev), l = d.pts[d.pts.length - 1];
     if (Math.hypot(p[0] - l[0], p[1] - l[1]) > 14) { d.pts.push(p); draw(); }
   };
   const up = (ev) => {
+    if (!fg.up(ev)) return;
     const d = drawing.current; if (!d || d.id !== ev.pointerId) return;
     drawing.current = null;
     if (d.pts.length > 1) { haptic('light'); setStrokes([...strokes, { kind: d.kind, pts: d.pts }]); }

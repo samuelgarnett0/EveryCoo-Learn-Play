@@ -582,12 +582,12 @@ function Reader({ story, opts }) {
   const [hint, setHint] = useState('');
   const hintT = useRef(null);
   const say = (h) => { setHint(h); clearTimeout(hintT.current); hintT.current = setTimeout(() => setHint(''), 3200); };
-  useEffect(() => onBack(() => say('Hold ✕ and, still holding, tap the ✕ on the other side to close the book')), []);
+  useEffect(() => onBack(() => say('Tap ✕ to close the book')), []);
   useEffect(() => { setChildLock(true); return () => { setChildLock(false); clearTimeout(hintT.current); }; }, []);
   const [pinned, setPin] = useState(appPinned());
   const pinOk = !(getState().settings.pinOff || []).includes('stories');
   const pin = async () => {
-    if (pinned) { say('Pinned 📌 Hold ✕ and, still holding, tap the ✕ on the other side to close the book and unpin'); return; }
+    if (pinned) { say('Pinned 📌 Close the book with ✕ to unpin (a grown-up answers a sum)'); return; }
     haptic('light');
     say('Tap Pin or Start if your phone asks');
     const ok = await setPinned(true);
@@ -698,7 +698,7 @@ function Reader({ story, opts }) {
     <div class={`sr-full ${story.custom ? 'custom' : ''} ${story.art ? 'art' : ''} ${bookView || view === 'full' ? 'bookview' : ''} ${view === 'full' ? 'fullpage' : ''}`}>
       <div class="sr-bg" style={{ background: bg }} />
       <div class="sr-top">
-        <KidClose onClose={closeReader} onHint={say} what="the book" />
+        <KidClose onClose={closeReader} what="the book" pinned={pinned && !appPinned()} />
         <b class="sr-title">{story.title}</b>
         {nar && mode !== 'record' && mode !== 'record-setup' && (
           <button type="button" class={`sr-btn ${mode === 'listen' ? 'on' : ''}`} onClick={() => setMode(mode === 'listen' ? 'read' : 'listen')} aria-label="Narration">

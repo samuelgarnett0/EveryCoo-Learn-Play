@@ -26,7 +26,7 @@ function Gate({ then, why, close }) {
     }
   };
   return (
-    <div class="gate-wrap" role="dialog" aria-modal="true" aria-label="Grown-ups only">
+    <div class="gate-wrap" role="dialog" aria-modal="true" aria-label="Grown-ups only" onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
       <div class="gate card">
         <p class="gate-why">🔒 {why}</p>
         <p class="gate-q">What is <b>{W[q.a]}</b> times <b>{W[q.b]}</b>?</p>

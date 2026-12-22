@@ -1,5 +1,6 @@
 // Colouring: tap a shape to fill it, or switch to the crayon and scribble. Pictures are simple outlines
 // made of separate shapes, so a toddler's tap always fills something whole.
+import { oneFinger } from '../../ui/touchGuard.js';
 import { useState, useRef, useEffect } from 'preact/hooks';
 import { Art } from '../../lib/art.jsx';
 import { haptic } from '../../lib/native.js';
@@ -68,19 +69,20 @@ export function Colouring({ pictureId }) {
   const play = () => { haptic('medium'); setPlaying(true); say(pic.play.say); };
   const svg = useRef(null);
   const drawing = useRef(null);
+  const fg = useRef(oneFinger()).current;   // one finger draws; a resting hand doesn't interrupt it
   const pt = (ev) => { const m = svg.current.getScreenCTM().inverse(); const q = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(m); return [Math.round(q.x), Math.round(q.y)]; };
   const down = (ev) => {
-    if (tool !== 'crayon' || drawing.current != null) return;
+    if (tool !== 'crayon' || !fg.down(ev)) return;
     ev.currentTarget.setPointerCapture?.(ev.pointerId);
     drawing.current = ev.pointerId;
     setLines((l) => [...l, { c: COLOURS[colour], pts: [pt(ev)] }]);
   };
   const move = (ev) => {
-    if (drawing.current !== ev.pointerId) return;
+    if (!fg.move(ev) || drawing.current !== ev.pointerId) return;
     const q = pt(ev);
     setLines((l) => { const last = l[l.length - 1]; const [x, y] = last.pts[last.pts.length - 1]; if (Math.hypot(q[0] - x, q[1] - y) < 3) return l; return [...l.slice(0, -1), { ...last, pts: [...last.pts, q] }]; });
   };
-  const up = (ev) => { if (drawing.current === ev.pointerId) drawing.current = null; };
+  const up = (ev) => { if (fg.up(ev) && drawing.current === ev.pointerId) drawing.current = null; };
   const fill = (i) => { if (tool !== 'fill' || playing) return; haptic('light'); setFills((f) => ({ ...f, [i]: COLOURS[colour] })); };
   const pick = (i) => { haptic('light'); setColour(i); say(NAMES[i]); };
   const Shape = ([tag, a], i, extra) => { const T = tag; return <T key={i} {...a} {...extra} />; };

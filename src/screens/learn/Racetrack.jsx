@@ -1,5 +1,6 @@
 // Build & race: draw a road with a finger, then race it. Hold the big pedal to go; let go to slow down.
 // A loop (ending near the start) races two laps; an open road races to the end.
+import { oneFinger } from '../../ui/touchGuard.js';
 import { useState, useRef, useEffect } from 'preact/hooks';
 import { Art, useArt } from '../../lib/art.jsx';
 import { haptic } from '../../lib/native.js';
@@ -57,10 +58,11 @@ export function Racetrack() {
   const [run, setRun] = useState(0);
   const svg = useRef(null);
   const finger = useRef(null);
+  const fg = useRef(oneFinger()).current;
   const toSvg = (ev) => { const q = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(svg.current.getScreenCTM().inverse()); return [q.x, q.y]; };
-  const down = (ev) => { if (road || finger.current != null) return; ev.currentTarget.setPointerCapture?.(ev.pointerId); finger.current = ev.pointerId; setRaw([toSvg(ev)]); };
-  const move = (ev) => { if (finger.current !== ev.pointerId) return; const q = toSvg(ev); setRaw((r) => { const l = r[r.length - 1]; return Math.hypot(q[0] - l[0], q[1] - l[1]) < 4 ? r : [...r, q]; }); };
-  const up = (ev) => { if (finger.current === ev.pointerId) finger.current = null; };
+  const down = (ev) => { if (road || !fg.down(ev)) return; ev.currentTarget.setPointerCapture?.(ev.pointerId); finger.current = ev.pointerId; setRaw([toSvg(ev)]); };
+  const move = (ev) => { if (!fg.move(ev) || finger.current !== ev.pointerId) return; const q = toSvg(ev); setRaw((r) => { const l = r[r.length - 1]; return Math.hypot(q[0] - l[0], q[1] - l[1]) < 4 ? r : [...r, q]; }); };
+  const up = (ev) => { if (fg.up(ev) && finger.current === ev.pointerId) finger.current = null; };
   const ready = raw.length > 1 && roadOf(raw).len > 350;
   const race = () => { if (!ready) { say('Draw a longer road first!'); return; } haptic('medium'); setRoad(roadOf(raw)); };
   if (road) return <Race key={run} road={road} mine={mine} again={() => setRun((n) => n + 1)} fresh={() => { setRoad(null); setRaw([]); }} />;

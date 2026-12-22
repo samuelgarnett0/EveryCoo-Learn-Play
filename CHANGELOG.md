@@ -1,6 +1,19 @@
 # Changelog
 
 ## 0.1.0 (not released yet)
+- Two hands on the screen: a child can hold the tablet with one hand (a thumb or palm resting on the screen)
+  and play with the other. Taps by any finger count, a resting hand never presses anything, and in drawing and
+  dragging games the moving finger keeps going while the resting one is ignored. Pinch-zoom is off everywhere
+- Stories is a bookshelf: chunky books on wooden shelves that slide out when tapped, stars for times read, and
+  a shelf of real books read at home (a photo of the cover, a tick, a star each time it's read again).
+  Adding books and recording are behind the grown-ups lock
+- Rhymes: pick a spinning record, then the rhyme plays out as a scene (the spider climbs, the rain washes it
+  down, Humpty falls, the bus bounces along) with the words lighting up as they're sung and a bouncing ball
+- ✕ closes a game or book with one tap; only when the screen is pinned (and so closing unpins it), and when
+  leaving the app, does it ask the grown-ups' sum. Tapping outside the sum cancels it
+- More games below? The list bounces once when it opens, fades at the bottom, and a big arrow bounces under it
+- Fixes for tablets and unfolded phones: level buttons that overflowed couldn't be scrolled to; the sticker
+  sheet wraps instead of scrolling; bigger targets on big screens
 - Coo sits in his sledge (not behind it); the robot breathes when waiting, waddles as it walks, cheers and wobbles
 - Brief C in: the robot (it faces the way it walks, cheers at the flag, goes dizzy when it bumps), its trees,
   rocks, key, gate and spring; Coo on his sledge (arms up when he's going fast), stars and flag; race cars seen

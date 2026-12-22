@@ -1,4 +1,5 @@
 // Android back button: the newest handler gets it; with none, the app goes to the background as usual.
+import { parentGate } from '../ui/ParentGate.jsx';
 import { useEffect } from 'preact/hooks';
 import { App } from '@capacitor/app';
 import { isNative } from './native.js';
@@ -11,7 +12,7 @@ function LeaveAsk({ close }) {
   return (
     <div class="form leave-ask"><p class="leave-q">Leave Learn &amp; Play?</p>
       <button type="button" class="btn btn-primary full leave-stay" onClick={close}>Stay and play</button>
-      <button type="button" class="btn btn-ghost full" onClick={() => { close(); App.minimizeApp(); }}>Leave</button>
+      <button type="button" class="btn btn-ghost full" onClick={() => { close(); parentGate(() => App.minimizeApp(), 'Leave Learn & Play?'); }}>Leave</button>
     </div>
   );
 }

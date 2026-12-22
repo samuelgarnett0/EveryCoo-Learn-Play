@@ -2,6 +2,7 @@
 // to the green flag. Wheels that spin, wheels that roll free, sticks that join at their ends.
 // Parts of one machine pass through each other; they push the ball and roll on the ground.
 // The world (levels, physics, walls) is in gadgetPhysics.js, tested in tests/gadgets.test.mjs.
+import { oneFinger } from '../../ui/touchGuard.js';
 import { useState, useRef, useEffect } from 'preact/hooks';
 import { haptic } from '../../lib/native.js';
 import { say } from '../../lib/speak.js';
@@ -38,8 +39,9 @@ export function Gadgets({ levelId }) {
   const snap = (x, y) => { let best = null, bd = SNAP; for (const [px, py] of joints()) { const dd = Math.hypot(px - x, py - y); if (dd < bd) { bd = dd; best = [px, py]; } } return best || [x, y]; };
   const toWorld = (ev) => { const b = cv.current.getBoundingClientRect(), v = view.current; return [(ev.clientX - b.left - v.ox) / v.k, (ev.clientY - b.top - v.oy) / v.k]; };
 
+  const fg = useRef(oneFinger()).current;
   const down = (ev) => {
-    if (running) return;
+    if (running || !fg.down(ev)) return;
     const [x, y] = toWorld(ev);
     if (tool === 'bin') {
       const wi = wheels.findIndex((w) => Math.hypot(w.x - x, w.y - y) < R + 6);
@@ -54,9 +56,9 @@ export function Gadgets({ levelId }) {
     haptic('light');
     setWheels([...wheels, { type: tool, x: sx, y: sy }]);
   };
-  const move = (ev) => { if (!drag || drag.id !== ev.pointerId) return; const [x, y] = toWorld(ev); const b = level.build; setDrag({ ...drag, bx: Math.max(b.x, Math.min(b.x + b.w, x)), by: Math.max(b.y, Math.min(b.y + b.h, y)) }); };
+  const move = (ev) => { if (!fg.move(ev) || !drag || drag.id !== ev.pointerId) return; const [x, y] = toWorld(ev); const b = level.build; setDrag({ ...drag, bx: Math.max(b.x, Math.min(b.x + b.w, x)), by: Math.max(b.y, Math.min(b.y + b.h, y)) }); };
   const up = (ev) => {
-    if (!drag || drag.id !== ev.pointerId) return;
+    if (!fg.up(ev) || !drag || drag.id !== ev.pointerId) return;
     const [bx, by] = snap(drag.bx, drag.by);
     if (Math.hypot(bx - drag.ax, by - drag.ay) > 30) { haptic('light'); setSticks([...sticks, { ax: drag.ax, ay: drag.ay, bx, by }]); }
     setDrag(null);

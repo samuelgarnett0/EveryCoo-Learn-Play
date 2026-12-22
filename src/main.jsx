@@ -9,6 +9,7 @@ import { Privacy } from './screens/Privacy.jsx';
 import { StoriesScreen, StoryHost } from './screens/Stories.jsx';
 import { DressUp } from './screens/DressUp.jsx';
 import { Trophies } from './screens/Trophies.jsx';
+import { Bookshelf } from './screens/Bookshelf.jsx';
 import { CoinPop } from './ui/CoinPop.jsx';
 import { Landing } from './screens/Landing.jsx';
 import { applyCoinGrants, importBadges, importEveryCooChildren } from './lib/playlog.js';
@@ -23,6 +24,8 @@ import { setWindowBg } from './lib/bookView.js';
 import { syncChildren } from './lib/playlog.js';
 import { useStore } from './lib/store.js';
 
+import { installTouchGuard } from './ui/touchGuard.js';
+installTouchGuard();
 applyLook();
 // the painted backgrounds behind the games: full addresses, so they don't depend on where the stylesheet is
 const artUrl = (f) => `url("${new URL(`./art/${f}`, location.href).href}")`;
@@ -54,11 +57,10 @@ function App() {
   useEffect(() => { setWindowBg(getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#1b1d24'); });
   return (
     <>
-      {page === 'start' ? <div class="world" /> : page === 'landing' ? <Landing onPick={signIn} go={go} /> : page === 'home' ? <Home go={go} greet={greet} /> : page === 'dressup' ? <DressUp go={go} /> : page === 'trophies' ? <Trophies go={go} /> : (
+      {page === 'start' ? <div class="world" /> : page === 'landing' ? <Landing onPick={signIn} go={go} /> : page === 'home' ? <Home go={go} greet={greet} /> : page === 'dressup' ? <DressUp go={go} /> : page === 'trophies' ? <Trophies go={go} /> : page === 'stories' ? <Bookshelf go={go} /> : (
         <main class="scroller">
           {page === 'grownups' && <Grownups go={go} />}
           {page === 'privacy' && <Privacy go={go} />}
-          {page === 'stories' && <StoriesScreen go={go} />}
         </main>
       )}
       <LearnHost />

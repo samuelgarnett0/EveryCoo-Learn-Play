@@ -1,7 +1,7 @@
 // The child's home: a little world. Sky, drifting clouds, the sun (or the moon at night) and rolling hills,
 // with Coo on his hill at the bottom left. Two big choices – Learn and Play – then a few big tiles for that
 // choice, the ones for the child's age first. Everything squishes, bounces and answers a tap.
-import { useState, useEffect } from 'preact/hooks';
+import { useState, useEffect, useRef } from 'preact/hooks';
 import { toast } from '../ui/kit.jsx';
 import { onBack } from '../lib/nav.jsx';
 import { Avatar } from './Landing.jsx';
@@ -78,6 +78,18 @@ export function Home({ go, greet = 0 }) {
   const [hello, setHello] = useState(fresh);
   useEffect(() => { if (!hello) return undefined; const t = setTimeout(() => setHello(false), 5200); return () => clearTimeout(t); }, []);
   const [more, setMore] = useState(false);
+  // more games further down? then the list fades at the bottom and a bouncing arrow says so
+  const grid = useRef(null);
+  const [below, setBelow] = useState(false);
+  const checkBelow = () => { const g = grid.current; setBelow(!!g && g.scrollHeight - g.scrollTop - g.clientHeight > 12); };
+  useEffect(() => {
+    const g = grid.current; if (!g) return;
+    checkBelow();
+    const ro = new ResizeObserver(checkBelow); ro.observe(g);
+    // a little bounce when the list opens, to show it moves
+    const t = setTimeout(() => { if (g.scrollHeight > g.clientHeight + 12 && g.scrollTop === 0) { g.scrollTo({ top: 70, behavior: 'smooth' }); setTimeout(() => g.scrollTo({ top: 0, behavior: 'smooth' }), 520); } }, 900);
+    return () => { ro.disconnect(); clearTimeout(t); };
+  }, [cat, more]);
   const [pinned, setPin] = useState(appPinned());
   const togglePin = () => {
     haptic('light');
@@ -136,7 +148,7 @@ export function Home({ go, greet = 0 }) {
         {c && (
           <div class="games">
             <h2 class="games-h">{c.icon} {c.label}</h2>
-            <div class="game-grid">
+            <div class={`game-grid ${below ? "fade-below" : ""}`} ref={grid} onScroll={checkBelow}>
               {[...now, ...(more ? later : [])].map((x, i) => (
                 <button type="button" key={x.id} class={`game t${i % 5}`} style={{ '--i': i }} onClick={(ev) => open(x, ev)}>
                   <span class="game-pic"><Art name={`game-${x.id}`} emoji={x.icon} class="game-ico" /></span><b>{x.label}</b>
@@ -144,6 +156,11 @@ export function Home({ go, greet = 0 }) {
               ))}
               {later.length > 0 && !more && <button type="button" class="game more" style={{ '--i': now.length }} onClick={() => { haptic('light'); setMore(true); }}><span class="game-pic"><Art name="game-more" emoji="＋" class="game-ico" /></span><b>More</b></button>}
             </div>
+            {below && (
+              <button type="button" class="more-below" aria-label="More games below" onClick={() => { haptic('light'); const g = grid.current; g?.scrollBy({ top: g.clientHeight * 0.8, behavior: 'smooth' }); }}>
+                <svg viewBox="0 0 60 40" aria-hidden="true"><path d="M8 8 L30 30 L52 8" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" /><path d="M8 8 L30 30 L52 8" fill="none" stroke="#7a529c" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </button>
+            )}
           </div>
         )}
       </main>

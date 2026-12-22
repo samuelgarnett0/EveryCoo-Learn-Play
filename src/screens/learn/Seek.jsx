@@ -91,7 +91,7 @@ export function Seek({ mode, levelId, onNext }) {
           <img key={`f${i}`} class="sk-coo fake" src="mascot/frames/s1-idle.webp" alt="" style={{ left: `${f.x}%`, top: `${f.y}%`, width: `${f.s}%`, filter: f.hue, scale: f.flip ? '-1 1' : '1' }} onClick={(ev) => { ev.stopPropagation(); tapThing({ fake: true }, ev); }} />
         ))}
         {sc.items.map((it, i) => (
-          <span key={i} class={`sk-it ${it.target && found.includes(it.e) ? 'got' : ''}`} style={{ left: `${it.x}%`, top: `${it.y}%`, fontSize: `${it.s}cqw`, '--r': `${it.rot}deg`, '--f': it.flip ? -1 : 1 }} onClick={(ev) => { ev.stopPropagation(); tapThing(it, ev); }}><Art emoji={it.e} class="sk-art" /></span>
+          <span key={i} data-tap class={`sk-it ${it.target && found.includes(it.e) ? 'got' : ''}`} style={{ left: `${it.x}%`, top: `${it.y}%`, fontSize: `${it.s}cqw`, '--r': `${it.rot}deg`, '--f': it.flip ? -1 : 1 }} onClick={(ev) => { ev.stopPropagation(); tapThing(it, ev); }}><Art emoji={it.e} class="sk-art" /></span>
         ))}
         {miss && <span key={miss.k} class="sk-miss" style={{ left: `${miss.x}%`, top: `${miss.y}%` }}>?</span>}
         {hint > 0 && mode === 'coo' && <span key={hint} class="sk-hint" style={{ left: `${sc.coo.x + ((hint * 37) % 13) - 6}%`, top: `${sc.coo.y + ((hint * 53) % 15) - 7}%` }} />}

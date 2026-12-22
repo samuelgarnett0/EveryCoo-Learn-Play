@@ -1,5 +1,6 @@
 // Trace it: follow a moving star along each stroke of a number or letter, in the order taught at school.
 // Forgiving: lifting a finger keeps what's done, and only nearby movement along the stroke counts.
+import { oneFinger } from '../../ui/touchGuard.js';
 import { useState, useRef, useEffect, useMemo } from 'preact/hooks';
 import { haptic } from '../../lib/native.js';
 import { say } from '../../lib/speak.js';
@@ -72,9 +73,11 @@ function Glyph({ ch, go }) {
   const started = useRef(Date.now());
   const name = /\d/.test(ch) ? NUMBER[ch] : ch;
   useEffect(() => { const t = setTimeout(() => say(/\d/.test(ch) ? `Let's write ${name}` : `Let's write ${ch === ch.toUpperCase() ? 'capital ' : ''}${ch}`), 300); return () => clearTimeout(t); }, []);
+  const fg = useRef(oneFinger()).current;
   const toSvg = (ev) => { const q = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(svg.current.getScreenCTM().inverse()); return [q.x, q.y]; };
   const track = (ev) => {
     if (done || finger.current !== ev.pointerId) return;
+    fg.move(ev);
     const [x, y] = toSvg(ev);
     const pts = strokes[k].pts;
     let best = -1;
@@ -87,8 +90,8 @@ function Glyph({ ch, go }) {
       else { setAt(pts.length); setDone(true); haptic('success'); logAnswer(`trace ${ch}`, true, Date.now() - started.current); say(`Well done! ${/\d/.test(ch) ? name : ch}!`); setTimeout(() => go(1), 2600); }
     } else setAt(nextAt);
   };
-  const down = (ev) => { ev.currentTarget.setPointerCapture?.(ev.pointerId); if (finger.current == null) finger.current = ev.pointerId; track(ev); };
-  const up = (ev) => { if (finger.current === ev.pointerId) finger.current = null; };
+  const down = (ev) => { if (!fg.down(ev)) return; ev.currentTarget.setPointerCapture?.(ev.pointerId); finger.current = ev.pointerId; track(ev); };
+  const up = (ev) => { if (fg.up(ev) && finger.current === ev.pointerId) finger.current = null; };
   return (
     <div class="tr-wrap">
       <button type="button" class="fc-arrow" {...kidTap(() => go(-1))} aria-label="Back">‹</button>

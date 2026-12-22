@@ -1,10 +1,8 @@
 # Next
 
 ## Polish plan: make it look and feel like a premium children's app (agreed direction, mock-ups first)
-1. Stories as a bookshelf: books on wooden shelves that wobble and pull out when tapped, stars for times read,
-   a second shelf of real books read at home (photo of the cover, no reading in the app). Mock-up sent.
-2. Rhymes: spinning record picker, then each rhyme plays out as a little scene; words light up as they're
-   sung with a bouncing ball, Coo does the actions. Mock-ups sent.
+1. Done: Stories bookshelf, Rhymes scenes. Next for them: recorded sung vocals (the narrator speaks the
+   lines for now), and drawn props for Rhymes (a water spout, wool bags, a wall).
 3. Colouring rebuilt on Gemini line art (Brief G): spaces found automatically, so no overlaps or leaks.
 4. Everything moves: no still pictures anywhere. Idle breathing on every character, squash and bounce on every
    tap, walk cycles, pictures entering and leaving with spring.

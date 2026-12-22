@@ -21,6 +21,7 @@ import { askToBuy } from './DressUp.jsx';
 import { Robot, LEVELS as ROBOT_LEVELS } from './learn/Robot.jsx';
 import { SillyWords, CooHelp, PROBLEMS } from './learn/Words.jsx';
 import { Sledge } from './learn/Sledge.jsx';
+import { Rhymes } from './learn/Rhymes.jsx';
 import { StickerBook, PAGES as STICKER_PAGES } from './learn/StickerBook.jsx';
 import { Seek, LEVELS as SEEK_LEVELS } from './learn/Seek.jsx';
 import { createPortal } from 'preact/compat';
@@ -48,18 +49,6 @@ const ROUTINES = [
   { label: 'Planting', steps: [['🌰', 'seed'], ['💧', 'water'], ['🌱', 'shoot'], ['🌻', 'flower']] },
 ];
 // Traditional rhymes (out of copyright), with actions to do together
-const RHYMES = [
-  { title: 'Twinkle Twinkle Little Star', icon: '⭐', words: 'Twinkle, twinkle, little star,\nHow I wonder what you are.\nUp above the world so high,\nLike a diamond in the sky.\nTwinkle, twinkle, little star,\nHow I wonder what you are.', actions: 'Open and close your hands for twinkling stars, and point up high to the sky.' },
-  { title: 'Row, Row, Row Your Boat', icon: '🚣', words: 'Row, row, row your boat,\nGently down the stream.\nMerrily, merrily, merrily, merrily,\nLife is but a dream.', actions: 'Sit facing each other holding hands and rock backwards and forwards as you row.' },
-  { title: 'Incy Wincy Spider', icon: '🕷️', words: 'Incy Wincy spider climbed up the water spout.\nDown came the rain and washed the spider out.\nOut came the sunshine and dried up all the rain,\nAnd Incy Wincy spider climbed up the spout again.', actions: 'Walk your fingers up, wiggle them down for rain, make a big circle for the sun.' },
-  { title: 'Humpty Dumpty', icon: '🥚', words: 'Humpty Dumpty sat on a wall,\nHumpty Dumpty had a great fall.\nAll the king\'s horses and all the king\'s men\nCouldn\'t put Humpty together again.', actions: 'Bounce them on your knee, and gently "fall" them between your knees on the great fall.' },
-  { title: 'Baa Baa Black Sheep', icon: '🐑', words: 'Baa, baa, black sheep, have you any wool?\nYes sir, yes sir, three bags full.\nOne for the master, one for the dame,\nAnd one for the little boy who lives down the lane.', actions: 'Hold up one, two, three fingers for the bags.' },
-  { title: 'Old MacDonald Had a Farm', icon: '🐄', words: 'Old MacDonald had a farm, E-I-E-I-O.\nAnd on that farm he had a cow, E-I-E-I-O.\nWith a moo moo here and a moo moo there,\nHere a moo, there a moo, everywhere a moo moo.\nOld MacDonald had a farm, E-I-E-I-O.', actions: 'Let them pick the next animal and make its sound together.' },
-  { title: 'The Wheels on the Bus', icon: '🚌', words: 'The wheels on the bus go round and round,\nRound and round, round and round.\nThe wheels on the bus go round and round,\nAll day long.', actions: 'Roll your arms for the wheels. Add verses: wipers go swish, horn goes beep, babies go waah.' },
-  { title: 'Round and Round the Garden', icon: '🧸', words: 'Round and round the garden,\nLike a teddy bear.\nOne step, two step,\nTickle you under there!', actions: 'Circle your finger on their palm, walk up their arm and tickle!' },
-  { title: 'Head, Shoulders, Knees and Toes', icon: '🙆', words: 'Head, shoulders, knees and toes, knees and toes.\nHead, shoulders, knees and toes, knees and toes.\nAnd eyes and ears and mouth and nose.\nHead, shoulders, knees and toes, knees and toes.', actions: 'Touch each part as you sing it, faster each time.' },
-  { title: 'Wind the Bobbin Up', icon: '🧵', words: 'Wind the bobbin up, wind the bobbin up,\nPull, pull, clap, clap, clap.\nPoint to the ceiling, point to the floor,\nPoint to the window, point to the door.\nClap your hands together, one, two, three,\nPut your hands upon your knee.', actions: 'Roll your fists, pull, clap and point along with the words.' },
-];
 const COUNT_THINGS = [['🦆', 'ducks'], ['🍎', 'apples'], ['⭐', 'stars'], ['🐟', 'fish'], ['🎈', 'balloons'], ['🚗', 'cars'], ['🍓', 'strawberries'], ['🐞', 'ladybirds']];
 const NUM = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 
@@ -267,20 +256,6 @@ function Order() {
   );
 }
 
-function Rhymes() {
-  const [open, setOpen] = useState(null);
-  return (
-    <div class="rhymes">
-      {RHYMES.map((x) => (
-        <details key={x.title} class="un-why" open={open === x.title} onToggle={(e) => e.currentTarget.open && setOpen(x.title)}>
-          <summary><span class="un-ico">{x.icon}</span><b class="grow">{x.title}</b></summary>
-          <p class="rhyme-words">{x.words}</p>
-          <p class="small"><b>Actions:</b> {x.actions}</p>
-        </details>
-      ))}
-    </div>
-  );
-}
 
 // ---------- the family's own photo cards (kept per child, small copies on the phone) ----------
 const photosOf = (s) => s.photos[currentChild(s).id] || [];
@@ -402,7 +377,7 @@ function Player({ id }) {
   const hintT = useRef(null);
   const tell = (h) => { setHint(h); clearTimeout(hintT.current); hintT.current = setTimeout(() => setHint(''), 3200); };
   useEffect(() => { setBookView(true); setChildLock(true); return () => { setBookView(false); setChildLock(false); clearTimeout(hintT.current); }; }, []);
-  useEffect(() => onBack(() => tell('Hold ✕ and, still holding, tap the ✕ on the other side to close the game')), []);
+  useEffect(() => onBack(() => tell('Tap ✕ to close the game')), []);
   const [pinned, setPin] = useState(appPinned());
   const pinOk = useStore((s) => !(s.settings.pinOff || []).includes(id));
   const pin = async () => {
@@ -423,7 +398,7 @@ function Player({ id }) {
   return (
     <div class="sr-full learn-full">
       <div class="sr-top">
-        <KidClose onClose={closeGame} onHint={tell} what="the game" />
+        <KidClose onClose={closeGame} what="the game" pinned={pinned && !appPinned()} />
         <b class="sr-title"><Art name={`game-${g.id}`} emoji={g.icon} class="sr-title-ico" /> {g.label}</b>
         {chips && <div class="lf-decks">{chips.map((d, i) => {
           const price = levelPrice(id, i), locked = price > 0 && !owns(levelKey(id, d.id));

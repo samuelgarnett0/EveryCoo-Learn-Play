@@ -8,6 +8,7 @@ import { useStore, setState, currentChild } from '../../lib/store.js';
 import { haptic } from '../../lib/native.js';
 import { say } from '../../lib/speak.js';
 import { useArt } from '../../lib/art.jsx';
+import { oneFinger } from '../../ui/touchGuard.js';
 
 // pages: a scene, and the stickers on its sheet [word, emoji]
 export const PAGES = [
@@ -59,6 +60,7 @@ export function StickerBook({ pageId = 'farm' }) {
   const [puffs, setPuffs] = useState([]);     // little clouds where a sticker landed
   const [landed, setLanded] = useState(null); // the sticker that just landed (for its squash)
   const pageEl = useRef(null), sheetEl = useRef(null), drag = useRef(null), raf = useRef(0), wrapEl = useRef(null);
+  const fg = useRef(oneFinger(500)).current;   // the finger carrying a sticker keeps it, whatever the other hand does
   const [press, setPress] = useState(null);   // the sticker a finger is pressing (it squashes)
   useTilt(wrapEl);
 
@@ -83,6 +85,7 @@ export function StickerBook({ pageId = 'farm' }) {
   // pointer down on a sticker on the sheet, or on the page
   const down = (ev, s, fromIdx) => {
     ev.preventDefault();
+    if (drag.current?.moved || !fg.down(ev)) return;
     const el = ev.currentTarget.getBoundingClientRect();
     setPress(fromIdx == null ? `t-${s.k}` : `p-${fromIdx}`);
     haptic('light');   // the foam gives under the finger
@@ -92,6 +95,7 @@ export function StickerBook({ pageId = 'farm' }) {
   const move = (ev) => {
     const d = drag.current;
     if (!d || d.id !== ev.pointerId) return;
+    fg.move(ev);
     if (!d.moved) {
       if (Math.hypot(ev.clientX - d.x0, ev.clientY - d.y0) < 8) return;
       // start the peel: the sticker comes off where it was, then follows the finger
@@ -112,6 +116,7 @@ export function StickerBook({ pageId = 'farm' }) {
   const up = (ev) => {
     const d = drag.current;
     if (!d || d.id !== ev.pointerId) return;
+    fg.up(ev);
     drag.current = null;
     if (!d.moved) { // a squeeze: it springs back up, and says its name
       say(d.s.k);
