@@ -1,5 +1,15 @@
 # Next
 
+## Polish plan: make it look and feel like a premium children's app (agreed direction, mock-ups first)
+1. Stories as a bookshelf: books on wooden shelves that wobble and pull out when tapped, stars for times read,
+   a second shelf of real books read at home (photo of the cover, no reading in the app). Mock-up sent.
+2. Rhymes: spinning record picker, then each rhyme plays out as a little scene; words light up as they're
+   sung with a bouncing ball, Coo does the actions. Mock-ups sent.
+3. Colouring rebuilt on Gemini line art (Brief G): spaces found automatically, so no overlaps or leaks.
+4. Everything moves: no still pictures anywhere. Idle breathing on every character, squash and bounce on every
+   tap, walk cycles, pictures entering and leaving with spring.
+5. More content: more books, rhymes, colouring pages, sticker pages, robot and Find Coo levels.
+
 ## Waiting on
 - Art: redo Brief A Part 7 (vehicles) simpler and toy-like (the tractor looks like a real brand's), and Part 9
   (body parts) in Coo's style; then Briefs B to E (branding/art-to-make.md)

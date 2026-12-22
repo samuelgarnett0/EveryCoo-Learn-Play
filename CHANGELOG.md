@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.1.0 (not released yet)
+- Coo sits in his sledge (not behind it); the robot breathes when waiting, waddles as it walks, cheers and wobbles
 - Brief C in: the robot (it faces the way it walks, cheers at the flag, goes dizzy when it bumps), its trees,
   rocks, key, gate and spring; Coo on his sledge (arms up when he's going fast), stars and flag; race cars seen
   from above; Coo needs help's pictures (the bonfire goes out, the lolly melts); Silly words' things and words,

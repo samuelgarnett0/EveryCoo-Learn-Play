@@ -13,6 +13,8 @@ in the app. Anything not made yet keeps its emoji, so the order doesn't matter a
 | C | Game pieces: robot, sledge, races, Gadget workshop, Coo needs help, Silly words, Find Coo, Spot them all | 18 (+2 optional) | **In**, except Part 20 (Gadget workshop) | below |
 | D | Coo's wardrobe and friends | 3 | to do (the app already pins them to him) | below; **attach a picture of Coo** |
 | E | Scenes behind the games | 18 | to do | below |
+| F | Reworks: toy vehicles, body parts, a slice of bread, people for Find Coo | 3 | to do | below |
+| G | Colouring pages (line art the app fills and animates) | 12 pictures | to do | below |
 
 About **64 sheets** in all (66 with the two optional ones). Start with B, D, then C1 to C4, because they show on the most screens.
 
@@ -238,4 +240,73 @@ Part 12, Silly words stage: a small theatre stage with soft red curtains drawn b
 Part 13 to 18, Sticker book pages (`bg-sticker-<page>`), each calm and simple with lots of open space for stickers: a farm (fields, a barn at one side), wild animals (savannah grass and a far-off tree), a picnic blanket on grass seen from above, a child's bedroom wall and floor, a road through the countryside, a garden lawn with a fence.
 
 Begin with Part 1 now.
+```
+
+---
+
+## Brief F: reworks (one go, everything that came out wrong)
+
+Paste into a new chat **with Coo attached**. It fixes every picture so far that doesn't fit, so there's no
+need to retry sheets one at a time.
+
+```
+The attached picture is Coo, the mascot of a toddler learning app. Everything below must be drawn in EXACTLY his style: bold, even, dark brown outline; flat soft colours with at most one gentle shade; simple dot eyes with one white highlight; flat round pink cheeks; chunky rounded shapes; very little detail. NOT realistic, NOT glossy 3D, no airbrushed gradients, no fine mechanical detail, and nothing that looks like a real brand or product. These redo pictures that came out too detailed or too realistic last time.
+
+HOW WE WORK
+- Make PART 1 only now. Each time I type "next", make the next part. Never skip, merge or reorder.
+- Start every reply with "Part N of 3: <name>". After the image, list the pictures in order.
+- If I type "redo", make the same part again and fix whatever went wrong.
+
+SHEET LAYOUT
+- One square image, 1:1. An even 3 x 3 grid of 9 equal cells, one picture per cell, centred, filling about 75% of its cell, clear space between cells, nothing touching.
+- Every picture is a die-cut sticker with a thick, clean, even WHITE border. No shadows, no ground, no scenery.
+- Background: ONE flat, solid mid grey #9E9E9E.
+- NO text, letters, numbers, labels or watermarks.
+
+PARTS
+Part 1, Vehicles as chunky toddler TOYS (like painted wooden or soft plastic toys, round and simple, big round wheels, about 5 shapes each, side view facing right): car (red), red double-decker bus, steam train (blue), aeroplane (white and blue), child's bike, tractor (RED, simple, no brand look), fire engine with a ladder, sailing boat, delivery van (yellow)
+Part 2, My body, each part shown big and clear on a simple round cartoon child's face like Coo's (different skin tones across the nine; no nostrils, no lip shading, no ear folds, no eyelashes): a button nose, two big dot eyes, one simple ear (face seen from the side), a smiling mouth, an open chunky hand (4 fingers and a thumb), a pair of chunky bare feet, a big smile showing teeth, a head of curly hair seen from behind, a smiling baby
+Part 3, Odds and ends: a single slice of bread (clearly ONE slice, not a loaf), a whole loaf of bread, a child (diverse) in a swimming costume, a toddler standing, a girl with bunches standing, a boy standing, a grown-up in a jumper standing, a grandma with grey hair and glasses standing, a grandad in a flat cap standing
+
+Begin with Part 1 now.
+```
+
+## Brief G: colouring sheets
+
+**Yes, Gemini can make the colouring pictures, and they can still be animated.** I find every closed space in
+the drawing automatically (so the fills never spill or overlap), and I can still move the whole picture: the
+fish swims, the rocket blasts off, the car drives. For a part that moves on its own (a car's wheels spinning,
+a door opening), the part gets its own colour areas, which the script picks out by position, so ask for
+those parts to be clearly separate shapes. What matters most is CLOSED lines: any gap lets the colour leak.
+
+```
+You are drawing COLOURING-IN pages for toddlers aged 2 to 5 in a UK learning app. The app fills each closed space with colour when a child taps it, so the drawings must follow these rules exactly.
+
+HOW WE WORK
+- Make PICTURE 1 only now. Each time I type "next", make the next picture. One picture per image.
+- Start every reply with "Picture N of 12: <name>".
+- If I type "redo", draw the same picture again and fix whatever went wrong.
+
+RULES (very important)
+- Pure black line art on pure white. NO colour, NO grey, NO shading, NO texture, NO hatching, NO gradients.
+- Every line is thick (like a fat felt-tip, the same thickness everywhere) and every shape is FULLY CLOSED: no gaps anywhere, lines always meet. A gap lets the colour leak.
+- Big, simple, chunky shapes: 8 to 20 spaces to colour in, none tiny. Nothing smaller than a child's fingertip.
+- Square image, 1:1. The picture fills the middle with a little white margin. One subject plus a simple setting.
+- Friendly, cute, cartoon, in the same style as a toddler colouring book. Animals have big friendly eyes (eyes as small closed circles).
+- Moving parts are drawn as clearly separate closed shapes (wheels, doors, wings, tails, flames), so they can be animated.
+- NO text, letters, numbers or watermarks.
+
+PICTURES
+1 A fish with a big tail and fins, two bubbles, seaweed on the sea floor
+2 A car (toy-like) with two big separate wheels on a road
+3 A rocket with a round window, fins and a separate flame, three stars
+4 A house with a door, two windows, a chimney with smoke, a tree and the sun
+5 A flower with big petals, two leaves, a ladybird on a leaf
+6 A rainbow with five bands and two fluffy clouds
+7 A teddy bear sitting, with a bow tie
+8 A dinosaur (friendly, round) with spots on its back
+9 A train engine with two carriages and separate wheels
+10 A butterfly with big patterned wings on a flower
+11 A snowman with a hat, scarf and buttons, falling snowflakes
+12 A cat sitting with a ball of wool
 ```

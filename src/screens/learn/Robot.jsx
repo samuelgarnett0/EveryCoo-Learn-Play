@@ -56,7 +56,7 @@ export function Robot({ levelId, onNext }) {
         {level.map.flatMap((row, y) => [...row].map((ch, x) => (
           <div key={`${x}-${y}`} class={`rb-cell ${ch === '#' ? 'tree' : ''}`}>{ch === 'k' && state.key ? '' : ch === 'D' && state.key ? <Art name="robot-gate-open" emoji="🔓" class="rb-art" /> : TILE[ch] ? <Art name={TILE_ART[ch]} emoji={TILE[ch]} class="rb-art" /> : ''}</div>
         )))}
-        <div class={`rb-bot ${state.jump && state.running ? 'hop' : ''} ${state.bump ? 'bump' : ''} ${state.won ? 'won' : ''}`}
+        <div class={`rb-bot ${state.running && !state.won && !state.bump ? 'walking' : ''} ${state.jump && state.running ? 'hop' : ''} ${state.bump ? 'bump' : ''} ${state.won ? 'won' : ''}`}
           style={{ '--x': pos[0], '--y': pos[1], '--bx': state.bump?.[0] || 0, '--by': state.bump?.[1] || 0 }}>
           <Art name={state.won ? 'robot-hooray' : state.bump ? 'robot-dizzy' : state.running ? (dir === 'back' ? 'robot-back' : dir === 'front' ? 'robot-front' : 'robot-side') : 'robot-front'} emoji="🤖" class={`rb-art ${dir === 'left' && state.running && !state.won && !state.bump ? 'flip' : ''}`} />
         </div>

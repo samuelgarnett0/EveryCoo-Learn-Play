@@ -1227,3 +1227,13 @@ img.rb-art.flip { scale: -1 1; }
 .rb-tool img.rb-art { width: 1.4em; height: 1.4em; }
 img.sk-art { width: 1.2em; height: 1.2em; object-fit: contain; display: block; }
 img.ch-art { width: 1.25em; height: 1.25em; object-fit: contain; display: block; }
+
+/* the robot is never a still picture: it breathes when waiting, waddles and bounces as it walks */
+.rb-bot img.rb-art { transform-origin: 50% 90%; animation: rbIdle 2.4s ease-in-out infinite; }
+.rb-bot.walking img.rb-art { animation: rbWaddle .26s ease-in-out infinite alternate; }
+.rb-bot.won img.rb-art { animation: rbCheer .5s ease-in-out infinite alternate; }
+.rb-bot.bump img.rb-art { animation: rbDizzy .9s ease-in-out infinite; }
+@keyframes rbIdle { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.03, .97) translateY(1%); } }
+@keyframes rbWaddle { from { transform: rotate(-7deg) translateY(0); } to { transform: rotate(7deg) translateY(-8%); } }
+@keyframes rbCheer { from { transform: translateY(0) scale(1.02, .96); } to { transform: translateY(-14%) scale(.97, 1.04); } }
+@keyframes rbDizzy { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg) translateX(3%); } }
