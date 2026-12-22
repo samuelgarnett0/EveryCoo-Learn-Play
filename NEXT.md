@@ -6,7 +6,7 @@
 - Coo video clips (branding/coo-animation-prompts.md): idle done; the rest as they arrive (scripts/video-to-clip.py)
 
 ## Then
-- Trophy cabinet: EveryCoo has to expose `/badges` (asked; contract in docs/LINK.md). Drawn cabinet art
+- Trophy cabinet: EveryCoo 1.0.20 serves `/badges` (docs/LINK.md); still to try on a phone. Drawn cabinet art
   (`trophy-cabinet`) and maybe drawn trophies later
 - Coins, next: a "where my coins
   came from" list; drawn art for Coo's outfits and the Me picture (nanobanana); per-part Coo colours (scarf,
