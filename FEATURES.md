@@ -17,6 +17,13 @@ EveryCoo: Learn & Play: calm, ad-free learning and play for children aged about 
   on glass shelves. A new one spins in big with confetti and the narrator says its name, and the cabinet on
   the home screen wiggles with "1 new!" until it's opened. The 3 nearest to being won sit as dotted "?"
   shadows with a progress bar. Tap a trophy to hold it up and hear its name. Read from EveryCoo (docs/LINK.md, /badges)
+- **Sticker book** (Play, from 18 months): six pages (farm, wild animals, picnic, my room, on the road, in the
+  garden), each with its own sheet of the drawn stickers. Drag one off and its corner peels up, showing the
+  white back. It lifts with a soft shadow, follows the finger with a little tilt, and lands on the page with
+  a squash and a puff of cloud. Stickers look puffy (a soft dome of light) and glossy (a shine sweeps
+  across). About one in five comes off sparkly: a holographic rainbow and twinkles. Tap to hear the name;
+  drag one back to the sheet to peel it off. Each child's pages are kept (up to 40 stickers a page). No
+  coins, so it can't be farmed
 - **Coins 🪙**, each child their own: 1 for a right answer, 3 for a level done, 5 for a book read to the end,
   up to 80 a day. Spent on Dress up things and the later levels of Robot route, Gadget workshop, Find Coo,
   Spot them all and Coo needs help!. Buying asks first with big ✖️ / ✔️ pictures, and says how many coins it

@@ -22,7 +22,7 @@ export const CATEGORIES = [
   { id: 'learn', label: 'Learn', icon: '🔤', mini: ['🐶', '🔢', '🍎'], tone: 't0', hello: "Let's learn!",
     games: ['look', 'find', 'sounds', 'photos', 'feel', 'count', 'colours', 'findcoo', 'silly', 'opposites', 'order', 'spot', 'letters', 'trace', 'robot'] },
   { id: 'play', label: 'Play', icon: '🎨', mini: ['🖍️', '🏎️', '🔧'], tone: 't1', hello: "Let's play!",
-    games: ['stories', 'colouring', 'pairs', 'rhymes', 'help', 'race', 'sledge', 'gadgets'] },
+    games: ['stories', 'stickers', 'colouring', 'pairs', 'rhymes', 'help', 'race', 'sledge', 'gadgets'] },
   { id: 'dress', label: 'Dress up', icon: '👕', mini: ['🎩', '👓', '👟'], tone: 't2', hello: "Let's dress up!", page: 'dressup' },
 ];
 // the story books (moved from EveryCoo) open their own library page

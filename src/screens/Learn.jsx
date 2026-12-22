@@ -21,6 +21,7 @@ import { askToBuy } from './DressUp.jsx';
 import { Robot, LEVELS as ROBOT_LEVELS } from './learn/Robot.jsx';
 import { SillyWords, CooHelp, PROBLEMS } from './learn/Words.jsx';
 import { Sledge } from './learn/Sledge.jsx';
+import { StickerBook, PAGES as STICKER_PAGES } from './learn/StickerBook.jsx';
 import { Seek, LEVELS as SEEK_LEVELS } from './learn/Seek.jsx';
 import { createPortal } from 'preact/compat';
 import { kidTap, KidClose } from '../ui/kidSafe.jsx';
@@ -85,10 +86,11 @@ const GAMES = [
   { id: 'silly', icon: '🐯', label: 'Silly words', from: 24, desc: 'Pick a thing and some words: a lazy, hungry tiger!' },
   { id: 'help', icon: '🪄', label: 'Coo needs help!', from: 30, desc: 'Make something to solve the problem: a flying pig?' },
   { id: 'robot', icon: '🤖', label: 'Robot route', from: 36, desc: 'Put arrows in a row to get the robot to the flag' },
+  { id: 'stickers', icon: '📒', label: 'Sticker book', from: 18, desc: 'Peel off stickers and stick them on a picture' },
   { id: 'sledge', icon: '🛷', label: 'Sledge ride', from: 30, desc: 'Draw hills and ramps, then watch the sledge go' },
 ];
 // drawing and building games: Coo stays out of the way of little fingers
-const NO_COO = ['rhymes', 'colouring', 'race', 'trace', 'gadgets', 'findcoo', 'spot', 'silly', 'help', 'robot', 'sledge'];
+const NO_COO = ['rhymes', 'colouring', 'race', 'trace', 'gadgets', 'findcoo', 'spot', 'silly', 'help', 'robot', 'sledge', 'stickers'];
 
 const shuffle = (a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 const sayCard = (c) => say(c.letter ? `${c[2].split(' ')[1]}. ${c[1]}` : c[2] ? `${c[1]}. ${c[2]}` : c[1]);
@@ -335,8 +337,9 @@ const DECK_CHIPS = { look: DECKS, find: DECKS, colours: DECKS.filter((d) => d.id
   robot: ROBOT_LEVELS.map((l) => ({ id: String(l.id), icon: String(l.id), label: l.name })),
   help: PROBLEMS.map((q) => ({ id: q.id, icon: q.icon, label: q.ask })),
   findcoo: SEEK_LEVELS.map((l) => ({ id: String(l.id), icon: String(l.id), label: l.theme.name })),
+  stickers: STICKER_PAGES.map((p) => ({ id: p.id, icon: p.icon, label: p.label })),
   spot: SEEK_LEVELS.map((l) => ({ id: String(l.id), icon: String(l.id), label: l.theme.name })) };
-const FIRST_DECK = { look: 'animals', find: 'animals', colours: 'colours', photos: 'look', colouring: 'fish', trace: 'num', gadgets: '1', robot: '1', help: 'kite', findcoo: '1', spot: '1' };
+const FIRST_DECK = { look: 'animals', find: 'animals', colours: 'colours', photos: 'look', colouring: 'fish', trace: 'num', gadgets: '1', robot: '1', help: 'kite', findcoo: '1', spot: '1', stickers: 'farm' };
 
 function Game({ id, m, deckId, setDeck }) {
   const choices = choicesFor(m);
@@ -371,6 +374,7 @@ function Game({ id, m, deckId, setDeck }) {
   if (id === 'silly') return <SillyWords />;
   if (id === 'help') return <CooHelp problemId={deckId} onNext={next} />;
   if (id === 'sledge') return <Sledge />;
+  if (id === 'stickers') return <StickerBook pageId={deckId} />;
   if (id === 'findcoo' || id === 'spot') return <Seek mode={id === 'findcoo' ? 'coo' : 'spot'} levelId={deckId} onNext={next} />;
   return null;
 }

@@ -1,6 +1,8 @@
 # Changelog
 
 ## 0.1.0 (not released yet)
+- Sticker book (Play): peel stickers off the sheet (the corner curls up), carry them and press them onto six
+  scenes, where they land with a puff. Puffy, glossy stickers, and now and then a sparkly holographic one
 - The first drawn pictures: 72 stickers (animals, food, home, out and about, sky and garden) replace their
   emoji in every game that shows them
 - Trophy cabinet on the home screen: chore badges from EveryCoo as cartoon medals, cups and rosettes on

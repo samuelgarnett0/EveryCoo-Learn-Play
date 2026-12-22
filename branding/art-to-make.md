@@ -12,9 +12,9 @@ in the app. Anything not made yet keeps its emoji, so the order doesn't matter a
 | B | Home screen, game buttons, tools and Dress up icons | 6 | below |
 | C | Game pieces: robot, sledge, races, Coo needs help, Silly words, Find Coo, Spot them all | 17 (+2 optional) | below |
 | D | Coo's wardrobe and friends | 3 | below; **attach a picture of Coo** |
-| E | Scenes behind the games | 12 | below |
+| E | Scenes behind the games | 18 | below |
 
-About **58 sheets** in all (60 with the two optional ones). Start with B, D, then C1 to C4, because they show on the most screens.
+About **64 sheets** in all (66 with the two optional ones). Start with B, D, then C1 to C4, because they show on the most screens.
 
 ## Moving things: frames or parts?
 
@@ -209,7 +209,7 @@ You are painting background scenes for a calm learning app for toddlers, used on
 
 HOW WE WORK
 - Make PART 1 only now. Each time I type "next", make the next part. Never skip, merge or reorder.
-- Start every reply with "Part N of 12: <name>".
+- Start every reply with "Part N of 18: <name>".
 - If I type "redo", make the same part again and fix whatever went wrong.
 
 STYLE
@@ -231,6 +231,7 @@ Part 9, Sledge ride, far layer (ultra-wide 32:9, the left and right edges must j
 Part 10, Sledge ride, near layer (ultra-wide 32:9, edges join seamlessly, on flat grey #9E9E9E so it can be cut out): a row of snowy pine trees and snowy bumps along the bottom edge only, the top three quarters plain grey.
 Part 11, Coo needs help: a gentle garden with a lawn, a fence at the back and a big sky. The middle and lower middle stay open for the problem pieces.
 Part 12, Silly words stage: a small theatre stage with soft red curtains drawn back at the sides and a wooden floor, the centre plain and open.
+Part 13 to 18, Sticker book pages (`bg-sticker-<page>`), each calm and simple with lots of open space for stickers: a farm (fields, a barn at one side), wild animals (savannah grass and a far-off tree), a picnic blanket on grass seen from above, a child's bedroom wall and floor, a road through the countryside, a garden lawn with a fence.
 
 Begin with Part 1 now.
 ```
