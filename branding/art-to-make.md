@@ -1,0 +1,232 @@
+# Everything to make in Gemini (nanobanana)
+
+The complete list of pictures for Learn & Play, apart from Coo's videos. There are five briefs. Each is
+a box you paste into a **new** Gemini chat. Then type **next** for each part and **redo** to retry one.
+Send me the sheets as they come: I cut them up, remove the grey background, name each picture and put it
+in the app. Anything not made yet keeps its emoji, so the order doesn't matter and nothing breaks.
+
+| Brief | What | Sheets | Where |
+|---|---|---|---|
+| A | Picture cards (animals, food, home…) and the day and night backgrounds | 18 sheets + 2 backgrounds | `branding/learn-art-gemini.md` (unchanged) |
+| B | Home screen, game buttons, tools and Dress up icons | 6 | below |
+| C | Game pieces: robot, sledge, races, Coo needs help, Silly words, Find Coo, Spot them all | 17 (+2 optional) | below |
+| D | Coo's wardrobe and friends | 3 | below; **attach a picture of Coo** |
+| E | Scenes behind the games | 12 | below |
+
+About **58 sheets** in all (60 with the two optional ones). Start with B, D, then C1 to C4, because they show on the most screens.
+
+## Moving things: frames or parts?
+
+Nothing is made as a flipbook of AI frames. AI images don't match from one frame to the next, and that is
+what makes animation look janky. The app moves things itself, at 60 frames a second:
+
+- **Moving parts are drawn separately.** The app turns, bobs, squashes and swings each part.
+  - Race cars: the body with no wheels, plus one wheel, so the wheels really spin.
+  - Helicopter: the body and the rotor.
+  - Rocket: the body and the flame.
+  - Coo on the sledge: the sledge and Coo, so Coo can lean back and bounce.
+  - Gadget workshop: the motor wheel.
+  - Coin: a single coin, which the app flips round.
+- **Extra frames are asked for only where the shape itself has to change.** These are a few still poses,
+  not in-betweens, and the app cross-fades and springs between them:
+  - Robot (C1): 5 poses (front, side, back, hooray, dizzy), so it faces the way it walks.
+  - Trophy cabinet (B1): doors shut and doors open.
+  - Bonfire (C6): 2 flame shapes, cross-faded for a flicker.
+  - Ice lolly (C6): whole, melting and a puddle.
+  - Coo on the sledge (C3): 3 poses (sitting, "wheee!" with wings up, tumbled over).
+  - Silly words animals (C8–C9, optional): eyes shut for sleepy and lazy, mouth open for hungry and noisy.
+- **Code drawing stays code.**
+  - The colouring pictures: the app needs exact shapes to fill.
+  - The trophies: they come in every colour and shape mix.
+  - The Me picture in Dress up: its layers line up perfectly as vector drawings.
+  - Robot path tiles, arrows and the sledge's drawn lines.
+
+## Dressing Coo: separate Coos, or tracked accessories?
+
+**Tracked accessories.** Drawing a separate Coo for every outfit can't work:
+- Coo has about 30 poses and clips. Six hats times four glasses times five shoes, and so on, times 30 poses,
+  is thousands of pictures.
+- Gemini would never draw them all the same.
+
+What works is to draw each accessory **once**, front on, at Coo's scale (Brief D). The app then pins it to
+him. For every pose, and every frame of every clip, I record where the top of his head, his eyes, his neck
+and each foot are, and the angle of his head. A script finds these by itself from his outline, his orange
+beak and feet, and his eyes. A hat then moves, tilts and squashes with him, including when he hops, waves
+and walks. Shoes follow each foot.
+
+**Right now** the placeholders sit at fixed spots, so they slip when he moves. Tracking is the next piece
+to build, and it needs no art.
+
+Limits:
+- If a wing covers his face in a pose, the glasses hide for that moment.
+- Colours: today the whole of Coo is tinted. Tinting only his scarf or only his wings is possible without
+  new art: his scarf is the only red-orange area, so the app can find it and tint just that.
+
+---
+
+## Brief B: home screen, game buttons and tools (6 sheets)
+
+Names (for me): B1 `cat-learn` `cat-play` `cat-dress` `trophy-cabinet` `trophy-cabinet-open` `coin` `ui-lock`
+`ui-pin` `ui-guest`; B2 to B4 `game-<id>`; B5 `ui-*`; B6 `slot-*`.
+
+```
+You are drawing the buttons and icons for a calm learning-and-play app for babies and toddlers (6 months to 5 years) in a UK parenting app. A parent and child play together on a phone or tablet held sideways. This is a multi-part job: the full brief and every part are below.
+
+HOW WE WORK
+- Make PART 1 only now. Each time I type "next", make the next part, in order. Never skip, merge or reorder parts.
+- Start every reply with "Part N of 6: <name>". After the image, list the pictures in the order you drew them.
+- If I type "redo", make the same part again and fix whatever went wrong.
+- Keep exactly the same style, outline thickness, colours and lighting in every part, so everything looks like one set.
+
+ART STYLE
+- Fun, chunky, rounded cartoon in cheerful but slightly soft, muted colours (sage, sky blue, peach, butter yellow, dusty pink, lilac), like a modern toddler picture book or sticker book. Not neon, not realistic, not glossy 3D, not emoji-like, not line art.
+- Bold, soft, dark brown-grey outlines (not pure black), even thickness. Simple big shapes, very little detail, readable at thumbnail size by a 2-year-old.
+- Every picture is a DIE-CUT STICKER: the object with a thick, clean, even WHITE border all round. No drop shadows, no ground.
+- Each icon is ONE clear object (or a tiny group that reads as one), centred, front on or a gentle three-quarter view.
+- Nothing scary, sharp or dangerous-looking. Diverse, inclusive people where people appear.
+
+SHEET LAYOUT
+- One square image, 1:1. An even 3 x 3 grid of 9 equal cells (Part 4 has 6 cells: 3 across, 2 down). One picture per cell, centred, filling about 75% of its cell, with clear space between cells. Pictures never touch or overlap.
+- Order: left to right, top row first, exactly as listed.
+- The background behind the stickers is ONE flat, solid mid grey #9E9E9E. No gradient, texture, grid lines or shadows.
+- ABSOLUTELY NO text, letters, numbers, labels or watermarks, except where a part asks for them on an object.
+
+PARTS
+Part 1, Home screen: (1) a stack of three chunky wooden alphabet blocks with A, B, C on them and an open picture book leaning on them (Learn), (2) a paint palette with blobs of paint, a brush and a little red toy car in front (Play), (3) a small wooden clothes hanger with a tiny bobble hat and a pair of round glasses hanging on it (Dress up), (4) a small, chunky wooden display cabinet with two glass doors SHUT and a gold trophy cup visible through the glass, front on, (5) the SAME cabinet, identical size, shape and position, with both glass doors swung OPEN, (6) a single fat gold coin, front on, with a little bird stamped on it, (7) a friendly chunky padlock, (8) a round drawing pin, (9) a smiling star with a question mark on its tummy (a "guest" player)
+Part 2, Game buttons 1: (1) a fan of three big picture cards (Look and say), (2) a little stack of instant photos (My people and things), (3) three music notes dancing (Rhymes), (4) a magnifying glass over a paw print (Find it), (5) a cow's head with sound waves coming from its mouth (Who says that?), (6) a happy face and a sad face, two round faces side by side (Feelings), (7) an abacus with chunky beads (Counting), (8) two matching cards, one face down with a star pattern and one face up showing a heart (Matching pairs), (9) a set of round chunky crayons fanned out with a triangle and circle block (Colours and shapes)
+Part 3, Game buttons 2: (1) a big elephant and a tiny mouse on a see-saw (Opposites), (2) three footprints stepping forward in a row (What comes next?), (3) an apple with a big letter A block beside it (Letters and sounds), (4) a fat crayon scribbling a curly line (Colouring), (5) a toy racing car on a curvy hand-drawn road (Build and race), (6) a pencil following a dotted star shape (Trace it), (7) a contraption of two wheels joined by a plank with a ball on top (Gadget workshop), (8) a magnifying glass with a little blue-grey bird peeking out of the lens (Find Coo), (9) a pair of big friendly cartoon eyes looking left, with a tiny star (Spot them all)
+Part 4 (6 cells, 3 across x 2 down), Game buttons 3: (1) a tiger wearing a tiny party hat, laughing (Silly words), (2) a magic wand with sparkles and a little light bulb (Coo needs help!), (3) a friendly round robot with arrow buttons on its tummy (Robot route), (4) a wooden sledge flying off a snowy bump with motion lines (Sledge ride), (5) an open storybook with a crescent moon and stars rising from its pages (Stories), (6) a big chunky plus sign (More games)
+Part 5, Tools: (1) a big round play button (sideways triangle) on a soft green disc, (2) a big tick on a soft green disc, (3) a big cross on a soft red disc, (4) a chunky back arrow pointing left on a cream disc, (5) a glowing light bulb (hint), (6) a speaker with sound waves (say it again), (7) a paint bucket tipping paint (fill), (8) a fat pencil (draw), (9) a pink eraser (rub out)
+Part 6, Dress up choices: (1) an open hand (skin colour), (2) a curly hairdo, just the hair (hair), (3) a pair of big friendly eyes (eyes), (4) a big smile (mouth), (5) a little T-shirt (clothes), (6) a bobble hat (hats), (7) three sparkles (extras), (8) a framed picture of a hill and sun (background), (9) a paint palette with a brush (colours)
+
+Begin with Part 1 now.
+```
+
+## Brief C: game pieces (17 sheets, plus 2 optional)
+
+Names: C1 and C2 `robot-*`; C3 `sledge-*`; C4 `race-*`; C5 and C6 `help-*`; C7 to C9 `thing-<id>`;
+C10 to C12 `word-<id>`; C13 `decoy-*`; C14 to C19 `seek-<theme>-*`. They replace the emoji named in
+src/screens/learn/.
+
+```
+You are drawing game pieces for a calm learning-and-play app for children aged 1 to 5 in a UK parenting app, played on a phone or tablet held sideways. This is a multi-part job: the full brief and every part are below.
+
+HOW WE WORK
+- Make PART 1 only now. Each time I type "next", make the next part, in order. Never skip, merge or reorder parts.
+- Start every reply with "Part N of 19: <name>". After the image, list the pictures in the order you drew them.
+- If I type "redo", make the same part again and fix whatever went wrong.
+- Keep exactly the same style in every part so everything looks like one set.
+
+ART STYLE
+- Fun, chunky, rounded cartoon in cheerful but slightly soft, muted colours, like a modern toddler picture book or sticker book. Not neon, not realistic, not glossy 3D, not emoji-like.
+- Bold, soft, dark brown-grey outlines of even thickness. Simple big shapes, little detail: many of these are shown small.
+- Every picture is a DIE-CUT STICKER with a thick, clean, even WHITE border all round. No drop shadows, no ground, no scenery.
+- Animals and the robot have friendly, happy faces with big eyes. Objects and vehicles have NO faces.
+- British versions where it matters (red double-decker bus, UK post box, UK police car, black cab).
+- Diverse, inclusive people. Nothing scary, sharp or dangerous-looking.
+
+POSES AND PARTS (important)
+- When a part asks for the SAME character in several poses, draw it at exactly the same size, proportions, colours and level of detail in every cell, as if from one model sheet. Only the pose changes.
+- When a part asks for an object WITHOUT a piece (for example a car with no wheels), leave that piece out completely and leave the space where it goes empty. Draw the missing piece on its own where listed.
+
+SHEET LAYOUT
+- One square image, 1:1. An even 3 x 3 grid of 9 equal cells (or 3 across x 2 down when a part has 6). One picture per cell, centred, filling about 75% of its cell, with clear space between cells. Nothing touches or overlaps.
+- Order: left to right, top row first, exactly as listed.
+- Background: ONE flat, solid mid grey #9E9E9E. No gradient, texture, grid lines or shadows.
+- ABSOLUTELY NO text, letters, numbers, labels or watermarks, except where a part asks for them.
+
+PARTS
+Part 1, Robot (one character, model sheet): a small, round, friendly robot, pale blue-grey with a peach panel, stubby arms, two big round eyes on a screen face, a little antenna with a ball on top, and chunky feet. Cells: (1) facing us, (2) walking to the right, side view, (3) facing away (back view), (4) cheering with both arms up and happy eyes, (5) dizzy after a bump, with swirly eyes and little stars over its head, (6) a chunky round tree seen from above at a slight angle, (7) a big grey boulder, (8) a big golden key, (9) a chunky chequered finish flag on a short pole
+Part 2 (6 cells), Robot route 2: (1) a little wooden garden gate, SHUT, with a padlock, (2) the SAME gate swung OPEN, (3) a springy jump pad (a round spring under a red pad), (4) a glowing star to collect, (5) a single grass square seen from directly above, (6) a single sandy path square seen from directly above (5 and 6 must tile seamlessly: edges plain, no border on these two only)
+Part 3, Sledge ride: (1) a wooden sledge with red runners, side view, facing right, empty, (2) a small blue-grey bird with a cream face, orange beak and feet and a red scarf (Coo) SITTING, side view facing right, as if on a sledge (no sledge drawn), (3) the same bird in the same position with both wings up, beak open, shouting "wheee", (4) the same bird tumbled upside down, dizzy but smiling, (5) a little puff of snow spray, (6) a pencil, (7) a rocket-shaped pencil with a little flame at the back (boost line), (8) a red flag on a pole (finish), (9) a chunky gold star with a sparkle
+Part 4, Build and race: (1) a red toy racing car, side view facing right, with NO wheels (empty wheel arches), (2) the same car in blue, (3) the same car in yellow, (4) one chunky car wheel seen straight from the side (black tyre, silver hub with 5 spokes), (5) a gold medal on a ribbon, (6) a silver medal on a ribbon, (7) a bronze medal on a ribbon, (8) a start-and-finish arch made of chequered flags, (9) a round traffic light showing green
+Part 5, Coo needs help 1: (1) a big round tree with a diamond kite tangled in its branches, (2) the same kite on its own, flying, with a wavy tail, (3) a small bonfire of logs with big orange flames, (4) the SAME bonfire with the flames in a different flickering shape (for animation), (5) the same logs with the fire out, a little wisp of smoke, (6) a grey rain cloud with raindrops, (7) a wide, gentle blue river with grassy banks, drawn as a long band, (8) a big round boulder blocking a path, (9) a chunky table lamp glowing (the dark problem)
+Part 6, Coo needs help 2: (1) an ice lolly on a stick, whole, (2) the SAME ice lolly melting and drooping with drips, (3) just a little puddle of melted lolly with the stick lying in it, (4) a hot sun with wavy heat lines (no face), (5) a white duck looking hungry, beak open, (6) a lonely little cushion and a single toy ball (nobody to play with), (7) a wooden bridge plank, (8) a big blue umbrella, open, (9) a slice of bread
+Part 7, Silly words things 1: tiger, giraffe, snail, friendly green dragon, the same robot from Part 1 facing us (smaller is fine), a helicopter with NO rotor blades on top, the helicopter's rotor blades on their own seen from the side, a rocket with NO flame, the rocket's flame on its own
+Part 8, Silly words things 2: wooden ladder, little house, camping tent, torch (switched on, a beam of light), candle with a flame, beach bucket, snowman, birthday cake with candles, a big round ice cube
+Part 9 (OPTIONAL: for "sleepy", "lazy", "hungry" and "noisy"), Silly animals: the tiger, dog, cat, elephant, giraffe, pig, frog, bear and dragon, each with EYES SHUT and a peaceful sleepy smile, same pose as their normal picture
+Part 10 (OPTIONAL), Silly animals: the same nine animals with MOUTH WIDE OPEN (munching or shouting), same pose as their normal picture
+Part 11, Silly words 1: (1) an up arrow growing bigger (big), (2) a huge mountain (giant), (3) a down arrow getting smaller (tiny), (4) a pair of feathered wings (flying), (5) a kangaroo mid-jump (jumping), (6) a whoosh of speed lines (fast), (7) a curly ocean wave (swimming), (8) a squashy sofa with a pillow (lazy), (9) a swirl (spinning)
+Part 12, Silly words 2: (1) a smiling face upside down (upside down), (2) a pair of dancing shoes with music notes (dancing), (3) a happy round face, (4) a sad round face with one tear, (5) a grumpy round face with puffed cheeks, (6) a sleepy round face yawning, (7) a hungry round face licking lips, (8) a megaphone with sound lines (noisy), (9) a rainbow
+Part 13 (6 cells), Silly words 3 and birds: (1) a glowing light bulb with rays (glowing), (2) a snowflake (frozen), (3) a friendly smiling ghost (ghostly), (4) a strong flexed arm (strong), (5) a cloud with rain (rainy), (6) a little brown wren
+Part 14, Lookalike birds (NOT the bird from Part 3, but small birds a child might mistake for it at a glance): a blue tit, a yellow chick, a small penguin, a green parrot, a white dove, a robin, a sparrow, a little blue bird with NO scarf, a grey pigeon
+Part 15, In the park: pine tree, tulip, daisy, picnic basket, squirrel, acorn and an oak leaf together, a smooth pebble, a butterfly, a tennis ball
+Part 16, At the beach: beach umbrella, seashell, crab, surfboard, dolphin, seal, palm tree, bucket and spade, coral
+Part 17, On the farm and in town: goat, chick, corn on the cob, sheaf of wheat, farmer (diverse, wellies and cap), log pile, little shop with an awning, school building, black cab
+Part 18, In town: scooter, UK police car, shopping trolley, cupcake, cup of tea, red UK post box, traffic light, toy balloon bunch, park bench
+Part 19, Under the sea and in space: pufferfish, friendly smiling shark, jellyfish, whale, anchor, treasure gem, flying saucer, planet with rings, friendly green alien
+
+Begin with Part 1 now.
+```
+
+Some Find Coo things (people, the sun, stars, cars, the sea creatures) already come from Brief A and are
+reused.
+
+## Brief D: Coo's wardrobe (3 sheets)
+
+**Attach `branding/coo-standing-hires.png` in the same message**, so the sizes and style match Coo.
+Names: `coo-hat-*`, `coo-face-*`, `coo-neck-*`, `coo-feet-*` (one shoe; the app mirrors it for the other
+foot), `coo-friend-*`.
+
+```
+The attached picture is Coo, the mascot of a toddler learning app: a round, blue-grey bird with a cream face and tummy, orange beak and feet and a red scarf. I need clothes and accessories for him, drawn SEPARATELY (without Coo), so the app can put them on him. This is a multi-part job: the full brief and every part are below.
+
+HOW WE WORK
+- Make PART 1 only now. Each time I type "next", make the next part. Never skip, merge or reorder.
+- Start every reply with "Part N of 3: <name>". After the image, list the items in order.
+- If I type "redo", make the same part again and fix whatever went wrong.
+
+STYLE AND SIZE (important)
+- Match the attached picture exactly: the same line thickness and colour, the same soft shading, the same cartoon style, so the items look like they belong on him.
+- Draw every item at the size it would be ON Coo in the attached picture, perfectly FRONT ON (facing us, not tilted, not turned), as if lifted straight off him. Hats sit level. Glasses are seen straight on, sized for his eyes.
+- No Coo, no body parts, no mannequin: just the item itself, whole.
+- Each item is a DIE-CUT STICKER with a thin, clean WHITE border. No shadows.
+- Cute and gentle, soft muted colours.
+
+SHEET LAYOUT
+- One square image, 1:1. An even 3 x 3 grid of 9 equal cells (Part 3 has 7 items: leave the last two cells empty). One item per cell, centred, with clear space. Nothing touches.
+- Order: left to right, top row first, exactly as listed.
+- Background: ONE flat, solid mid grey #9E9E9E.
+- NO text, labels or watermarks.
+
+PARTS
+Part 1, Hats and glasses: baseball cap (peak forwards), big hair bow, a daisy flower to tuck on his head, top hat, graduation cap with tassel, round cycling helmet, golden crown, round glasses, sunglasses
+Part 2, Neck and feet: swimming goggles, gold medal on a ribbon (to hang round his neck), a string of chunky wooden beads, a little bow tie, a garland of flowers (lei), ONE trainer (right foot, side-on, sized for his little bird foot), ONE welly boot, ONE walking boot, ONE ballet slipper with a ribbon
+Part 3, Skates and friends: ONE ice skate; then little friends who sit by his feet, each about a third of his height, sitting, facing us, happy: a yellow chick, a ladybird, a hedgehog, a kitten, a puppy, a turtle
+
+Begin with Part 1 now.
+```
+
+## Brief E: scenes behind the games (12 backgrounds)
+
+Names: `bg-*`. Brief A already has the day and night hills.
+
+```
+You are painting background scenes for a calm learning app for toddlers, used on phones and tablets held sideways, often at bedtime. Game pieces and big cards sit ON TOP of these, so the backgrounds must be calm. This is a multi-part job: the full brief and every part are below.
+
+HOW WE WORK
+- Make PART 1 only now. Each time I type "next", make the next part. Never skip, merge or reorder.
+- Start every reply with "Part N of 12: <name>".
+- If I type "redo", make the same part again and fix whatever went wrong.
+
+STYLE
+- The same chunky, rounded, soft-outlined cartoon style as a modern toddler picture book, but SOFTER and PALER than the stickers (lower contrast), so pieces on top stand out. Muted, warm colours. Nothing bright, nothing glowing hard: the app is used in dark bedrooms.
+- Landscape 16:9 unless a part says otherwise. Phones crop the top and bottom and tablets crop the sides, so keep anything important in the middle 60%.
+- No characters looking at the viewer, no text, no watermarks.
+
+PARTS
+Part 1, Dress up room: a cosy child's bedroom corner: a wardrobe on the left, a round mirror, a rug, a little shelf with hats. The middle third is plain soft wall, kept empty.
+Part 2, Trophy room: a warm wooden-panelled wall with a soft rug and a little window, kept very plain in the middle where a trophy cabinet stands.
+Part 3, Find Coo, the park: seen from slightly above, soft green grass with a few winding paths, almost empty (things are added on top by the app), very low detail.
+Part 4, Find Coo, the beach: sand and a strip of calm sea at the top, almost empty, very low detail.
+Part 5, Find Coo, the farm: fields in soft patches, a fence line, almost empty, very low detail.
+Part 6, Find Coo, the town: soft grey-lilac paving with a gentle road across, almost empty, very low detail.
+Part 7, Find Coo, under the sea: soft blue water getting deeper, sandy bottom, a few faint bubbles, almost empty.
+Part 8, Find Coo, space: a deep, soft navy space with faint small stars, almost empty, not bright.
+Part 9, Sledge ride, far layer (ultra-wide 32:9, the left and right edges must join up seamlessly): soft snowy mountains far away under a pale sky. Only the bottom half has mountains; the top is sky.
+Part 10, Sledge ride, near layer (ultra-wide 32:9, edges join seamlessly, on flat grey #9E9E9E so it can be cut out): a row of snowy pine trees and snowy bumps along the bottom edge only, the top three quarters plain grey.
+Part 11, Coo needs help: a gentle garden with a lawn, a fence at the back and a big sky. The middle and lower middle stay open for the problem pieces.
+Part 12, Silly words stage: a small theatre stage with soft red curtains drawn back at the sides and a wooden floor, the centre plain and open.
+
+Begin with Part 1 now.
+```

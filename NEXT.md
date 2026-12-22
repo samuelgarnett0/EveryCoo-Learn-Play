@@ -2,7 +2,8 @@
 
 ## Waiting on
 - Signing secrets in this repo (see README)
-- Sticker sheets and voice clips from the user: cut up into `public/art` and `public/voice`
+- Sticker sheets (all of them listed in branding/art-to-make.md) and voice clips from the user: cut up into `public/art` and `public/voice`
+- Coo's outfits: track them to his head, eyes, neck and feet per pose and per clip frame (anchors found by a script), instead of fixed spots
 - Coo video clips (branding/coo-animation-prompts.md): idle done; the rest as they arrive (scripts/video-to-clip.py)
 
 ## Then
