@@ -18,3 +18,14 @@ export function Art({ name, emoji, class: c = '' }) {
   const src = (name && art(name)) || (emoji && art(emoji));
   return src ? <img class={`art ${c}`} src={src} alt="" draggable={false} /> : <span class={c}>{emoji}</span>;
 }
+
+/** A drawn picture as a loaded <img>, for games that draw on a canvas: null until it's ready (or if there's
+ *  no picture for that name); `then` runs once it has loaded, to redraw. */
+const imgs = {};
+export function artImage(name, then) {
+  const path = map[name];
+  if (!path) { if (!Object.keys(map).length) ready.then(() => map[name] && then?.()); return null; }
+  let im = imgs[name];
+  if (!im) { im = imgs[name] = new Image(); im.onload = () => then?.(); im.src = `./art/${path}`; }
+  return im.complete && im.naturalWidth ? im : null;
+}

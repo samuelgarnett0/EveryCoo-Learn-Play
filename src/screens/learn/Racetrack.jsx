@@ -1,6 +1,7 @@
 // Build & race: draw a road with a finger, then race it. Hold the big pedal to go; let go to slow down.
 // A loop (ending near the start) races two laps; an open road races to the end.
 import { useState, useRef, useEffect } from 'preact/hooks';
+import { Art } from '../../lib/art.jsx';
 import { haptic } from '../../lib/native.js';
 import { say } from '../../lib/speak.js';
 import { kidTap } from '../../ui/kidSafe.jsx';
@@ -65,7 +66,7 @@ export function Racetrack() {
         {!raw.length && <text x={W / 2} y={H / 2} class="rt-tip">Draw a road with your finger ✏️</text>}
       </svg>
       <div class="rt-side">
-        {CARS.map((car, i) => <button type="button" key={car.c} class={`rt-pick ${mine === i ? 'on' : ''}`} style={{ background: car.c }} {...kidTap(() => { haptic('light'); setMine(i); say(`The ${car.name} car`); })} aria-label={`${car.name} car`}>🚗</button>)}
+        {CARS.map((car, i) => <button type="button" key={car.c} class={`rt-pick ${mine === i ? 'on' : ''}`} style={{ background: car.c }} {...kidTap(() => { haptic('light'); setMine(i); say(`The ${car.name} car`); })} aria-label={`${car.name} car`}><Art name={`race-${car.name}`} emoji="🚗" class="rt-pick-art" /></button>)}
         <button type="button" class="rt-btn" {...kidTap(() => { haptic('light'); setRaw([]); })} aria-label="Clear the road">🧽</button>
         <button type="button" class={`rt-btn go ${ready ? '' : 'off'}`} {...kidTap(race)}>🏁 Race!</button>
       </div>

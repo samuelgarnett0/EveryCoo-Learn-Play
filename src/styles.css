@@ -929,13 +929,14 @@ img.art.game-ico { width: clamp(40px, 8vmin, 72px); height: auto; }
 /* ================= Coo's outfits ================= */
 .coo-breathe img, .coo-clip { filter: var(--coo-tint, none); }
 .coo-rainbow .coo-breathe img, .coo-rainbow .coo-clip { animation: wRainbow 6s linear infinite; }
-.coo-wear { position: absolute; inset: 0; pointer-events: none; z-index: 2; font-size: calc(var(--coo-h) * .2); line-height: 1; }
-.coo-wear > span, .coo-friend { position: absolute; translate: -50% -50%; display: grid; place-items: center; }
-.coo-wear .art, .coo-friend .art { width: 1em; height: 1em; }
-.cw-hat { left: 40.5%; top: 10%; font-size: 1.15em; rotate: -6deg; }
-.cw-face { left: 40%; top: 30%; font-size: .95em; }
-.cw-neck { left: 40%; top: 50%; font-size: .7em; }
-.cw-foot { top: 92%; font-size: .55em; } .cw-foot.l { left: 34%; scale: -1 1; } .cw-foot.r { left: 47%; }
+.coo-wear { position: absolute; inset: 0; pointer-events: none; z-index: 2; line-height: 1; }
+.coo-wear > span { position: absolute; display: grid; place-items: center; aspect-ratio: 1; opacity: 0;
+  transition: left .11s ease-out, top .11s ease-out, rotate .11s ease-out, width .11s ease-out; }
+.clip-on .coo-wear > span { transition: none; }
+.coo-friend { position: absolute; translate: -50% -50%; display: grid; place-items: center; }
+.coo-wear .art { width: 100%; height: 100%; object-fit: contain; }
+.coo-friend .art { width: 1em; height: 1em; }
+.cw-foot.l { scale: -1 1; }
 .coo-friend { left: 74%; top: 86%; font-size: calc(var(--coo-h) * .2); z-index: 2; animation: friendHop 2.6s ease-in-out infinite; }
 @keyframes friendHop { 0%, 70%, 100% { translate: -50% -50%; } 80% { translate: -50% -75%; } 90% { translate: -50% -50%; } }
 
@@ -1166,3 +1167,9 @@ img.art.game-ico { width: clamp(40px, 8vmin, 72px); height: auto; }
 .sb-garden { background: radial-gradient(circle at 12% 80%, #f2b8c6 0 1.2%, transparent 1.4%), radial-gradient(circle at 30% 88%, #f6dc9a 0 1.2%, transparent 1.4%),
   radial-gradient(circle at 70% 84%, #c9b5e6 0 1.2%, transparent 1.4%), radial-gradient(circle at 88% 76%, #f2b8c6 0 1.2%, transparent 1.4%), linear-gradient(#d6e9f2 0 52%, #a9cc93 52%); }
 @media (max-aspect-ratio: 1/1) { .sb-slot { width: 70px; height: 70px; } .sb-slot .stk { --sz: 60px; } }
+
+/* the painted day and night backgrounds behind the card games (public/art/bg, set in main.jsx) */
+.learn-full.sr-full { background: var(--bg-art, none) center / cover no-repeat, var(--g-bg); }
+:root { --bg-art: var(--bg-day); }
+:root[data-theme="dark"] { --bg-art: var(--bg-night); }
+.rt-pick .rt-pick-art { width: 86%; height: 86%; object-fit: contain; }

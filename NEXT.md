@@ -2,10 +2,9 @@
 
 ## Waiting on
 - Art: redo Brief A Part 7 (vehicles) simpler and toy-like (the tractor looks like a real brand's), and Part 9
-  (body parts) in Coo's style; then the rest of Brief A and Briefs B to E (branding/art-to-make.md)
+  (body parts) in Coo's style; then Briefs B to E (branding/art-to-make.md)
 - Signing secrets in this repo (see README)
 - Sticker sheets (all of them listed in branding/art-to-make.md) and voice clips from the user: cut up into `public/art` and `public/voice`
-- Coo's outfits: track them to his head, eyes, neck and feet per pose and per clip frame (anchors found by a script), instead of fixed spots
 - Coo video clips (branding/coo-animation-prompts.md): idle done; the rest as they arrive (scripts/video-to-clip.py)
 
 ## Then

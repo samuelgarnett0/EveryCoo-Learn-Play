@@ -1,6 +1,11 @@
 # Changelog
 
 ## 0.1.0 (not released yet)
+- Coo's outfits stay on him: hats, glasses, things round his neck and shoes follow his head, eyes, neck and
+  feet in every pose and every frame of his clips, tilting with his head (glasses hide when his wings cover his eyes)
+- 78 more drawn pictures: feelings, colours, shapes, letters and rhymes, opposites, routines, game buttons,
+  and the making pieces (the Gadget workshop's wheels and ball, the race cars to pick)
+- The painted day and night backgrounds behind the games
 - Sticker book: real puffy foam stickers that squash under a finger with a little buzz and spring back;
   the gloss and holographic colours move as the phone tilts (no more twinkling stars)
 - Sticker book (Play): peel stickers off the sheet (the corner curls up), carry them and press them onto six

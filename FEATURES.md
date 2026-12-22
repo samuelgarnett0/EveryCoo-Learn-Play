@@ -10,7 +10,8 @@ EveryCoo: Learn & Play: calm, ad-free learning and play for children aged about 
     extras (rosy cheeks, freckles, glasses, face paint) and a background. Every choice shows as a little
     picture of you wearing it, so no reading is needed. Your picture is used on "Who's playing?"
   - **Coo**: dress Coo in a colour, hats, glasses, things round his neck, little shoes, and a friend who sits
-    by his feet and hops. He wears them everywhere: on the home screen and in games (placeholder emoji until
+    by his feet and hops. He wears them everywhere: on the home screen and in games, and each piece stays on
+    him as he moves (pinned to his head, eyes, neck and feet in every pose and clip frame: scripts/coo-anchors.py) (placeholder emoji until
     the art arrives; each piece swaps to drawn art by name, `coo-<part>-<id>`)
 - **Trophies** (the little wooden cabinet at the bottom right of the home screen): the chore badges won in
   EveryCoo, redrawn as cartoon prizes (medals on ribbons, cups and rosettes, coloured by the badge's tier)

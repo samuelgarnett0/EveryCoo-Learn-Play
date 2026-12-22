@@ -66,8 +66,9 @@ Begin with Part 1 now.
 
 ## Done so far
 
-Parts 1 to 8 are in (sheets kept in `branding/art-sheets/`, cut with `scripts/cut-stickers.py`, listed in
-`public/art/art.json` by word and by emoji). Part 7 (vehicles) is in, but is due a redo: see NEXT.md.
+Every part is in (sheets kept in `branding/art-sheets/`, cut with `scripts/cut-stickers.py`, listed by word,
+emoji and name in `scripts/art-map.py`, which writes `public/art/art.json`). Two are due a redo: Part 7
+(vehicles: simpler and toy-like) and Part 9 (body parts, in Coo's style).
 
 ## Which emoji each part replaces
 

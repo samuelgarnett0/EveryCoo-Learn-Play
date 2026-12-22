@@ -40,6 +40,13 @@ const ready = fetch('./mascot/frames.json').then((r) => (r.ok ? r.json() : null)
 let clips = null;
 const clipsReady = fetch('./mascot/clips.json').then((r) => (r.ok ? r.json() : null)).then((c) => { clips = c; }).catch(() => {});
 
+// Where his head, eyes, neck and feet are in every pose and every clip frame (scripts/coo-anchors.py),
+// so his outfit stays on him as he moves
+let anchors = null;
+fetch('./mascot/anchors.json').then((r) => (r.ok ? r.json() : null)).then((a) => { anchors = a; }).catch(() => {});
+// how big each kind of thing is, as a share of his head's size, and which point of it sits on him
+const WEAR_FIT = { hat: [0.8, -50, -82], face: [0.66, -50, -50], neck: [0.5, -50, -25], foot: [0.3, -50, -80] };
+
 // Coo's own little noises (cut from his videos by scripts/coo-sounds.py), played when he's tapped
 let noises = [], lastNoise = -1;
 fetch('./sounds/sounds.json').then((r) => (r.ok ? r.json() : null)).then((j) => { noises = (j?.coo || []).map((f) => `./sounds/${f}`); }).catch(() => {});
@@ -94,14 +101,48 @@ export function Coo({ roam = true, size = '200px', range = 0.5, entrance = false
     // Gemini's clips are calm; a little faster looks lively (clips.json can set a speed per clip; calmer at night)
     v.playbackRate = (c.speed || 1.4) * (isNight() ? 0.8 : 1);
     try { v.currentTime = 0; await v.play(); } catch { return false; }
-    if (!s.clip) { s.clip = true; fadeTo(true); el.current.root?.classList.add('clip-on'); }
+    if (!s.clip) { s.clip = true; fadeTo(true); el.current.root?.classList.add('clip-on'); followClip(); }
     if (!loop) await new Promise((r) => { v.onended = r; });
     return true;
   };
   const stopClip = () => {
     const s = state.current, v = el.current.v;
     if (!s.clip || !v) return;
-    s.clip = false; fadeTo(false); el.current.root?.classList.remove('clip-on'); setTimeout(() => { if (!state.current.clip) v.pause(); }, 200);
+    s.clip = false; fadeTo(false); el.current.root?.classList.remove('clip-on'); placeWear(); setTimeout(() => { if (!state.current.clip) v.pause(); }, 200);
+  };
+
+  // ---- outfit: pinned to his head, eyes, neck and feet in whatever pose or clip frame is showing ----
+  const placeWear = () => {
+    const s = state.current, v = el.current.v;
+    if (!anchors || !meta) return;
+    let an, k = 1, ox = 0, oy = 0;
+    if (s.clip && v && clips) {
+      const name = v.dataset.name, c = clips.clips?.[name], seq = anchors.clips?.[name];
+      if (!c || !seq?.length) return;
+      an = seq[Math.floor(v.currentTime * (c.fps || 24)) % seq.length];
+      const cv = clips.canvas, box = c.box || [0, 0, cv.width, cv.height], fx = meta.footX ?? meta.width / 2;
+      k = (meta.body || 288) / cv.body; ox = fx - (cv.footX - box[0]) * k; oy = meta.groundY - (cv.groundY - box[1]) * k;
+    } else an = anchors.frames?.[s.pose];
+    const bw = el.current.body?.clientWidth || 0;
+    const put = (name, pt, fit, rot = 0) => {
+      const e = el.current[`w_${name}`];
+      if (!e) return;
+      if (!an || !pt || !an.s) { e.style.opacity = '0'; return; }
+      const w = an.s * k * fit[0];
+      Object.assign(e.style, { opacity: '1', left: `${((ox + pt[0] * k) / meta.width) * 100}%`, top: `${((oy + pt[1] * k) / meta.height) * 100}%`,
+        width: `${(w / meta.width) * 100}%`, fontSize: `${(w / meta.width) * bw * 0.92}px`, translate: `${fit[1]}% ${fit[2]}%`, rotate: `${rot}deg` });
+    };
+    put('hat', an?.t, WEAR_FIT.hat, an?.a);
+    put('face', an?.hide ? null : an?.e, WEAR_FIT.face, an?.a);
+    put('neck', an?.n, WEAR_FIT.neck, (an?.a || 0) * 0.4);
+    put('fl', an?.l, WEAR_FIT.foot);
+    put('fr', an?.r, WEAR_FIT.foot);
+  };
+  const followClip = () => {
+    const v = el.current.v;
+    if (!state.current.clip || !v) return;
+    placeWear();
+    if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(followClip); else requestAnimationFrame(followClip);
   };
 
   const setPose = async (key, pop = true) => {
@@ -114,6 +155,7 @@ export function Coo({ roam = true, size = '200px', range = 0.5, entrance = false
     next.src = `./mascot/frames/${f}.webp`;
     try { await next.decode(); } catch { /* shows anyway */ }
     s.front = 1 - s.front;
+    placeWear();
     next.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 110, fill: 'forwards' });
     cur.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 110, fill: 'forwards' });
     if (pop && !reduced()) A('body', [{ transform: 'scale(1,1)' }, { transform: 'scale(1.05,.95)' }, { transform: 'scale(.98,1.02)' }, { transform: 'scale(1,1)' }], { duration: 260, easing: 'ease-out' });
@@ -272,7 +314,7 @@ export function Coo({ roam = true, size = '200px', range = 0.5, entrance = false
                 const box = clips.clips?.idle?.box || [0, 0, c.width, c.height];   // every clip shares the idle clip's box for now
                 return <video ref={(e) => (el.current.v = e)} class="coo-clip" muted playsInline preload="auto" disablePictureInPicture aria-hidden="true"
                   style={{ left: `${((fx - (c.footX - box[0]) * k) / meta.width) * 100}%`, top: `${((meta.groundY - (c.groundY - box[1]) * k) / meta.height) * 100}%`, width: `${((box[2] * k) / meta.width) * 100}%`, height: `${((box[3] * k) / meta.height) * 100}%` }} />; })()}
-              <CooWear wear={wear} />
+              <CooWear wear={wear} reg={(n, e) => { el.current[`w_${n}`] = e; if (e) requestAnimationFrame(placeWear); }} />
               <button type="button" class="coo-breathe" style={{ transformOrigin: origin, aspectRatio: `${meta.width} / ${meta.height}` }} aria-label="Coo" tabIndex={-1}
                 onClick={() => cooReact('tap')}>
                 <img ref={(e) => (el.current.a = e)} src={`./mascot/frames/${P.idle}.webp`} alt="" draggable={false} />
@@ -288,16 +330,17 @@ export function Coo({ roam = true, size = '200px', range = 0.5, entrance = false
   );
 }
 
-/** Coo's outfit, drawn over him inside his moving body so it squashes, hops and turns with him. */
-function CooWear({ wear }) {
+/** Coo's outfit, drawn over him inside his moving body so it squashes, hops and turns with him. Each piece is
+ *  pinned to his head, eyes, neck or feet for the pose or clip frame on screen (placeWear, anchors.json). */
+function CooWear({ wear, reg }) {
   const at = (slot) => wear[slot] && wear[slot] !== 'none' && part(slot, wear[slot]);
   const hat = at('hat'), face = at('face'), neck = at('neck'), feet = at('feet');
   return (
     <div class="coo-wear" aria-hidden="true">
-      {neck && <span class="cw-neck"><Art name={`coo-neck-${neck[0]}`} emoji={neck[2]} /></span>}
-      {feet && <><span class="cw-foot l"><Art name={`coo-feet-${feet[0]}`} emoji={feet[2]} /></span><span class="cw-foot r"><Art name={`coo-feet-${feet[0]}`} emoji={feet[2]} /></span></>}
-      {face && <span class="cw-face"><Art name={`coo-face-${face[0]}`} emoji={face[2]} /></span>}
-      {hat && <span class="cw-hat"><Art name={`coo-hat-${hat[0]}`} emoji={hat[2]} /></span>}
+      {neck && <span class="cw-neck" ref={(e) => reg('neck', e)}><Art name={`coo-neck-${neck[0]}`} emoji={neck[2]} /></span>}
+      {feet && <><span class="cw-foot l" ref={(e) => reg('fl', e)}><Art name={`coo-feet-${feet[0]}`} emoji={feet[2]} /></span><span class="cw-foot r" ref={(e) => reg('fr', e)}><Art name={`coo-feet-${feet[0]}`} emoji={feet[2]} /></span></>}
+      {face && <span class="cw-face" ref={(e) => reg('face', e)}><Art name={`coo-face-${face[0]}`} emoji={face[2]} /></span>}
+      {hat && <span class="cw-hat" ref={(e) => reg('hat', e)}><Art name={`coo-hat-${hat[0]}`} emoji={hat[2]} /></span>}
     </div>
   );
 }

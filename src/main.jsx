@@ -24,6 +24,10 @@ import { syncChildren } from './lib/playlog.js';
 import { useStore } from './lib/store.js';
 
 applyLook();
+// the painted backgrounds behind the games: full addresses, so they don't depend on where the stylesheet is
+const artUrl = (f) => `url("${new URL(`./art/${f}`, location.href).href}")`;
+document.documentElement.style.setProperty('--bg-day', artUrl('bg/day.webp'));
+document.documentElement.style.setProperty('--bg-night', artUrl('bg/night.webp'));
 // nothing animates while the app is in the background
 document.addEventListener('visibilitychange', () => { document.documentElement.dataset.hidden = document.hidden ? '1' : '0'; if (!document.hidden) { applyCoinGrants(); importBadges(setState); } });   // chore coins and badges from while we were away
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', applyLook);

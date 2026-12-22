@@ -6,6 +6,7 @@ import { useState, useRef, useEffect } from 'preact/hooks';
 import { haptic } from '../../lib/native.js';
 import { say } from '../../lib/speak.js';
 import { kidTap } from '../../ui/kidSafe.jsx';
+import { artImage } from '../../lib/art.jsx';
 import { logAnswer } from '../../lib/playlog.js';
 import { LEVELS, W, H, R, SNAP, BALL, inBox, starterCar, makeWorld } from './gadgetPhysics.js';
 
@@ -114,9 +115,16 @@ export function Gadgets({ levelId }) {
     const wheelAt = (px, py, ang, type) => {
       const col = PARTS.find((p) => p.id === type).colour;
       x.save(); x.translate(px, py); x.rotate(ang);
-      x.fillStyle = col; x.strokeStyle = '#2f2a28'; x.lineWidth = 4; x.beginPath(); x.arc(0, 0, R, 0, Math.PI * 2); x.fill(); x.stroke();
-      x.strokeStyle = 'rgba(255,250,240,.85)'; x.lineWidth = 5; for (let i = 0; i < 3; i++) { x.beginPath(); x.moveTo(0, 0); x.lineTo(Math.cos(i * 2.09) * (R - 8), Math.sin(i * 2.09) * (R - 8)); x.stroke(); }
-      if (type !== 'free') { x.fillStyle = '#fffaf0'; x.font = 'bold 22px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.rotate(-ang); x.fillText(type === 'cw' ? '↻' : '↺', 0, 1); }
+      const img = artImage('gadget-wheel', () => draw());
+      if (img) {
+        // the drawn wooden wheel; motor wheels keep a coloured rim so they're easy to tell apart
+        x.drawImage(img, -R * 1.12, -R * 1.12, R * 2.24, R * 2.24);
+        if (type !== 'free') { x.strokeStyle = col; x.lineWidth = 7; x.beginPath(); x.arc(0, 0, R + 2, 0, Math.PI * 2); x.stroke(); }
+      } else {
+        x.fillStyle = col; x.strokeStyle = '#2f2a28'; x.lineWidth = 4; x.beginPath(); x.arc(0, 0, R, 0, Math.PI * 2); x.fill(); x.stroke();
+        x.strokeStyle = 'rgba(255,250,240,.85)'; x.lineWidth = 5; for (let i = 0; i < 3; i++) { x.beginPath(); x.moveTo(0, 0); x.lineTo(Math.cos(i * 2.09) * (R - 8), Math.sin(i * 2.09) * (R - 8)); x.stroke(); }
+      }
+      if (type !== 'free') { x.fillStyle = img ? col : '#fffaf0'; x.font = 'bold 26px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.rotate(-ang); x.fillText(type === 'cw' ? '↻' : '↺', 0, 1); }
       x.restore();
     };
     if (live) {
@@ -129,8 +137,14 @@ export function Gadgets({ levelId }) {
       x.fillStyle = '#fffaf0'; joints().forEach(([px, py]) => { x.beginPath(); x.arc(px, py, 5, 0, Math.PI * 2); x.fill(); });
     }
     const bp = live ? live.ball.position : { x: level.ball[0], y: level.ball[1] }, ba = live ? live.ball.angle : 0;
-    x.save(); x.translate(bp.x, bp.y); x.rotate(ba); x.fillStyle = '#d9705a'; x.strokeStyle = '#2f2a28'; x.lineWidth = 4; x.beginPath(); x.arc(0, 0, BALL, 0, Math.PI * 2); x.fill(); x.stroke();
-    x.fillStyle = '#efc95e'; x.beginPath(); x.arc(0, 0, BALL * 0.45, 0, Math.PI * 2); x.fill(); x.fillStyle = 'rgba(255,255,255,.5)'; x.beginPath(); x.arc(-9, -10, 6, 0, Math.PI * 2); x.fill(); x.restore();
+    x.save(); x.translate(bp.x, bp.y); x.rotate(ba);
+    const ballImg = artImage('gadget-ball', () => draw());
+    if (ballImg) x.drawImage(ballImg, -BALL * 1.12, -BALL * 1.12, BALL * 2.24, BALL * 2.24);
+    else {
+      x.fillStyle = '#d9705a'; x.strokeStyle = '#2f2a28'; x.lineWidth = 4; x.beginPath(); x.arc(0, 0, BALL, 0, Math.PI * 2); x.fill(); x.stroke();
+      x.fillStyle = '#efc95e'; x.beginPath(); x.arc(0, 0, BALL * 0.45, 0, Math.PI * 2); x.fill(); x.fillStyle = 'rgba(255,255,255,.5)'; x.beginPath(); x.arc(-9, -10, 6, 0, Math.PI * 2); x.fill();
+    }
+    x.restore();
     x.restore();
   };
   useEffect(() => { if (!running) draw(); });

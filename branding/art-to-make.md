@@ -6,13 +6,13 @@ a box you paste into a **new** Gemini chat. Then type **next** for each part and
 in Coo's style. Send me the sheets as they come: I cut them up, remove the grey background, name each picture and put it
 in the app. Anything not made yet keeps its emoji, so the order doesn't matter and nothing breaks.
 
-| Brief | What | Sheets | Where |
-|---|---|---|---|
-| A | Picture cards (animals, food, home…) and the day and night backgrounds | 18 sheets + 2 backgrounds | `branding/learn-art-gemini.md` (unchanged) |
-| B | Home screen, game buttons, tools and Dress up icons | 6 | below |
-| C | Game pieces: robot, sledge, races, Coo needs help, Silly words, Find Coo, Spot them all | 17 (+2 optional) | below |
-| D | Coo's wardrobe and friends | 3 | below; **attach a picture of Coo** |
-| E | Scenes behind the games | 18 | below |
+| Brief | What | Sheets | Status | Where |
+|---|---|---|---|---|
+| A | Picture cards (animals, food, home…) and the day and night backgrounds | 18 sheets + 2 backgrounds | **All in** except redos of Part 7 (vehicles: simpler, toy-like) and Part 9 (body parts, in Coo's style) | `branding/learn-art-gemini.md` |
+| B | Home screen, game buttons, tools and Dress up icons | 6 | to do | below |
+| C | Game pieces: robot, sledge, races, Gadget workshop, Coo needs help, Silly words, Find Coo, Spot them all | 18 (+2 optional) | to do | below |
+| D | Coo's wardrobe and friends | 3 | to do (the app already pins them to him) | below; **attach a picture of Coo** |
+| E | Scenes behind the games | 18 | to do | below |
 
 About **64 sheets** in all (66 with the two optional ones). Start with B, D, then C1 to C4, because they show on the most screens.
 
@@ -55,8 +55,9 @@ and each foot are, and the angle of his head. A script finds these by itself fro
 beak and feet, and his eyes. A hat then moves, tilts and squashes with him, including when he hops, waves
 and walks. Shoes follow each foot.
 
-**Right now** the placeholders sit at fixed spots, so they slip when he moves. Tracking is the next piece
-to build, and it needs no art.
+**This is built.** `scripts/coo-anchors.py` finds his head top, eyes, neck and feet, and his head's tilt, in
+all 112 poses and every frame of his clips (from his outline, beak, scarf and feet). The app pins each piece
+to them, frame by frame while a clip plays. Rerun the script whenever a new pose or clip is added.
 
 Limits:
 - If a wing covers his face in a pose, the glasses hide for that moment.
@@ -88,7 +89,7 @@ ART STYLE
 - Nothing scary, sharp or dangerous-looking. Diverse, inclusive people where people appear.
 
 SHEET LAYOUT
-- One square image, 1:1. An even 3 x 3 grid of 9 equal cells (Part 4 has 6 cells: 3 across, 2 down). One picture per cell, centred, filling about 75% of its cell, with clear space between cells. Pictures never touch or overlap.
+- One square image, 1:1. An even 3 x 3 grid of 9 equal cells. One picture per cell, centred, filling about 75% of its cell, with clear space between cells. Pictures never touch or overlap.
 - Order: left to right, top row first, exactly as listed.
 - The background behind the stickers is ONE flat, solid mid grey #9E9E9E. No gradient, texture, grid lines or shadows.
 - ABSOLUTELY NO text, letters, numbers, labels or watermarks, except where a part asks for them on an object.
@@ -97,7 +98,8 @@ PARTS
 Part 1, Home screen: (1) a stack of three chunky wooden alphabet blocks with A, B, C on them and an open picture book leaning on them (Learn), (2) a paint palette with blobs of paint, a brush and a little red toy car in front (Play), (3) a small wooden clothes hanger with a tiny bobble hat and a pair of round glasses hanging on it (Dress up), (4) a small, chunky wooden display cabinet with two glass doors SHUT and a gold trophy cup visible through the glass, front on, (5) the SAME cabinet, identical size, shape and position, with both glass doors swung OPEN, (6) a single fat gold coin, front on, with a little bird stamped on it, (7) a friendly chunky padlock, (8) a round drawing pin, (9) a smiling star with a question mark on its tummy (a "guest" player)
 Part 2, Game buttons 1: (1) a fan of three big picture cards (Look and say), (2) a little stack of instant photos (My people and things), (3) three music notes dancing (Rhymes), (4) a magnifying glass over a paw print (Find it), (5) a cow's head with sound waves coming from its mouth (Who says that?), (6) a happy face and a sad face, two round faces side by side (Feelings), (7) an abacus with chunky beads (Counting), (8) two matching cards, one face down with a star pattern and one face up showing a heart (Matching pairs), (9) a set of round chunky crayons fanned out with a triangle and circle block (Colours and shapes)
 Part 3, Game buttons 2: (1) a big elephant and a tiny mouse on a see-saw (Opposites), (2) three footprints stepping forward in a row (What comes next?), (3) an apple with a big letter A block beside it (Letters and sounds), (4) a fat crayon scribbling a curly line (Colouring), (5) a toy racing car on a curvy hand-drawn road (Build and race), (6) a pencil following a dotted star shape (Trace it), (7) a contraption of two wheels joined by a plank with a ball on top (Gadget workshop), (8) a magnifying glass with a little blue-grey bird peeking out of the lens (Find Coo), (9) a pair of big friendly cartoon eyes looking left, with a tiny star (Spot them all)
-Part 4 (6 cells, 3 across x 2 down), Game buttons 3: (1) a tiger wearing a tiny party hat, laughing (Silly words), (2) a magic wand with sparkles and a little light bulb (Coo needs help!), (3) a friendly round robot with arrow buttons on its tummy (Robot route), (4) a wooden sledge flying off a snowy bump with motion lines (Sledge ride), (5) an open storybook with a crescent moon and stars rising from its pages (Stories), (6) a big chunky plus sign (More games)
+Part 4, Game buttons 3: (1) a tiger wearing a tiny party hat, laughing (Silly words), (2) a magic wand with sparkles and a little light bulb (Coo needs help!), (3) a friendly round robot with arrow buttons on its tummy (Robot route), (4) a wooden sledge flying off a snowy bump with motion lines (Sledge ride), (5) an open storybook with a crescent moon and stars rising from its pages (Stories), (6) a big chunky plus sign (More games), (7) an open sticker book with puffy stickers on its pages (Sticker book), (8) a little cloth bag of gold coins, (9) a padlock with a gold coin on it (a level that costs coins)
+
 Part 5, Tools: (1) a big round play button (sideways triangle) on a soft green disc, (2) a big tick on a soft green disc, (3) a big cross on a soft red disc, (4) a chunky back arrow pointing left on a cream disc, (5) a glowing light bulb (hint), (6) a speaker with sound waves (say it again), (7) a paint bucket tipping paint (fill), (8) a fat pencil (draw), (9) a pink eraser (rub out)
 Part 6, Dress up choices: (1) an open hand (skin colour), (2) a curly hairdo, just the hair (hair), (3) a pair of big friendly eyes (eyes), (4) a big smile (mouth), (5) a little T-shirt (clothes), (6) a bobble hat (hats), (7) three sparkles (extras), (8) a framed picture of a hill and sun (background), (9) a paint palette with a brush (colours)
 
@@ -115,7 +117,7 @@ You are drawing game pieces for a calm learning-and-play app for children aged 1
 
 HOW WE WORK
 - Make PART 1 only now. Each time I type "next", make the next part, in order. Never skip, merge or reorder parts.
-- Start every reply with "Part N of 19: <name>". After the image, list the pictures in the order you drew them.
+- Start every reply with "Part N of 20: <name>". After the image, list the pictures in the order you drew them.
 - If I type "redo", make the same part again and fix whatever went wrong.
 - Keep exactly the same style in every part so everything looks like one set.
 
@@ -142,7 +144,7 @@ PARTS
 Part 1, Robot (one character, model sheet): a small, round, friendly robot, pale blue-grey with a peach panel, stubby arms, two big round eyes on a screen face, a little antenna with a ball on top, and chunky feet. Cells: (1) facing us, (2) walking to the right, side view, (3) facing away (back view), (4) cheering with both arms up and happy eyes, (5) dizzy after a bump, with swirly eyes and little stars over its head, (6) a chunky round tree seen from above at a slight angle, (7) a big grey boulder, (8) a big golden key, (9) a chunky chequered finish flag on a short pole
 Part 2 (6 cells), Robot route 2: (1) a little wooden garden gate, SHUT, with a padlock, (2) the SAME gate swung OPEN, (3) a springy jump pad (a round spring under a red pad), (4) a glowing star to collect, (5) a single grass square seen from directly above, (6) a single sandy path square seen from directly above (5 and 6 must tile seamlessly: edges plain, no border on these two only)
 Part 3, Sledge ride: (1) a wooden sledge with red runners, side view, facing right, empty, (2) a small blue-grey bird with a cream face, orange beak and feet and a red scarf (Coo) SITTING, side view facing right, as if on a sledge (no sledge drawn), (3) the same bird in the same position with both wings up, beak open, shouting "wheee", (4) the same bird tumbled upside down, dizzy but smiling, (5) a little puff of snow spray, (6) a pencil, (7) a rocket-shaped pencil with a little flame at the back (boost line), (8) a red flag on a pole (finish), (9) a chunky gold star with a sparkle
-Part 4, Build and race: (1) a red toy racing car, side view facing right, with NO wheels (empty wheel arches), (2) the same car in blue, (3) the same car in yellow, (4) one chunky car wheel seen straight from the side (black tyre, silver hub with 5 spokes), (5) a gold medal on a ribbon, (6) a silver medal on a ribbon, (7) a bronze medal on a ribbon, (8) a start-and-finish arch made of chequered flags, (9) a round traffic light showing green
+Part 4, Build and race (the road is seen from above, so the cars are too): (1) a red toy racing car seen from DIRECTLY ABOVE, pointing right, chunky and rounded, (2) the same car in blue, (3) the same car in yellow, (4) a little puff of exhaust smoke, (5) a gold medal on a ribbon, (6) a silver medal on a ribbon, (7) a bronze medal on a ribbon, (8) a start-and-finish arch made of chequered flags, (9) a round traffic light showing green
 Part 5, Coo needs help 1: (1) a big round tree with a diamond kite tangled in its branches, (2) the same kite on its own, flying, with a wavy tail, (3) a small bonfire of logs with big orange flames, (4) the SAME bonfire with the flames in a different flickering shape (for animation), (5) the same logs with the fire out, a little wisp of smoke, (6) a grey rain cloud with raindrops, (7) a wide, gentle blue river with grassy banks, drawn as a long band, (8) a big round boulder blocking a path, (9) a chunky table lamp glowing (the dark problem)
 Part 6, Coo needs help 2: (1) an ice lolly on a stick, whole, (2) the SAME ice lolly melting and drooping with drips, (3) just a little puddle of melted lolly with the stick lying in it, (4) a hot sun with wavy heat lines (no face), (5) a white duck looking hungry, beak open, (6) a lonely little cushion and a single toy ball (nobody to play with), (7) a wooden bridge plank, (8) a big blue umbrella, open, (9) a slice of bread
 Part 7, Silly words things 1: tiger, giraffe, snail, friendly green dragon, the same robot from Part 1 facing us (smaller is fine), a helicopter with NO rotor blades on top, the helicopter's rotor blades on their own seen from the side, a rocket with NO flame, the rocket's flame on its own
@@ -158,6 +160,7 @@ Part 16, At the beach: beach umbrella, seashell, crab, surfboard, dolphin, seal,
 Part 17, On the farm and in town: goat, chick, corn on the cob, sheaf of wheat, farmer (diverse, wellies and cap), log pile, little shop with an awning, school building, black cab
 Part 18, In town: scooter, UK police car, shopping trolley, cupcake, cup of tea, red UK post box, traffic light, toy balloon bunch, park bench
 Part 19, Under the sea and in space: pufferfish, friendly smiling shark, jellyfish, whale, anchor, treasure gem, flying saucer, planet with rings, friendly green alien
+Part 20, Gadget workshop (side view, like the wooden wheel and red ball already made): (1) a wooden wheel with an orange rim and a curved arrow going clockwise, (2) the same wheel with a purple rim and the arrow going anticlockwise, (3) a woven goal basket on a short post with a small green flag, (4) a big wooden toolbox, (5) a springy coil spring, (6) a wooden ramp (a wedge), (7) a little wooden crate, (8) a toy hammer and spanner crossed, (9) a gold trophy cup for finishing a level
 
 Begin with Part 1 now.
 ```
