@@ -3,7 +3,9 @@
 ## 0.1.0 (not released yet)
 - Coo's wardrobe is drawn: 7 hats, glasses, sunglasses and goggles, a medal, beads, a bow tie and a flower
   garland, and trainers, wellies, boots, ballet shoes and skates. They're worn, not stuck on: no sticker
-  border, hats sit on his head, and his orange leg goes down into each shoe
+  border, hats sit on his head (the helmet wraps round it), glasses cover his eyes, necklaces and the medal
+  ribbon go behind his chin, and with shoes on he's drawn without his legs so the shoes come out from under
+  his body like his own feet
 - Everything moves in the card games: pictures breathe and bob, cards are dealt in with a spring, the right one
   jumps for joy with a burst of stars while the others step back, a wrong one shakes its head; Look and say
   slides in from the way you went; Pairs cards flip, show the drawn card back and the pictures, and a pair
