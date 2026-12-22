@@ -12,6 +12,11 @@ EveryCoo: Learn & Play: calm, ad-free learning and play for children aged about 
   - **Coo**: dress Coo in a colour, hats, glasses, things round his neck, little shoes, and a friend who sits
     by his feet and hops. He wears them everywhere: on the home screen and in games (placeholder emoji until
     the art arrives; each piece swaps to drawn art by name, `coo-<part>-<id>`)
+- **Trophies** (the little wooden cabinet at the bottom right of the home screen): the chore badges won in
+  EveryCoo, redrawn as cartoon prizes (medals on ribbons, cups and rosettes, coloured by the badge's tier)
+  on glass shelves. A new one spins in big with confetti and the narrator says its name, and the cabinet on
+  the home screen wiggles with "1 new!" until it's opened. The 3 nearest to being won sit as dotted "?"
+  shadows with a progress bar. Tap a trophy to hold it up and hear its name. Read from EveryCoo (docs/LINK.md, /badges)
 - **Coins 🪙**, each child their own: 1 for a right answer, 3 for a level done, 5 for a book read to the end,
   up to 80 a day. Spent on Dress up things and the later levels of Robot route, Gadget workshop, Find Coo,
   Spot them all and Coo needs help!. Buying asks first with big ✖️ / ✔️ pictures, and says how many coins it

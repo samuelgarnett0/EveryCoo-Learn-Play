@@ -6,7 +6,9 @@
 - Coo video clips (branding/coo-animation-prompts.md): idle done; the rest as they arrive (scripts/video-to-clip.py)
 
 ## Then
-- Coins, next: EveryCoo's chore table sending rewards (contract in docs/LINK.md, /coins); a "where my coins
+- Trophy cabinet: EveryCoo has to expose `/badges` (asked; contract in docs/LINK.md). Drawn cabinet art
+  (`trophy-cabinet`) and maybe drawn trophies later
+- Coins, next: a "where my coins
   came from" list; drawn art for Coo's outfits and the Me picture (nanobanana); per-part Coo colours (scarf,
   wings) once the art has separate layers; looking after Coo (feeding, bedtime) for coins
 - **Book ideas handed over from EveryCoo** (its Developer list; full prompts in EveryCoo's git history, commit c3b5dbb, src/lib/devIdeas.js):

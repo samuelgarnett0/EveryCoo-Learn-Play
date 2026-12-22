@@ -117,3 +117,27 @@ export async function applyCoinGrants() {
     return total;
   } catch { return 0; }
 }
+
+const TIERS = ['bronze', 'silver', 'gold', 'rose', 'teal', 'violet', 'sky'];
+const SHAPES = ['circle', 'hex', 'oct'];
+const short = (v, n) => (typeof v === 'string' ? v.slice(0, n) : '');
+
+/** EveryCoo's chore badges (docs/LINK.md, /badges), kept on each linked child for the trophy cabinet.
+ *  Nothing changes if EveryCoo can't share them (not installed, or an older version). */
+export async function importBadges(setState) {
+  if (!Native) return null;
+  let rows;
+  try { const r = await Native.badges(); if (!r.found) return null; rows = r.badges || []; } catch { return null; }
+  const byKid = {};
+  for (const b of rows) {
+    if (!b.child_id || !b.badge_id) continue;
+    (byKid[b.child_id] ||= []).push({
+      id: short(b.badge_id, 100), group: short(b.group, 60), title: short(b.title, 80), emoji: short(b.emoji, 16), desc: short(b.desc, 160),
+      tier: TIERS.includes(b.tier) ? b.tier : 'gold', shape: SHAPES.includes(b.shape) ? b.shape : 'circle',
+      earned: /^\d{4}-\d{2}-\d{2}$/.test(b.earned || '') ? b.earned : null,
+      progress: Math.max(0, Math.min(1, Number(b.progress) || 0)), have: Number(b.have) || 0, need: Number(b.need) || 0,
+    });
+  }
+  setState((s) => ({ children: s.children.map((c) => (c.linked && byKid[c.linked] ? { ...c, badges: byKid[c.linked] } : c)) }));
+  return rows.length;
+}

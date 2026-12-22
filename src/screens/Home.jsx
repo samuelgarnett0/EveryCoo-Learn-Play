@@ -16,6 +16,7 @@ import { Coo, cooReact } from '../ui/Mascot.jsx';
 import { Art } from '../lib/art.jsx';
 import { musicOnHome } from '../lib/music.js';
 import { useUpdate, hasUpdate } from '../lib/updater.js';
+import { cabinetOf, newTrophies } from './Trophies.jsx';
 
 export const CATEGORIES = [
   { id: 'learn', label: 'Learn', icon: '🔤', mini: ['🐶', '🔢', '🍎'], tone: 't0', hello: "Let's learn!",
@@ -146,6 +147,13 @@ export function Home({ go, greet = 0 }) {
         )}
       </main>
 
+      {!c && (
+        <button type="button" class={`cabinet-btn ${newTrophies(kid) ? 'has-new' : ''}`} onClick={(ev) => { haptic('medium'); sparkle(ev); say('Trophies!'); setTimeout(() => go('trophies'), 180); }} aria-label="Trophies">
+          <span class="cab-box" aria-hidden="true"><Art name="trophy-cabinet" emoji="🏆" class="cab-ico" /></span>
+          <b>Trophies</b>
+          {cabinetOf(kid).won.length > 0 && <span class="cab-n">{newTrophies(kid) ? `${newTrophies(kid)} new!` : cabinetOf(kid).won.length}</span>}
+        </button>
+      )}
       <Coo size="var(--coo-size)" class="home-coo" entrance={fresh} />
     </div>
   );

@@ -80,6 +80,7 @@ Begin with Part 1 now.
 | 18 | 🖍️ 🪣 🏎️ (three cars) 🏁 🔧 and the Gadget workshop's wheel, stick and ball |
 | 19–20 | the plain game backgrounds |
 | later | Coo's outfits, one transparent PNG each, named `coo-<part>-<id>` (parts and ids in src/ui/cooLook.js: hat cap, bow, flower, tophat, grad, helmet, crown; face glasses, shades, goggles; neck medal, beads, tie, lei; feet trainers, wellies, boots, ballet, skates; friend chick, ladybird, hedgehog, cat, dog, turtle) |
+| later | `trophy-cabinet`: the home screen's trophy cabinet button, a small wooden cabinet with glass doors and a trophy inside, front on, transparent PNG. (The trophies themselves are drawn in code: src/ui/Trophy.jsx) |
 | later | new games: tiles 🔍 👀 🐯 🪄 🤖 🛷; Silly words / Coo needs help things (art name `thing-<id>`, ids in src/screens/learn/words.js: tiger, giraffe, dragon, ladder, umbrella, torch, bucket, snowman…) and words (`word-<id>`: big, giant, tiny, flying, lazy, hungry, rainbow…); robot 🤖 🌳 🪨 🔑 🚪 🏁; a sledge 🛷 |
 
 ## More Coo frames (optional)

@@ -183,6 +183,41 @@ public class PlayLogPlugin extends Plugin {
         call.resolve(r);
     }
 
+    /** EveryCoo's chore badges for every child, earned or not (docs/LINK.md, /badges). found=false if none can be read. */
+    @PluginMethod
+    public void badges(PluginCall call) {
+        for (String pkg : EVERYCOO) {
+            Uri u = Uri.parse("content://" + pkg + ".family/badges");
+            try (Cursor c = getContext().getContentResolver().query(u, null, null, null, null)) {
+                if (c == null) continue;
+                JSONArray out = new JSONArray();
+                while (c.moveToNext() && out.length() < 2000) {
+                    JSONObject o = new JSONObject();
+                    for (String k : new String[] { "child_id", "badge_id", "group", "title", "emoji", "desc", "tier", "shape", "earned" }) o.put(k, str(c, k));
+                    o.put("progress", num(c, "progress"));
+                    o.put("have", num(c, "have"));
+                    o.put("need", num(c, "need"));
+                    out.put(o);
+                }
+                JSObject r = new JSObject();
+                r.put("found", true);
+                r.put("badges", out);
+                call.resolve(r);
+                return;
+            } catch (Exception ignored) {
+                // not installed, an older EveryCoo without badges, or not signed with our key
+            }
+        }
+        JSObject r = new JSObject();
+        r.put("found", false);
+        call.resolve(r);
+    }
+
+    private static double num(Cursor c, String col) {
+        int i = c.getColumnIndex(col);
+        return i < 0 || c.isNull(i) ? 0 : c.getDouble(i);
+    }
+
     private static String str(Cursor c, String col) {
         int i = c.getColumnIndex(col);
         return i < 0 || c.isNull(i) ? null : c.getString(i);

@@ -1027,3 +1027,60 @@ img.art.game-ico { width: clamp(40px, 8vmin, 72px); height: auto; }
 .a-wave-l { transform-origin: right top; animation: aWaveL .5s ease-in-out infinite alternate; } @keyframes aWaveL { to { rotate: 40deg; } }
 .a-wave-r { transform-origin: left top; animation: aWaveR .5s ease-in-out infinite alternate; } @keyframes aWaveR { to { rotate: -40deg; } }
 @media (prefers-reduced-motion: reduce) { .anim { animation-duration: 6s !important; } }
+
+/* ---------- trophy cabinet ---------- */
+/* home: a little wooden cabinet on the hill, bottom right (Coo stands bottom left) */
+.cabinet-btn { position: absolute; z-index: 4; right: max(2vw, env(safe-area-inset-right)); bottom: max(3vh, env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: center; gap: 2px;
+  animation: catIn .6s var(--spring) .5s backwards; }
+.cab-box { display: grid; place-items: center; width: min(13vw, 19vh, 120px); aspect-ratio: 1 / 1.1; border-radius: 14px 14px 8px 8px;
+  background: linear-gradient(180deg, #b98a62, #9c6f4c); border: 4px solid #6e4c35; box-shadow: inset 0 0 0 5px #c79b74, 0 6px 0 #5f412d, 0 10px 18px rgba(40,50,70,.18); position: relative; }
+.cab-box::before { content: ''; position: absolute; inset: 9px; border-radius: 8px; background: linear-gradient(135deg, rgba(220,236,240,.85), rgba(190,214,222,.75)); }
+.cab-box::after { content: ''; position: absolute; left: 9px; right: 9px; top: 54%; height: 4px; background: #9c6f4c; }
+.cab-ico { position: relative; z-index: 1; font-size: min(7vw, 10vh, 62px); margin-top: -12%; }
+.cabinet-btn b { font-size: min(3vw, 4.4vh, 24px); color: var(--ink, #3b3442); background: rgba(255,250,240,.75); padding: 1px 12px; border-radius: 99px; }
+.cab-n { position: absolute; top: -8px; right: -10px; min-width: 30px; padding: 2px 8px; border-radius: 99px; background: #f2cd66; color: #3b3442; font-weight: 800; font-size: 16px; box-shadow: 0 3px 0 rgba(0,0,0,.15); }
+.cabinet-btn.has-new .cab-n { background: #e58f8f; color: #fff; animation: cabPing 1.6s ease-in-out infinite; }
+.cabinet-btn.has-new .cab-ico { animation: cabWiggle 2.4s ease-in-out infinite; }
+.cabinet-btn:active .cab-box { transform: translateY(4px); box-shadow: inset 0 0 0 5px #c79b74, 0 2px 0 #5f412d; }
+@keyframes cabPing { 50% { transform: scale(1.15); } }
+@keyframes cabWiggle { 0%, 70%, 100% { transform: rotate(0); } 76% { transform: rotate(-10deg); } 84% { transform: rotate(9deg); } 92% { transform: rotate(-5deg); } }
+
+/* the cabinet page */
+.trophies { position: fixed; inset: 0; display: flex; flex-direction: column; background: linear-gradient(180deg, #e4dccd, #efe6d6);
+  padding: calc(var(--safe-top) + 8px) max(12px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); }
+.tr-h { margin: 0 auto; font-size: min(5vw, 7vh, 36px); color: #3b3442; }
+.tr-count { min-width: 44px; height: 44px; display: grid; place-items: center; border-radius: 99px; background: #f2cd66; font-weight: 800; font-size: 22px; color: #3b3442; box-shadow: 0 4px 0 rgba(0,0,0,.12); }
+.tr-cabinet { flex: 1; min-height: 0; margin: 10px auto 0; width: min(100%, 900px); padding: 14px; border-radius: 26px 26px 12px 12px;
+  background: linear-gradient(180deg, #b98a62, #9c6f4c); border: 5px solid #6e4c35; box-shadow: inset 0 0 0 6px #c79b74, 0 10px 0 #5f412d; display: flex; }
+.tr-glass { flex: 1; overflow-y: auto; border-radius: 14px; padding: 6px 10px 0; background: linear-gradient(160deg, #e6eef0, #d3e1e5 60%, #dfe9ec); box-shadow: inset 0 4px 14px rgba(40,50,70,.18); position: relative; }
+.tr-glass::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.35) 38%, transparent 46%); }
+.tr-shelf { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; gap: 8px; min-height: min(26vh, 200px); padding: 8px 6px 0;
+  border-bottom: 12px solid #a7795a; box-shadow: 0 6px 0 -1px #7f5a40; margin-bottom: 16px; }
+.tr-item { position: relative; display: grid; justify-items: center; height: min(22vh, 170px); padding: 0; animation: trIn .55s var(--spring) backwards; animation-delay: calc(var(--i) * 70ms + .15s); }
+.tr-item .trophy { height: 100%; width: 100%; min-height: 0; filter: drop-shadow(0 4px 0 rgba(60,45,35,.22)); transition: transform .2s var(--spring); }
+.tr-item:active .trophy { transform: scale(.92) rotate(-4deg); }
+.tr-item.new .trophy { animation: trGlow 2s ease-in-out infinite; }
+.tr-item.soon { opacity: .8; grid-template-rows: minmax(0, 1fr) 14px; gap: 4px; }
+.tr-bar { position: relative; align-self: center; width: 64%; height: 10px; border-radius: 99px; background: rgba(60,50,40,.15); overflow: hidden; }
+.tr-bar i { display: block; height: 100%; border-radius: inherit; background: #86cbbf; }
+.tr-empty { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; font-size: min(4vw, 5.5vh, 28px); font-weight: 800; color: #6b6257; margin: 0; padding: 0 16px; }
+.tr-coo.coo-stage { position: absolute; left: max(6px, env(safe-area-inset-left)); bottom: 0; pointer-events: none; }
+.tr-show { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; align-content: center; gap: 10px; background: rgba(40,36,46,.55); animation: fadeIn .25s ease; }
+.tr-big { width: min(60vw, 52vh, 360px); }
+.tr-big .trophy { width: 100%; height: auto; filter: drop-shadow(0 10px 0 rgba(0,0,0,.2)); }
+.tr-big.arrive { animation: trArrive 1.1s var(--spring); }
+.tr-big.wobble { animation: trWobble .9s ease; }
+.tr-title { font-size: min(6vw, 7vh, 44px); color: #fff8ea; text-shadow: 0 3px 0 rgba(0,0,0,.25); text-align: center; padding: 0 16px; }
+.tr-confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+.tr-confetti i { position: absolute; top: -20px; left: calc(var(--i) * 5.5% + 2%); width: 12px; height: 18px; border-radius: 3px;
+  background: hsl(calc(var(--i) * 47), 55%, 72%); animation: trFall 2.4s ease-in calc(var(--i) * 60ms) forwards; }
+@keyframes trIn { from { opacity: 0; transform: translateY(30px) scale(.6); } }
+@keyframes trGlow { 50% { transform: translateY(-6px) rotate(3deg); filter: drop-shadow(0 4px 0 rgba(60,45,35,.22)) drop-shadow(0 0 14px rgba(255,236,170,.95)); } }
+@keyframes trArrive { 0% { transform: scale(.1) rotate(-200deg); opacity: 0; } 60% { transform: scale(1.12) rotate(8deg); opacity: 1; } 80% { transform: scale(.96) rotate(-3deg); } }
+@keyframes trWobble { 25% { transform: rotate(-8deg) scale(1.05); } 50% { transform: rotate(6deg); } 75% { transform: rotate(-3deg); } }
+@keyframes trFall { to { transform: translateY(110vh) rotate(540deg); } }
+@media (orientation: portrait) {
+  .cab-box { width: min(22vw, 13vh, 110px); }
+  .cab-ico { font-size: min(12vw, 7vh, 56px); }
+  .cabinet-btn b { font-size: 18px; }
+}

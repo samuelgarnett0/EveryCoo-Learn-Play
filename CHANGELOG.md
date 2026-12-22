@@ -1,6 +1,8 @@
 # Changelog
 
 ## 0.1.0 (not released yet)
+- Trophy cabinet on the home screen: chore badges from EveryCoo as cartoon medals, cups and rosettes on
+  wooden shelves; new ones arrive with a cheer, and the next few to win show as dotted shadows
 - Colouring: the background can be coloured too, and a finished picture gets a ▶ that brings it to life
 - Dress up: make your own picture ("Me") and dress Coo (colours, hats, glasses, neckwear, shoes, a friend)
 - Coins for learning and reading, to spend on Dress up and extra levels; grown-ups can give coins, and EveryCoo

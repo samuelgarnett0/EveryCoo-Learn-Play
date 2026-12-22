@@ -188,6 +188,29 @@ them added. A reward for a child Learn & Play doesn't have yet waits until that 
 EveryCoo. A query of `/coins` lists the latest rewards with `applied_at` (null until added), so EveryCoo can
 show "waiting" or "added".
 
+## EveryCoo → Learn & Play: chore badges (the trophy cabinet)
+
+EveryCoo's chore badges show in Learn & Play's trophy cabinet, redrawn as cartoon trophies for children.
+Learn & Play **reads** them from EveryCoo's family provider, with the same permission and signature rule as
+`/children`. It reads on launch and when it comes back to the front:
+
+`content://<everycoo package>.family/badges` (query only). There is one row per badge per child, earned or not:
+
+| column | type | meaning |
+|---|---|---|
+| `child_id` | text | EveryCoo's child id (the `id` from `/children`) |
+| `badge_id` | text | stable id, e.g. `total-10`, `perfect-7`, `chore-<choreId>-30`, `weekends-4`, `coins-100` |
+| `group`, `title`, `emoji`, `desc` | text | as in EveryCoo's `badgesFor()` |
+| `tier` | text | `bronze` `silver` `gold` `rose` `teal` `violet` `sky` (sets the trophy's colour) |
+| `shape` | text | `circle` → a medal, `hex` → a cup, `oct` → a rosette |
+| `earned` | text | `YYYY-MM-DD`, or null if not won yet |
+| `progress` | real | 0 to 1 |
+| `have`, `need` | int | progress counts |
+
+Learn & Play shows every badge that has been won, plus the 3 closest to being won as dotted shadows with a
+progress bar. A badge won since the cabinet was last opened gets a cheer. A missing path (an older EveryCoo)
+just leaves the cabinet empty. Learn & Play checks and trims every value, and never writes anything back.
+
 ## Later
 
 A child playing on a different tablet (not the parent's phone) is not covered yet. It's an open question for the user.
