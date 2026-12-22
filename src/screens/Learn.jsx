@@ -60,7 +60,7 @@ const GAMES = [
   { id: 'find', icon: '🔎', label: 'Find it', from: 15, desc: '"Where\'s the dog?" – tap the right picture' },
   { id: 'sounds', icon: '🔊', label: 'Who says that?', from: 15, desc: 'Hear a sound, find the animal or vehicle' },
   { id: 'feel', icon: '😊', label: 'Feelings', from: 18, desc: 'Name how faces are feeling' },
-  { id: 'count', icon: '🔢', label: 'Counting', from: 18, desc: 'Wake everyone in the sky and count them, all the way to ten' },
+  { id: 'count', icon: '🔢', label: 'Counting', from: 24, desc: 'Tap and count along, up to 5, then 10' },
   { id: 'pairs', icon: '🃏', label: 'Matching pairs', from: 24, desc: 'Turn over two cards to find a pair' },
   { id: 'colours', icon: '🎨', label: 'Colours & shapes', from: 24, desc: 'Find the colour or the shape' },
   { id: 'opposites', icon: '↔️', label: 'Opposites', from: 30, desc: 'Big and small, hot and cold' },

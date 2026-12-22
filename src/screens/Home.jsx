@@ -17,9 +17,6 @@ import { Art } from '../lib/art.jsx';
 import { musicOnHome } from '../lib/music.js';
 import { useUpdate, hasUpdate } from '../lib/updater.js';
 import { cabinetOf, newTrophies } from './Trophies.jsx';
-import { STORIES } from '../lib/stories.js';
-import { openStory } from './Stories.jsx';
-export const COUNT_BOOK = 'count-stars-play';
 
 export const CATEGORIES = [
   { id: 'learn', label: 'Learn', icon: '🔤', mini: ['🐶', '🔢', '🍎'], tone: 't0', hello: "Let's learn!",
@@ -112,8 +109,6 @@ export function Home({ go, greet = 0 }) {
     sparkle(ev);
     if (x.id === 'stories') { setTimeout(() => go('stories'), 180); return; }
     if (x.id === 'photos' && !photosOf(getState()).length) { parentGate(() => go('grownups'), 'Grown-ups add photo cards'); return; }
-    // Counting is the painted counting book (wake everyone up and count to ten), opened straight away
-    if (x.id === 'count') { const book = STORIES.find((b) => b.id === COUNT_BOOK); if (book) { setTimeout(() => openStory(book), 180); return; } }
     setTimeout(() => openLearnGame(x.id), 180);
   };
   const c = CATEGORIES.find((x) => x.id === cat);

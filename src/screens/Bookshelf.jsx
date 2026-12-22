@@ -139,7 +139,7 @@ export function Bookshelf({ go }) {
   const mine = (s.storybooks || []).map(bookAsStory);
   const picks = storiesFor(months);
   const rest = STORIES.filter((x) => !picks.includes(x));
-  const coo = [...mine, ...picks, ...rest].filter((b) => b.id !== 'count-stars-play');   // that one is the Counting game
+  const coo = [...mine, ...picks, ...rest];
   const real = realOf(s);
   useEffect(() => { const t = setTimeout(() => say(real.length ? 'Pick a book!' : 'Pick a book to read together!'), 500); return () => clearTimeout(t); }, []);
   if (grown) {

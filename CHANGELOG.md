@@ -1,7 +1,6 @@
 # Changelog
 
 ## 0.1.0 (not released yet)
-- Counting is now the painted counting book from EveryCoo (wake everyone in the sky and count to ten); it's off the bookshelf
 - Two hands on the screen: a child can hold the tablet with one hand (a thumb or palm resting on the screen)
   and play with the other. Taps by any finger count, a resting hand never presses anything, and in drawing and
   dragging games the moving finger keeps going while the resting one is ignored. Pinch-zoom is off everywhere
