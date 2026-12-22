@@ -1,6 +1,9 @@
 # Changelog
 
 ## 0.1.0 (not released yet)
+- Counting redrawn: sticker friends drop into the meadow and bob about; each one counted jumps for joy and gets
+  its number, and the matching number in the row along the top wakes up. They're the counting book's painted
+  numbers, made daytime (no night glow or sparkles). At the end everyone jumps and the total pops up big
 - Two hands on the screen: a child can hold the tablet with one hand (a thumb or palm resting on the screen)
   and play with the other. Taps by any finger count, a resting hand never presses anything, and in drawing and
   dragging games the moving finger keeps going while the resting one is ignored. Pinch-zoom is off everywhere

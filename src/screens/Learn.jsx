@@ -22,6 +22,7 @@ import { Robot, LEVELS as ROBOT_LEVELS } from './learn/Robot.jsx';
 import { SillyWords, CooHelp, PROBLEMS } from './learn/Words.jsx';
 import { Sledge } from './learn/Sledge.jsx';
 import { Rhymes } from './learn/Rhymes.jsx';
+import { Counting } from './learn/Counting.jsx';
 import { StickerBook, PAGES as STICKER_PAGES } from './learn/StickerBook.jsx';
 import { Seek, LEVELS as SEEK_LEVELS } from './learn/Seek.jsx';
 import { createPortal } from 'preact/compat';
@@ -159,32 +160,6 @@ function Pick({ cards, choices, prompt, praise, hideWords }) {
 }
 
 /** Tap each thing to count it out loud. */
-function Counting({ max }) {
-  const [round, setRound] = useState(0);
-  const { n, thing } = useMemo(() => ({ n: 1 + Math.floor(Math.random() * max), thing: COUNT_THINGS[Math.floor(Math.random() * COUNT_THINGS.length)] }), [round, max]);
-  const [done, setDone] = useState([]);
-  const asked = useRef(0);
-  useEffect(() => { setDone([]); asked.current = Date.now(); say(`Let's count the ${thing[1]}!`); }, [round]);
-  const tap = (i) => {
-    if (done.includes(i)) return;
-    const k = done.length + 1; haptic('light');
-    setDone([...done, i]);
-    if (k === n) { logAnswer(`count ${n} ${thing[1]}`, true, Date.now() - asked.current); haptic('success'); say(`${NUM[k]}! ${NUM[k]} ${k === 1 ? thing[1].replace(/ies$/, 'y').replace(/s$/, '') : thing[1]}!`); setTimeout(() => setRound((r) => r + 1), 2200); } else say(NUM[k]);
-  };
-  return (
-    <div class="fc-wrap">
-      <div class="fc-ask">Count the {thing[1]}</div>
-      <div class="count-field" style={{ "--n": n }} key={round}>
-        {Array.from({ length: n }, (_, i) => (
-          <button type="button" key={i} class={`count-item ${done.includes(i) ? 'on' : ''}`} {...kidTap(() => tap(i))}>
-            <span class="fc-pic">{thing[0]}</span>{done.includes(i) && <b class="count-n">{done.indexOf(i) + 1}</b>}
-          </button>
-        ))}
-      </div>
-      <p class="center count-total">{done.length === n ? `${n}! 🎉` : `${done.length}`}</p>
-    </div>
-  );
-}
 
 /** Turn over two cards; a pair stays face up. */
 function Pairs({ count }) {
