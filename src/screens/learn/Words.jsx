@@ -100,7 +100,7 @@ export function CooHelp({ problemId, onNext }) {
       <div class={`sw-stage ch-stage ${prob.dark ? 'dark' : ''} ${prob.river ? 'river' : ''} ${solved ? `solved ${prob.done}` : ''}`}>
         <div class="ch-ask">{prob.ask}</div>
         {prob.rain && !solved && <div class="ch-rain" aria-hidden="true" />}
-        {prob.scene.map(([e, x, y, s], i) => <span key={i} class={`ch-prop p${i}`} style={{ left: `${x}%`, top: `${y}%`, fontSize: `${s}em` }}><Art name={(solved && SOLVED_ART[`${prob.id}-${i}`]) || `help-${prob.id}-${i}`} emoji={e} class="ch-art" /></span>)}
+        {prob.scene.map(([e, x, y, s], i) => <span key={i} class={`ch-prop p${i} live-${prob.id}-${i}`} style={{ left: `${x}%`, top: `${y}%`, fontSize: `${s}em` }}><Art name={(solved && SOLVED_ART[`${prob.id}-${i}`]) || `help-${prob.id}-${i}`} emoji={e} class="ch-art" /></span>)}
         <img class="ch-coo" src={`mascot/frames/${solved ? 's1-hooray' : made && !made.ok ? 's1-thinking' : 's1-idle'}.webp`} alt="Coo" />
         {made && <Actor key={made.key} thing={made.thing} words={made.words} class={`pop ch-made ${made.ok ? 'ok' : 'nope'}`} />}
         {solved && <div class="ch-yay">🎉</div>}

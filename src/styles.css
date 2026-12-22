@@ -1410,3 +1410,70 @@ span.cn-art { display: grid; place-items: center; width: 100%; height: 100%; fon
 @keyframes cnTotal { 0% { scale: 0; rotate: -20deg; } 25% { scale: 1.1; rotate: 4deg; } 35% { scale: 1; rotate: 0deg; } 85% { opacity: 1; scale: 1; } 100% { opacity: 0; scale: 1.3; } }
 @media (orientation: portrait) { .cn-field { margin-left: 0; margin-bottom: 22cqh; } }
 @media (prefers-reduced-motion: reduce) { .cn-wrap *, .cn-num { animation: none !important; } }
+
+/* ---------- life in the card games (Look and say, Find it, Who says that?, Feelings, Colours, Opposites, What comes next?, Letters, Pairs) ---------- */
+/* every picture breathes and bobs a little, each in its own time */
+.fc-pic img.ei { animation: lifeBob 2.6s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -.7s); transform-origin: 50% 85%; filter: drop-shadow(0 6px 5px rgba(40,50,70,.18)); }
+@keyframes lifeBob { 0%, 100% { translate: 0 0; scale: 1 1; } 50% { translate: 0 -4%; scale: 1.02 .98; } }
+/* cards are dealt in one after another with a spring */
+.learn-full .fc-choice { animation: lifeDeal .55s cubic-bezier(.3,1.5,.5,1) backwards; animation-delay: calc(var(--i, 0) * 90ms + .1s); }
+@keyframes lifeDeal { from { opacity: 0; translate: 0 50px; scale: .6; rotate: calc((var(--i, 0) - 1.5) * 6deg); } }
+.learn-full .fc-choice:active { scale: .94; transition: scale .1s; }
+/* the right one: the picture jumps for joy, sparkles burst, the others step back */
+.learn-full .fc-choice.right { animation: lifeRight .7s cubic-bezier(.3,1.5,.5,1); z-index: 2; position: relative; }
+.learn-full .fc-choice.right .fc-pic img.ei { animation: lifeJump .7s cubic-bezier(.3,1.4,.5,1), lifeHappy 1.2s ease-in-out .7s infinite; }
+.learn-full .fc-choice.bye { opacity: .35; scale: .9; transition: opacity .4s, scale .4s; }
+@keyframes lifeRight { 40% { scale: 1.1; } }
+@keyframes lifeJump { 0% { translate: 0 0; scale: 1.15 .85; } 40% { translate: 0 -22%; scale: .9 1.12; rotate: -6deg; } 75% { translate: 0 0; scale: 1.06 .94; } 100% { scale: 1; } }
+@keyframes lifeHappy { 50% { rotate: 6deg; } }
+.fc-burst { position: absolute; left: 50%; top: 45%; width: 0; height: 0; pointer-events: none; }
+.fc-burst i { position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; background: #f2cd66; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  animation: lifeBurst .75s ease-out forwards; }
+.fc-burst i:nth-child(even) { background: #e58f8f; width: 13px; height: 13px; }
+@keyframes lifeBurst { from { transform: rotate(var(--a)) translateX(10px) scale(.3); opacity: 1; } to { transform: rotate(var(--a)) translateX(clamp(60px, 18cqmin, 140px)) scale(1.1) rotate(90deg); opacity: 0; } }
+/* the wrong one: a shake, and the picture shakes its head */
+.learn-full .fc-choice.wrong { animation: lifeShake .45s ease; }
+.learn-full .fc-choice.wrong .fc-pic img.ei { animation: lifeNo .5s ease; }
+@keyframes lifeShake { 20% { translate: -8px 0; } 40% { translate: 7px 0; } 60% { translate: -5px 0; } 80% { translate: 3px 0; } }
+@keyframes lifeNo { 25% { rotate: -10deg; } 50% { rotate: 9deg; } 75% { rotate: -5deg; } }
+/* Look and say: the card slides in from the way you went, and jumps when tapped */
+.learn-full .fc-card.from-r { animation: lifeFromR .45s cubic-bezier(.3,1.3,.5,1); }
+.learn-full .fc-card.from-l { animation: lifeFromL .45s cubic-bezier(.3,1.3,.5,1); }
+.learn-full .fc-card.tapped .fc-pic img.ei { animation: lifeJump .7s cubic-bezier(.3,1.4,.5,1), lifeBob 2.6s ease-in-out .7s infinite; }
+@keyframes lifeFromR { from { translate: 60% 0; rotate: 8deg; opacity: 0; } }
+@keyframes lifeFromL { from { translate: -60% 0; rotate: -8deg; opacity: 0; } }
+/* Pairs: cards deal in, flip over, and a pair jumps together */
+.learn-full .pair-card { animation: lifeDeal .5s cubic-bezier(.3,1.5,.5,1) backwards; animation-delay: calc(var(--i, 0) * 50ms); }
+.learn-full .pair-card.open { transform: none; animation: lifeFlip .35s ease-out; }
+.learn-full .pair-card.got .fc-pic img.ei { animation: lifeJump .7s cubic-bezier(.3,1.4,.5,1), lifeBob 2.6s ease-in-out .7s infinite; }
+@keyframes lifeFlip { 0% { transform: rotateY(90deg); } 100% { transform: rotateY(0deg); } }
+.pair-back { display: grid; place-items: center; width: 100%; height: 100%; opacity: 1; }
+img.pair-back-art { width: 82%; height: 82%; object-fit: contain; }
+.learn-full .pair-card .fc-pic img.ei { width: 24cqmin; height: 24cqmin; }
+@media (prefers-reduced-motion: reduce) { .fc-pic img.ei, .learn-full .fc-choice, .learn-full .pair-card, .learn-full .fc-card, .fc-burst { animation: none !important; } }
+
+/* ---------- life in Coo needs help and Find Coo ---------- */
+img.ch-art { animation: lifeBob 3s ease-in-out infinite; }
+.live-kite-0 img.ch-art { animation: lifeSway 3.4s ease-in-out infinite; transform-origin: 50% 100%; }
+.live-kite-1 img.ch-art { animation: lifeFlutter 1.6s ease-in-out infinite; }
+.live-fire-0 img.ch-art { animation: lifeFlicker .5s ease-in-out infinite alternate; transform-origin: 50% 95%; }
+.live-rain-0 img.ch-art, .live-rain-1 img.ch-art { animation: lifeDrift 5s ease-in-out infinite; }
+.live-rain-1 img.ch-art { animation-delay: -2.5s; }
+.live-hot-0 img.ch-art { animation: lifeSpin 14s linear infinite; }
+.live-hot-1 img.ch-art { animation: lifeDroop 2.2s ease-in-out infinite; transform-origin: 50% 95%; }
+.live-duck-0 img.ch-art { animation: lifePeck 2s ease-in-out infinite; transform-origin: 50% 90%; }
+.live-rock-0 img.ch-art { animation: lifeRock 4s ease-in-out infinite; transform-origin: 50% 95%; }
+.live-dark-0 img.ch-art { animation: lifeBob 4s ease-in-out infinite; }
+@keyframes lifeSway { 50% { rotate: 3deg; } }
+@keyframes lifeFlutter { 0%, 100% { rotate: -6deg; translate: 0 0; } 50% { rotate: 8deg; translate: 4% -6%; } }
+@keyframes lifeFlicker { from { scale: 1 1; } to { scale: 1.05 .94; filter: brightness(1.08); } }
+@keyframes lifeDrift { 50% { translate: 8% 0; } }
+@keyframes lifeSpin { to { rotate: 360deg; } }
+@keyframes lifeDroop { 50% { scale: 1.03 .96; rotate: -3deg; } }
+@keyframes lifePeck { 0%, 60%, 100% { rotate: 0deg; } 70% { rotate: 14deg; } 80% { rotate: 2deg; } 90% { rotate: 12deg; } }
+@keyframes lifeRock { 0%, 80%, 100% { rotate: 0deg; } 85% { rotate: -3deg; } 90% { rotate: 3deg; } }
+/* Find Coo: a third of the crowd fidgets now and then (Coo himself doesn't give himself away) */
+.sk-live img.sk-art { animation: lifeFidget 5s ease-in-out infinite; animation-delay: var(--d); }
+@keyframes lifeFidget { 0%, 82%, 100% { translate: 0 0; rotate: 0deg; } 87% { translate: 0 -10%; rotate: -5deg; } 92% { translate: 0 0; rotate: 4deg; } }
+.sk-it.got img.sk-art { animation: lifeJump .7s cubic-bezier(.3,1.4,.5,1); }
+@media (prefers-reduced-motion: reduce) { img.ch-art, .sk-live img.sk-art { animation: none !important; } }

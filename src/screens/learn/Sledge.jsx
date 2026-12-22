@@ -120,9 +120,12 @@ export function Sledge() {
     const rp = L ? L.rider.position : { x: START[0], y: START[1] }, rv = L ? L.rider.velocity : { x: 1, y: 0 };
     x.save(); x.translate(rp.x, rp.y); x.rotate(Math.atan2(rv.y, Math.abs(rv.x) || 0.01) * Math.sign(rv.x || 1)); if (rv.x < 0) x.scale(-1, 1);
     const speed = Math.hypot(rv.x, rv.y);
-    // the sledge first, then Coo sitting in it (so he's in front, not behind it)
+    // snow sprays up behind the sledge when it's going fast
+    if (L && speed > 5) { x.globalAlpha = Math.min(0.9, (speed - 5) / 8); pic('snow spray', '', -70 - Math.random() * 6, -2, 60 + speed * 2); x.globalAlpha = 1; }
+    // the sledge first, then Coo sitting in it (so he's in front, not behind it), bouncing along
+    const bump = L ? Math.sin(performance.now() / 70) * Math.min(4, speed / 3) : Math.sin(performance.now() / 500) * 1.5;
     pic('sledge-sledge', '🛷', 0, 4, 118, '54px sans-serif');
-    pic('sledge-coo-' + (speed > 9 ? 'wheee' : 'sit'), '🐦', -6, -40, 96, '36px sans-serif'); x.restore();
+    pic('sledge-coo-' + (speed > 9 ? 'wheee' : 'sit'), '🐦', -6, -40 + bump, 96, '36px sans-serif'); x.restore();
   };
   useEffect(() => { draw(); });
   useEffect(() => { const ro = new ResizeObserver(() => draw()); ro.observe(cv.current); return () => ro.disconnect(); }, []);

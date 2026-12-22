@@ -103,12 +103,13 @@ function LookSay({ cards }) {
   const order = useMemo(() => shuffle(cards), [cards]);
   const [i, setI] = useState(0);
   const [pop, setPop] = useState(0);
+  const [dir, setDir] = useState(1);
   if (!order.length) return null;
   const c = order[i % order.length];
-  const go = (d) => { haptic('light'); setI((n) => (n + d + order.length) % order.length); };
+  const go = (d) => { haptic('light'); setDir(d); setPop(0); setI((n) => (n + d + order.length) % order.length); };
   return (
     <div class="fc-wrap fc-look">
-      <button type="button" class="fc-card" key={`${i}-${pop}`} {...kidTap(() => { haptic('light'); setPop((n) => n + 1); sayCard(c); })} aria-label={`${c[1]}, tap to hear it`}>
+      <button type="button" class={`fc-card ${pop ? 'tapped' : dir > 0 ? 'from-r' : 'from-l'}`} key={`${i}-${pop}`} {...kidTap(() => { haptic('light'); setPop((n) => n + 1); sayCard(c); })} aria-label={`${c[1]}, tap to hear it`}>
         <Pic p={c[0]} w={c.letter ? c.word : c[1]} big />
         <span class="fc-word">{c[1]}</span>
         {c[2] && <span class="fc-sound">{c[2]}</span>}
@@ -147,9 +148,10 @@ function Pick({ cards, choices, prompt, praise, hideWords }) {
     <div class="fc-wrap">
       <button type="button" class="fc-ask" {...kidTap(() => { haptic('light'); ask(); })}>🔊 {q.show}</button>
       <div class={`fc-grid n${set.length}`} key={round}>
-        {set.map((c) => (
-          <button type="button" key={c[1]} class={`fc-choice ${right && c === target ? 'right' : ''} ${wrong === c[1] ? 'wrong' : ''}`} {...kidTap(() => pick(c))} aria-label={c[1]}>
+        {set.map((c, i) => (
+          <button type="button" key={c[1]} style={{ '--i': i }} class={`fc-choice ${right && c === target ? 'right' : right ? 'bye' : ''} ${wrong === c[1] ? 'wrong' : ''}`} {...kidTap(() => pick(c))} aria-label={c[1]}>
             <Pic p={c[0]} w={c[1]} />
+            {right && c === target && <span class="fc-burst" aria-hidden="true">{[0, 1, 2, 3, 4, 5, 6, 7].map((k) => <i key={k} style={{ '--a': `${k * 45}deg` }} />)}</span>}
             {(!hideWords && ((right && c === target) || wrong === c[1])) ? <span class="fc-word">{c[1]}</span> : null}
           </button>
         ))}
@@ -187,9 +189,9 @@ function Pairs({ count }) {
   return (
     <div class="fc-wrap">
       <div class={`pairs-grid c${count}`} key={round}>
-        {deck.map((x) => {
+        {deck.map((x, k) => {
           const open = up.includes(x.i) || got.includes(x.c[1]);
-          return <button type="button" key={x.i} class={`pair-card ${open ? 'open' : ''} ${got.includes(x.c[1]) ? 'got' : ''}`} {...kidTap(() => flip(x))}>{open ? <span class="fc-pic">{x.c[0]}</span> : <span class="pair-back">?</span>}</button>;
+          return <button type="button" key={x.i} style={{ '--i': k }} class={`pair-card ${open ? 'open' : ''} ${got.includes(x.c[1]) ? 'got' : ''}`} {...kidTap(() => flip(x))}>{open ? <Pic p={x.c[0]} w={x.c[1]} /> : <span class="pair-back"><Art name="card back" emoji="?" class="pair-back-art" /></span>}</button>;
         })}
       </div>
       <p class="muted small center">{got.length} of {count} pairs</p>
@@ -219,10 +221,10 @@ function Order() {
     <div class="fc-wrap">
       <div class="fc-ask">{routine.label}: what comes {done.length ? 'next' : 'first'}?</div>
       <div class="fc-grid n4" key={r}>
-        {cards.map((c) => (
-          <button type="button" key={c[1]} class={`fc-choice ${done.includes(c[1]) ? 'right' : ''} ${wrong === c[1] ? 'wrong' : ''}`} {...kidTap(() => tap(c))}>
+        {cards.map((c, i) => (
+          <button type="button" key={c[1]} style={{ '--i': i }} class={`fc-choice ${done.includes(c[1]) ? 'right' : ''} ${wrong === c[1] ? 'wrong' : ''}`} {...kidTap(() => tap(c))}>
             {done.includes(c[1]) && <b class="order-n">{done.indexOf(c[1]) + 1}</b>}
-            <span class="fc-pic">{c[0]}</span><span class="fc-word small-word">{c[1]}</span>
+            <Pic p={c[0]} w={c[1]} /><span class="fc-word small-word">{c[1]}</span>
           </button>
         ))}
       </div>

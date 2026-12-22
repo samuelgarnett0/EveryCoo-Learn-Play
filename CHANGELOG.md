@@ -1,6 +1,13 @@
 # Changelog
 
 ## 0.1.0 (not released yet)
+- Everything moves in the card games: pictures breathe and bob, cards are dealt in with a spring, the right one
+  jumps for joy with a burst of stars while the others step back, a wrong one shakes its head; Look and say
+  slides in from the way you went; Pairs cards flip, show the drawn card back and the pictures, and a pair
+  jumps together; What comes next? and Pairs now use the drawn pictures instead of emoji
+- Coo needs help's scenes are alive (the tree sways, the kite flutters, the bonfire flickers, clouds drift,
+  the sun turns, the lolly droops, the duck pecks); in Find Coo some of the crowd fidgets now and then; the
+  sledge sprays snow when it's going fast and Coo bounces along
 - Counting redrawn: sticker friends drop into the meadow and bob about; each one counted jumps for joy and gets
   its number, and the matching number in the row along the top wakes up. They're the counting book's painted
   numbers, made daytime (no night glow or sparkles). At the end everyone jumps and the total pops up big
