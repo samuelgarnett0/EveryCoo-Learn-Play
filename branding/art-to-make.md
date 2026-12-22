@@ -206,6 +206,42 @@ Part 3, Skates and friends: ONE ice skate; then little friends who sit by his fe
 Begin with Part 1 now.
 ```
 
+## Brief D2: worn pieces, redone (1 sheet)
+
+D Part 1 is in except the helmet. From Part 2, the bow tie, beads and lei are in. The medal, goggles and
+all the shoes came out as free-standing objects: the medal's ribbon loop and the goggles' back strap show,
+and the shoes are side-on. Redo them drawn "as worn": anything that would be hidden behind Coo is left out.
+Attach `branding/coo-standing-hires.png`.
+
+```
+The attached picture is Coo, the mascot of a toddler learning app: a round bird with a cream face and tummy, blue-grey wings, orange beak, orange legs and feet, and a red scarf. I need 8 things for him to WEAR, drawn without Coo, so the app can lay each one on top of him and it looks like he is really wearing it.
+
+THE MOST IMPORTANT RULE: draw each item exactly as you would see it ON Coo in the attached picture, standing facing us, and then lift away Coo. Any part that would be hidden behind his head, neck, body or leg is NOT drawn at all. The item is cut off cleanly where it disappears behind him. It must NOT look like a whole object lying on a table.
+- No straps, loops or ribbons going round the back. No inside of a hat, helmet or shoe showing. No far side of a shoe showing.
+- Where the item meets his body, the edge follows his body's curve, so it hugs him.
+
+ITEMS (one per cell, left to right, top row first)
+1. Gold medal: the ribbon is just two straight red strips that come DOWN from the top of the cell (where they go behind his neck) and meet in a V at the medal. NO closed loop, no ribbon at the top. Sized to hang on his chest below his scarf.
+2. Swimming goggles, seen straight on, sized for his eyes in the picture. The strap shows only as two short stubs at the far left and right edges of the lenses, cut off where it goes round the side of his head. No back strap.
+3. Round cycling helmet, seen straight on, sitting on his head. Its bottom edge is a smooth curve that hugs the top of his head. No inside rim showing, no straps.
+4. Trainer for his RIGHT foot (on our right in the picture), drawn at exactly the size, angle and direction of that foot: seen from the front and a little above, toe pointing down and out to the right like his toes. The top is a round opening his orange leg goes down into; the back of the shoe and the heel are hidden behind his leg, so you do not see them.
+5. Welly boot for the same right foot, same view, same size and angle. The leg opening is round and wraps his leg.
+6. Walking boot with laces, same view, same size and angle.
+7. Ballet slipper, same view, same size and angle. Its ribbon goes UP his leg as two short crossed strips that stop at the top of the cell.
+8. Ice skate, same view, same size and angle, with its blade underneath.
+9. Leave this cell empty.
+
+STYLE AND SIZE
+- Match the attached picture of Coo exactly: the same dark brown outline thickness, flat colours with one soft shade, the same cartoon style and soft muted colours, so the items belong on him.
+- Draw every item at the size it would be ON Coo in the attached picture.
+- Each item is a DIE-CUT STICKER with a thin, clean WHITE border. No shadows, no ground.
+
+SHEET LAYOUT
+- One square image, 1:1. An even 3 x 3 grid of 9 equal cells. One item per cell, centred, with clear space between cells. Nothing touches.
+- Background: ONE flat, solid mid grey #9E9E9E. No gradient or texture.
+- NO text, labels or watermarks.
+```
+
 ## Brief E: scenes behind the games (12 backgrounds)
 
 Names: `bg-*`. Brief A already has the day and night hills.
