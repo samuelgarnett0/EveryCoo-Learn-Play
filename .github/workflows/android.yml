@@ -50,7 +50,7 @@ jobs:
         run: |
           # no remote scripts, fonts, images or API calls: only the app's own files (mailto: is the one link out)
           # (the PDF library has XML namespace names (w3.org, adobe, xfa) and two placeholder addresses in its code; it never fetches them)
-          if grep -rahoE "https?://[a-zA-Z0-9.-]+" dist --include=*.js --include=*.mjs --include=*.css --include=*.html | sort -u | grep -vE '^https?://(www\.w3\.org|localhost|foo\.bar|example\.com)$'; then
+          if grep -rahoE "https?://[a-zA-Z0-9.-]+" dist --include=*.js --include=*.mjs --include=*.css --include=*.html | sort -u | grep -vE '^https?://(www\.w3\.org|ns\.adobe\.com|www\.xfa\.org|localhost|foo\.bar|example\.com)$'; then
             echo "::error::the web app mentions an online address (above)"; exit 1; fi
           if grep -rqiE 'firebase|google-analytics|googletagmanager|gtag\(|crashlytics|sentry\.io|admob|doubleclick\.net|connect\.facebook|graph\.facebook' dist; then echo "::error::tracking or ads code in the web app"; exit 1; fi
 
