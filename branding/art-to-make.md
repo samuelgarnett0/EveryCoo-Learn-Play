@@ -386,3 +386,23 @@ Begin with Sheet 1 now.
 
 What I do with them: cut each piece off the green, set its joint (shoulder, hip, neck), then animate him in code.
 If a piece comes out at the wrong size, I can scale it to the attached picture, but the style has to match.
+
+**H is in** (h1, h2, h3; h3-alt is Gemini's first go at sheet 3, its knot was cut off).
+
+## Brief H2: Coo's wardrobe for the rig (3 more sheets, same chat as Brief H)
+
+Typed into the same Gemini chat after Brief H, so it keeps his style and size. Each item is drawn as worn, and
+anything that should swing is a separate piece (the medal's disc, the graduation cap's tassel), so the app can
+let it sway from its own joint.
+
+```
+That's great. Now I need his clothes and accessories, drawn the same way, as pieces that go ON the pieces you just drew. Same rules as before: exactly the same style, outline and colours; each item at exactly the right size to fit the pieces from Sheets 1 to 3; straight on, facing us; flat bright green (#00FF00) background; an even 3 x 3 grid, one item per cell with lots of space, nothing touching, empty cells left empty; no white border, no shadows, no text.
+
+THE MOST IMPORTANT RULE FOR CLOTHES: draw each item exactly as it would look WORN by Coo, seen from the front, and then lift Coo away. Anything that would be hidden behind his head, neck, body or leg is not drawn: no straps or ribbons going round the back, no inside of a hat or shoe, no far side of a shoe. Where an item meets him, its edge follows the curve of his head, neck or leg.
+
+Make Sheet 4 now, then Sheet 5 and Sheet 6 each time I type "next".
+
+Sheet 4, hats (each sized to sit on the head from Sheet 1, item 1): (1) a baseball cap, peak forwards, (2) a big hair bow, (3) a daisy to tuck on his head, (4) a top hat, (5) a graduation cap WITHOUT its tassel, (6) the graduation cap's tassel on its own, hanging straight down from its little button, (7) a round cycling helmet that wraps the top and sides of his head, its bottom edge curving round his head, no straps, (8) a golden crown
+Sheet 5, face and neck (sized for his face and neck): (1) round glasses, sized for the eyes from Sheet 2, (2) sunglasses, (3) swimming goggles, the strap only showing as short stubs at the sides, (4) a medal's ribbon only: two red strips coming down from where they go behind his neck, meeting in a V, (5) the gold medal disc on its own, with its little top loop, (6) a necklace of chunky wooden beads hanging round his neck, the two ends going up behind his head, (7) a little bow tie, (8) a garland of flowers round his neck, the two ends going up behind his head
+Sheet 6, shoes (each drawn ON his LEFT leg and foot from Sheet 1, item 6, so it fits exactly over that foot; his leg goes down into it; I will mirror it for the right foot): (1) a trainer, (2) a welly boot, (3) a walking boot with laces, (4) a ballet slipper with its ribbon crossing up the leg, (5) an ice skate with its blade
+```
