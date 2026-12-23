@@ -30,7 +30,7 @@ const BOX_H = 1872, BOX_W = Math.round(BOX_H * 490 / 343), FOOT_X = BOX_W * 0.41
 
 /** Where a piece's picture goes: from its centre (x, y) or from where its joint should be (at). */
 function box(p) {
-  const [nw, nh] = size[p.img] || [100, 100]; const w = p.w, h = w * nh / nw;
+  const [nw, nh] = size[p.img] || [100, 100]; const w = p.w, h = p.h || w * nh / nw;
   let x0, y0;
   if (p.at) { x0 = p.at[0] - p.pivot[0] * w; y0 = p.at[1] - p.pivot[1] * h; } else { x0 = p.x - w / 2; y0 = p.y - h / 2; }
   return { x0, y0, w, h, px: x0 + p.pivot[0] * w, py: y0 + p.pivot[1] * h, cx: x0 + w / 2, cy: y0 + h / 2 };
@@ -55,7 +55,7 @@ export function CooRig({ roam = true, size: cssSize = '200px', range = 0.5, entr
     // every animated value: where it is (v) and where it's going (t), and how fast it gets there (k)
     const P = {}; const def = (n, v, k = 10) => { P[n] = { v, t: v, k }; };
     def('x', 0, 4); def('y', 0, 14); def('sq', 1, 18); def('flip', 1, 12); def('lean', 0, 6);
-    def('tilt', 0, 7); def('nod', 0, 8); def('turn', 0, 6); def('lookX', 0, 9); def('lookY', 0, 9);
+    def('tilt', 0, 7); def('nod', 0, 8); def('turn', 0, 6); def('lookX', 0, 6); def('lookY', 0, 6);
     def('wingL', 0, 9); def('wingR', 0, 9); def('blink', 0, 40); def('beak', 0, 22); def('brow', 0, 8);
     def('legL', 0, 16); def('legR', 0, 16); def('scale', 1, 10); def('fade', 1, 8);
     live.current = { P, springs: { tassel: [0, 0], dangle: [0, 0], knot: [0, 0], tuft: [0, 0], swing: [0, 0] }, run: 0, glanceAt: 0, blinkAt: 0, pointerUntil: 0 };
@@ -81,7 +81,7 @@ export function CooRig({ roam = true, size: cssSize = '200px', range = 0.5, entr
       if (tm > L.blinkAt) { L.blinkAt = tm + 2600 + Math.random() * 3200; P.blink.t = 1; setTimeout(() => { P.blink.t = 0; }, 110); }
       if (tm > L.glanceAt && tm > L.pointerUntil) {
         L.glanceAt = tm + 1800 + Math.random() * 2600;
-        if (!L.busy) { const r = Math.random(); set(r < .45 ? { lookX: 0, lookY: 0 } : { lookX: (Math.random() * 2 - 1) * .8, lookY: (Math.random() * 2 - 1) * .5 }); }
+        if (!L.busy) { const r = Math.random(); set(r < .55 ? { lookX: 0, lookY: 0 } : { lookX: (Math.random() * 2 - 1) * .7, lookY: (Math.random() * 2 - 1) * .35 }); }
       }
       // how fast he's moving: drives the dangly bits
       const ax = (P.x.v - prev.x) / dt - vel.x, ay = (P.y.v - prev.y) / dt - vel.y;
@@ -108,7 +108,7 @@ export function CooRig({ roam = true, size: cssSize = '200px', range = 0.5, entr
       T(G.tail, `rotate(${Math.sin(t * 2.1) * 3 + L.springs.swing[0] * .3} ${J.tail[0]} ${J.tail[1]})`);
       T(G.knot, `rotate(${L.springs.knot[0]} ${J.knot[0]} ${J.knot[1]})`);
       T(G.tuft, `rotate(${L.springs.tuft[0] + Math.sin(t * 2.3) * 2} ${J.tuft[0]} ${J.tuft[1]})`);
-      const lx = P.lookX.v * 24, ly = P.lookY.v * 20; T(G.pupilL, `translate(${lx} ${ly})`); T(G.pupilR, `translate(${lx} ${ly})`);
+      const lx = P.lookX.v * 15, ly = P.lookY.v * 10; T(G.pupilL, `translate(${lx} ${ly})`); T(G.pupilR, `translate(${lx} ${ly})`);
       const b = 1 - P.blink.v * .9;
       for (const [k, at] of [['eyeL', cfg.parts.find((p) => p.id === 'eyeL')], ['eyeR', cfg.parts.find((p) => p.id === 'eyeR')]]) {
         T(G[k], `translate(0 ${at.y}) scale(1 ${b}) translate(0 ${-at.y})`);
@@ -244,7 +244,7 @@ export function CooRig({ roam = true, size: cssSize = '200px', range = 0.5, entr
     const e = byId[side === 'L' ? 'eyeL' : 'eyeR'];
     const m = eyes === 'wink' ? (side === 'R' ? 'happy' : 'open') : eyes;
     if (m === 'happy' || m === 'sleepy') { const f = w[m]; return <Img p={{ img: f.img, w: f.w, x: e.x, y: e.y + f.dy, pivot: [.5, .5] }} />; }
-    return <g ref={reg(`eye${side}`)}><Img p={e} /><g clip-path={`url(#cooEye${side})`}><g ref={reg(`pupil${side}`)}><Img p={byId[`pupil${side}`]} /></g></g></g>;
+    return <g ref={reg(`eye${side}`)}><Img p={e} /><g mask={`url(#cooEye${side})`}><g ref={reg(`pupil${side}`)}><Img p={byId[`pupil${side}`]} /></g></g></g>;
   };
   const dangle = (d, key) => { if (!d) return null; const b = box(d); return <g ref={reg(key)} data-px={b.px} data-py={b.py}><Img p={d} cls="cw" /></g>; };
   const shoe = (side) => {
@@ -254,7 +254,7 @@ export function CooRig({ roam = true, size: cssSize = '200px', range = 0.5, entr
   const wingArt = (side) => (mode.up[side] ? <Img p={{ ...cfg.raised[side], at: cfg.joints[side] }} /> : <Img p={byId[side]} />);
   const o = w.open;
   const tint = wear.colour === 'rainbow' ? 'none' : part('colour', wear.colour)[2] || 'none';
-  const eyeClip = (side) => { const e = box(byId[side === 'L' ? 'eyeL' : 'eyeR']); return <clipPath id={`cooEye${side}`}><ellipse cx={e.cx} cy={e.cy} rx={e.w * .44} ry={e.h * .45} /></clipPath>; };
+  const eyeClip = (side) => { const e = box(byId[side === 'L' ? 'eyeL' : 'eyeR']); return <mask id={`cooEye${side}`} maskUnits="userSpaceOnUse" x={e.x0} y={e.y0} width={e.w} height={e.h}><image href={`${R}eye-mask.webp`} x={e.x0} y={e.y0} width={e.w} height={e.h} /></mask>; };
 
   return (
     <div class={`coo-stage coo-rigged ${cls} ${wear.colour === 'rainbow' ? 'coo-rainbow' : ''}`} style={{ '--coo-tint': tint, '--coo-h': cssSize }}>
@@ -271,13 +271,13 @@ export function CooRig({ roam = true, size: cssSize = '200px', range = 0.5, entr
               {!mode.up.wingL && <g ref={reg('wingL')}>{wingArt('wingL')}</g>}
               {!mode.up.wingR && <g ref={reg('wingR')}>{wingArt('wingR')}</g>}
               <Img p={byId.body} />
-              <Img p={byId.scarfV} /><Img p={byId.scarfBand} />
+              {!neck && <><g ref={reg('knot')}><Img p={byId.knot} /></g><Img p={byId.scarfV} /><Img p={byId.scarfBand} /></>}
               {neck && (neck.swing
                 ? <g ref={reg('swing')} data-px={box(neck).px} data-py={box(neck).py}><Img p={neck} cls="cw" /></g>
                 : <><Img p={neck} cls="cw" />{dangle(neck.dangle, 'dangleNeck')}</>)}
               <g ref={reg('head')}>
-                <g ref={reg('tuft')}><Img p={byId.tuft} /></g>
                 <Img p={byId.head} />
+                <g ref={reg('tuft')}><Img p={byId.tuft} /></g>
                 {cfg.cheeks && cfg.cheeks.at.map(([x, y], i) => <ellipse key={i} cx={x} cy={y} rx={cfg.cheeks.rx} ry={cfg.cheeks.ry} fill="url(#cooCheek)" class="cp" />)}
                 <g ref={reg('feat')}>
                   {eyeArt('L')}{eyeArt('R')}
@@ -287,11 +287,11 @@ export function CooRig({ roam = true, size: cssSize = '200px', range = 0.5, entr
                         <g ref={reg('jaw')}><Img p={{ img: o.bottom, w: o.bottomW, at: o.bottomAt, pivot: [.5, .5] }} /></g>
                         <Img p={{ img: o.top, w: o.w, at: o.topAt, pivot: [.5, .5] }} /></>
                     : <Img p={byId.beak} />}
+                  {cfg.nostrils && cfg.nostrils.at.map(([x, y], i) => <ellipse key={`n${i}`} cx={x} cy={y} rx={cfg.nostrils.rx} ry={cfg.nostrils.ry} fill={cfg.nostrils.color} transform={`rotate(${cfg.nostrils.r[i]} ${x} ${y})`} class="cp" />)}
                   {fw && <Img p={fw} cls="cw" />}
                 </g>
                 {hat && <><Img p={hat} cls="cw" />{dangle(hat.dangle, 'dangleHat')}</>}
               </g>
-              <g ref={reg('knot')}><Img p={byId.knot} /></g>
               {mode.up.wingL && <g ref={reg('wingL')}>{wingArt('wingL')}</g>}
               {mode.up.wingR && <g ref={reg('wingR')}>{wingArt('wingR')}</g>}
             </g>
