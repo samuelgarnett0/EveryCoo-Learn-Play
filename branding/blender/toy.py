@@ -143,7 +143,7 @@ def backdrop(top, bottom, loc=(0, 14, 0), size=(60, 30)):
     nt.links.new(tc.outputs['Generated'], sep.inputs[0]); nt.links.new(sep.outputs['Y'], ramp.inputs[0])
     ramp.color_ramp.elements[0].color = hexc(bottom); ramp.color_ramp.elements[1].color = hexc(top)
     ramp.color_ramp.elements[0].position = 0.1; ramp.color_ramp.elements[1].position = 0.75
-    nt.links.new(ramp.outputs[0], em.inputs['Color']); em.inputs['Strength'].default_value = 1.0
+    nt.links.new(ramp.outputs[0], em.inputs['Color']); em.inputs['Strength'].default_value = 1.75
     nt.links.new(em.outputs[0], out.inputs[0]); o.data.materials.append(m)
     o.visible_shadow = False
     return o
@@ -222,7 +222,7 @@ def tree(loc, s=1.0, col=GRASS2):
 def cloud(loc, s=1.0):
     with Rec() as r:
         for x, z, rr in ((-.6, 0, .45), (0, .2, .65), (.6, 0, .5), (0, -.1, .5)):
-            sphere((x, 0, z), rr, ('#fffaf2', 'clay'), scale=(1, .7, .8))
+            sphere((x, 0, z), rr, ('#ffffff', 'clay'), scale=(1, .7, .8))
     return group(r.objs, loc, (0, 0, 0), s)
 
 def flower(loc, col='#fffaf2', s=1.0):
