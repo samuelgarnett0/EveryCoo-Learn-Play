@@ -346,3 +346,43 @@ PICTURES
 11 A snowman with a hat, scarf and buttons, falling snowflakes
 12 A cat sitting with a ball of wool
 ```
+
+## Brief H: Coo in parts, for a smooth animation rig (3 sheets)
+
+Coo stops being a set of still poses and becomes one drawing in pieces that the app moves: head, body, wings,
+feet, tail, tuft, eyes, beak and bandana, each turning at its own joint. He breathes, blinks, looks at the
+child's finger, waves, hops with squash and stretch and talks, all smoothly, and outfits sit on the right piece.
+**Attach `branding/coo-standing-hires.png` to every sheet.** Names (for me): H1 `coo-part-*`, H2 `coo-face-*`,
+H3 `coo-scarf-*`.
+
+```
+The attached picture is Coo, the mascot of a toddler app. I am going to animate him in an app by moving his body parts separately, like a paper puppet. I need his parts drawn ONE BY ONE, separated, so they can be put back together. This is a multi-part job: the full brief and the parts are below.
+
+HOW WE WORK
+- Make SHEET 1 only now. Each time I type "next", make the next sheet. Never skip, merge or reorder.
+- Start every reply with "Sheet N of 3: <name>". After the image, list the pieces in order.
+- If I type "redo", make the same sheet again and fix whatever went wrong.
+
+THE MOST IMPORTANT RULES
+- Exactly the same drawing as the attached Coo: the same style, the same dark brown outline thickness, the same flat colours with one soft shade, the same proportions. Every piece is drawn at EXACTLY the size it is in the attached picture, so the pieces fit back together.
+- Every piece is drawn WHOLE, including the part you would not normally see because another piece covers it. For example: the body is drawn complete, including the area behind the wings and the top of the body that goes up under the head; a wing is drawn complete, including its top end that tucks in behind the body; a leg is drawn complete up to where it disappears into the body.
+- Where a piece joins another (the neck, the top of a wing, the top of a leg, the base of the tail), end it with a smooth rounded end that has NO outline across it, so it can tuck behind the neighbouring piece without a visible line.
+- Every piece faces us, straight on, in a neutral resting position, exactly as in the attached picture.
+- No white sticker border. Just the drawn piece with its normal outline.
+- No shadows, no ground, no text, no labels.
+
+SHEET LAYOUT
+- One square image, 1:1. An even 3 x 3 grid of 9 equal cells, one piece per cell, centred, with lots of empty space round every piece. Pieces never touch. If a sheet lists fewer than 9 pieces, leave the last cells empty.
+- Order: left to right, top row first, exactly as listed.
+- Background: ONE flat, solid, bright green (#00FF00), like a green screen. No gradient, no texture, no shadows.
+
+SHEETS
+Sheet 1, his body: (1) his head with NO eyes, NO eyebrows and NO beak (a blank face, but keep the pink cheeks and the little feather fluffs at the sides of the head; no tuft on top), (2) his body: the cream tummy and body on its own, with no head, no wings, no legs and no bandana, drawn whole including the top that goes up under the head, (3) his left wing (on our left), hanging down at his side as in the picture, drawn whole, (4) his right wing (on our right), drawn whole, (5) his tail, drawn whole, (6) his left leg and foot (on our left), the leg drawn up to where it goes into the body, (7) his right leg and foot (on our right), (8) the tuft of feathers on top of his head, on its own
+Sheet 2, his face: (1) one open eye: just the white of the eye with its outline, NO pupil, (2) one pupil: the dark round pupil with its white highlight, on its own, (3) one happy closed eye: a curved upside-down U line, like a smile, (4) one sleepy closed eye: a soft downward curved line, (5) one eyebrow, (6) his beak closed, upper and lower beak together, (7) his upper beak only, (8) his lower beak only, slightly open, (9) the inside of his open mouth: a dark rounded shape that shows between the upper and lower beak when he talks or laughs
+Sheet 3, his bandana: (1) the band of the bandana as it goes round his neck, the front part only, (2) the big triangle (V) of the bandana that hangs on his chest, on its own, (3) the knot at the side of his neck with its two short tails, on its own, (4) his left wing raised up and out to the side as if waving (on our left), drawn whole, (5) his right wing raised up and out to the side as if waving (on our right), drawn whole
+
+Begin with Sheet 1 now.
+```
+
+What I do with them: cut each piece off the green, set its joint (shoulder, hip, neck), then animate him in code.
+If a piece comes out at the wrong size, I can scale it to the attached picture, but the style has to match.
