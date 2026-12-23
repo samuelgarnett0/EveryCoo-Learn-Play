@@ -1,6 +1,9 @@
 # Changelog
 
 ## 0.1.0 (not released yet)
+- A real voice: 257 recorded lines (batches 1 to 8: every word, the animal and vehicle sounds, the questions,
+  colours and shapes, racing, Coo, numbers and letters) are joined up to say the games' lines. Anything not
+  recorded yet (batch 9, children's names) is still said by the phone's voice
 - Coo's wardrobe is drawn: 7 hats, glasses, sunglasses and goggles, a medal, beads, a bow tie and a flower
   garland, and trainers, wellies, boots, ballet shoes and skates. They're worn, not stuck on: no sticker
   border, hats sit on his head (the helmet wraps round it), glasses cover his eyes, necklaces and the medal

@@ -12,7 +12,8 @@
 - Art: redo Brief A Part 7 (vehicles) simpler and toy-like (the tractor looks like a real brand's), and Part 9
   (body parts) in Coo's style; then Briefs B to E (branding/art-to-make.md)
 - Signing secrets in this repo (see README)
-- Sticker sheets (all of them listed in branding/art-to-make.md) and voice clips from the user: cut up into `public/art` and `public/voice`
+- Voice: batches 1 to 8 are recorded and in `public/voice`. Still to record: batch 9 (the newer games). Children's names are said by the phone's voice for now (a line with a name falls back to it whole); decide how to handle names later.
+- Sticker sheets (all of them listed in branding/art-to-make.md) from the user: cut up into `public/art`.
 - Coo video clips (branding/coo-animation-prompts.md): idle done; the rest as they arrive (scripts/video-to-clip.py)
 
 ## Then

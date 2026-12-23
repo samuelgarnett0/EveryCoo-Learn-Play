@@ -14,12 +14,14 @@ phone's own voice says that line, so batches can arrive one at a time.
    > toddler. Smile as you speak. Leave a clear two-second silence after every line. Don't add any words.
    > Lines ending in "…" are the start of a sentence: say them as if the sentence carries on.
 
-3. Paste one batch (one line per line), generate, download it, and send it to Claude named `voice-<batch>.wav`
-   (e.g. `voice-1.wav`). Claude cuts it at the silences into one clip per line.
+3. Paste one batch (one line per line), or several, generate, download it and send it to Claude. Claude cuts it
+   into one clip per line with `scripts/cut-voice.py`, which finds each line by ear even without long pauses.
 4. Check Google's terms on using generated audio in an app before release.
 
 Tip: phonics letter sounds (the "sss" in sun) are better recorded in your own voice; your own voice works for
 everything if you'd rather.
+
+**Recorded:** batches 1 to 8 (all in one reading, cut by `scripts/cut-voice.py`). Batch 9 still to record.
 
 ## Batch 1: words (part 1)
 
