@@ -34,5 +34,6 @@ for (y0, x0, y1, x1, k), nm in zip(boxes, names):
     m = (lab[y0:y1 + 1, x0:x1 + 1] == k)
     al = alpha[y0:y1 + 1, x0:x1 + 1] * m
     px = np.dstack([rgb[y0:y1 + 1, x0:x1 + 1], al * 255]).clip(0, 255).astype(np.uint8)
+    ys, xs = np.nonzero(px[..., 3] > 8); px = px[ys.min():ys.max() + 1, xs.min():xs.max() + 1]   # no empty border
     Image.fromarray(px, 'RGBA').save(os.path.join(out, nm + '.webp'), quality=92)
     print(nm, x1 - x0 + 1, 'x', y1 - y0 + 1)

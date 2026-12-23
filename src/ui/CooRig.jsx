@@ -261,12 +261,15 @@ export function CooRig({ roam = true, size: cssSize = '200px', range = 0.5, entr
       <div class="coo-root">
         <div class="coo-shadow" style={{ top: `${(GROUND / BOX_H) * 100}%`, left: `${(FOOT_X / BOX_W) * 100}%` }} />
         <svg ref={reg('svg')} class="coo-rig" viewBox={`0 0 ${BOX_W} ${BOX_H}`} aria-label="Coo" role="img" onClick={() => hooks?.tap?.()}>
-          <defs>{eyeClip('L')}{eyeClip('R')}</defs>
+          <defs>{eyeClip('L')}{eyeClip('R')}
+            <radialGradient id="cooCheek"><stop offset="0" stop-color={cfg.cheeks?.color || '#f2c2aa'} stop-opacity=".95" /><stop offset=".7" stop-color={cfg.cheeks?.color || '#f2c2aa'} stop-opacity=".85" /><stop offset="1" stop-color={cfg.cheeks?.color || '#f2c2aa'} stop-opacity="0" /></radialGradient></defs>
           <g ref={reg('all')}><g ref={reg('root')}>
             <g ref={reg('legL')}>{feet ? shoe('L') : <Img p={byId.legL} />}</g>
             <g ref={reg('legR')}>{feet ? shoe('R') : <Img p={byId.legR} />}</g>
             <g ref={reg('body')}>
               <g ref={reg('tail')}><Img p={byId.tail} /></g>
+              {!mode.up.wingL && <g ref={reg('wingL')}>{wingArt('wingL')}</g>}
+              {!mode.up.wingR && <g ref={reg('wingR')}>{wingArt('wingR')}</g>}
               <Img p={byId.body} />
               <Img p={byId.scarfV} /><Img p={byId.scarfBand} />
               {neck && (neck.swing
@@ -275,6 +278,7 @@ export function CooRig({ roam = true, size: cssSize = '200px', range = 0.5, entr
               <g ref={reg('head')}>
                 <g ref={reg('tuft')}><Img p={byId.tuft} /></g>
                 <Img p={byId.head} />
+                {cfg.cheeks && cfg.cheeks.at.map(([x, y], i) => <ellipse key={i} cx={x} cy={y} rx={cfg.cheeks.rx} ry={cfg.cheeks.ry} fill="url(#cooCheek)" class="cp" />)}
                 <g ref={reg('feat')}>
                   {eyeArt('L')}{eyeArt('R')}
                   <g ref={reg('brows')}><Img p={byId.browL} /><Img p={byId.browR} /></g>
@@ -288,8 +292,8 @@ export function CooRig({ roam = true, size: cssSize = '200px', range = 0.5, entr
                 {hat && <><Img p={hat} cls="cw" />{dangle(hat.dangle, 'dangleHat')}</>}
               </g>
               <g ref={reg('knot')}><Img p={byId.knot} /></g>
-              <g ref={reg('wingL')}>{wingArt('wingL')}</g>
-              <g ref={reg('wingR')}>{wingArt('wingR')}</g>
+              {mode.up.wingL && <g ref={reg('wingL')}>{wingArt('wingL')}</g>}
+              {mode.up.wingR && <g ref={reg('wingR')}>{wingArt('wingR')}</g>}
             </g>
           </g></g>
         </svg>
