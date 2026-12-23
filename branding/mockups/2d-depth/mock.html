@@ -1,0 +1,310 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: N; src: url('../../../node_modules/@fontsource/nunito/files/nunito-latin-800-normal.woff2'); font-weight: 800; }
+body { margin: 0; background: #222; font-family: N, sans-serif; }
+svg { display: block; width: 1280px; height: 576px; margin-bottom: 20px; }
+.lbl { font-family: N; font-weight: 800; paint-order: stroke; stroke: #fffaf2; stroke-width: 9px; stroke-linejoin: round; text-anchor: middle; }
+.ui { font-family: N; font-weight: 800; }
+</style></head><body>
+
+<!-- ============ shared pieces ============ -->
+<svg width="0" height="0" style="position:absolute">
+<defs>
+  <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+  <filter id="soft2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5"/></filter>
+  <filter id="haze" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.2"/></filter>
+  <filter id="lift" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#5b4636" flood-opacity=".22"/></filter>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fc6df"/><stop offset=".62" stop-color="#d9e8ea"/><stop offset="1" stop-color="#f6ead6"/></linearGradient>
+  <radialGradient id="sunglow"><stop offset="0" stop-color="#fff6d8" stop-opacity=".95"/><stop offset=".35" stop-color="#fff0c8" stop-opacity=".5"/><stop offset="1" stop-color="#fff0c8" stop-opacity="0"/></radialGradient>
+  <linearGradient id="hazeg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef3ef" stop-opacity="0"/><stop offset=".5" stop-color="#eef3ef" stop-opacity=".35"/><stop offset="1" stop-color="#eef3ef" stop-opacity="0"/></linearGradient>
+  <linearGradient id="nsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f2a44"/><stop offset=".7" stop-color="#3a4a66"/><stop offset="1" stop-color="#55627a"/></linearGradient>
+  <radialGradient id="moonglow"><stop offset="0" stop-color="#f6edd6" stop-opacity=".45"/><stop offset="1" stop-color="#f6edd6" stop-opacity="0"/></radialGradient>
+  <filter id="night"><feColorMatrix type="matrix" values=".4 .05 .04 0 0  .04 .44 .07 0 0  .06 .1 .56 0 .03  0 0 0 1 0"/></filter>
+  <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b7cfc6"/><stop offset="1" stop-color="#c9d9cc"/></linearGradient>
+  <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a5c592"/><stop offset="1" stop-color="#93b883"/></linearGradient>
+  <linearGradient id="near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9cc584"/><stop offset="1" stop-color="#7fae6c"/></linearGradient>
+  <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4e6d2"/><stop offset="1" stop-color="#ead6bd"/></linearGradient>
+  <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d7a876"/><stop offset="1" stop-color="#c49061"/></linearGradient>
+  <linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf1"/><stop offset="1" stop-color="#f6ecdc"/></linearGradient>
+
+  <!-- Coo: flat shapes, a soft shade on each, no outlines. Feet at (100,255) -->
+  <clipPath id="cHead"><ellipse cx="100" cy="86" rx="70" ry="63"/></clipPath>
+  <clipPath id="cBody"><ellipse cx="100" cy="178" rx="60" ry="58"/></clipPath>
+  <g id="coo">
+    <ellipse cx="100" cy="256" rx="62" ry="9" fill="#3d3a2a" opacity=".18" filter="url(#soft2)"/>
+    <path d="M140 205 q38 -6 46 -30 q-30 2 -50 14z" fill="#7f97b0"/>
+    <rect x="80" y="222" width="9" height="26" rx="4" fill="#e39a55"/><rect x="111" y="222" width="9" height="26" rx="4" fill="#e39a55"/>
+    <g fill="#eea25a"><ellipse cx="72" cy="251" rx="15" ry="6" transform="rotate(-18 72 251)"/><ellipse cx="86" cy="254" rx="12" ry="5.5"/><ellipse cx="128" cy="251" rx="15" ry="6" transform="rotate(18 128 251)"/><ellipse cx="114" cy="254" rx="12" ry="5.5"/></g>
+    <ellipse cx="100" cy="178" rx="60" ry="58" fill="#f3eadb"/>
+    <g clip-path="url(#cBody)"><ellipse cx="128" cy="196" rx="56" ry="58" fill="#e6d8c3"/><ellipse cx="80" cy="160" rx="20" ry="14" fill="#fffdf8" opacity=".5"/></g>
+    <path d="M50 140 q-30 18 -28 60 q4 10 10 6 q3 8 10 4 q5 7 12 0 q10 -36 -4 -70z" fill="#8ea5be"/>
+    <path d="M30 188 q2 14 2 18 q3 8 10 4 q5 7 12 0 q3 -10 2 -22 q-12 8 -26 0z" fill="#7f97b0"/>
+    <path d="M150 140 q30 18 28 60 q-4 10 -10 6 q-3 8 -10 4 q-5 7 -12 0 q-10 -36 4 -70z" fill="#7f97b0"/>
+    <path d="M170 188 q-2 14 -2 18 q-3 8 -10 4 q-5 7 -12 0 q-3 -10 -2 -22 q12 8 26 0z" fill="#6e86a0"/>
+    <!-- scarf -->
+    <path d="M44 124 q56 24 112 0 l4 14 q-60 26 -120 0z" fill="#d76a55"/>
+    <path d="M58 134 q42 18 84 0 q-14 34 -42 44 q-28 -10 -42 -44z" fill="#d76a55"/>
+    <path d="M100 178 q-28 -10 -42 -44 q14 6 24 8 q4 22 18 36z" fill="#c25a47"/>
+    <!-- head -->
+    <ellipse cx="100" cy="86" rx="70" ry="63" fill="#f4ecdf"/>
+    <g clip-path="url(#cHead)"><ellipse cx="128" cy="104" rx="66" ry="62" fill="#e9dcc8"/><ellipse cx="72" cy="50" rx="22" ry="13" fill="#fffdf8" opacity=".6"/></g>
+    <path d="M96 26 q-14 -22 2 -28 q2 14 10 22 q6 -18 20 -14 q-12 8 -12 22z" fill="#f4ecdf"/>
+    <!-- face -->
+    <ellipse cx="73" cy="86" rx="18" ry="21" fill="#fffdf8"/><ellipse cx="127" cy="86" rx="18" ry="21" fill="#fffdf8"/>
+    <ellipse cx="76" cy="90" rx="12" ry="14" fill="#3b2a25"/><ellipse cx="124" cy="90" rx="12" ry="14" fill="#3b2a25"/>
+    <circle cx="80" cy="84" r="4.2" fill="#fff"/><circle cx="128" cy="84" r="4.2" fill="#fff"/>
+    <path d="M60 58 q12 -8 24 0" stroke="#5a443a" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M116 58 q12 -8 24 0" stroke="#5a443a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="50" cy="110" rx="13" ry="8.5" fill="#efa99c" opacity=".85"/><ellipse cx="150" cy="110" rx="13" ry="8.5" fill="#efa99c" opacity=".85"/>
+    <path d="M86 104 q14 -9 28 0 q-4 10 -14 13 q-10 -3 -14 -13z" fill="#f0a75c"/>
+    <path d="M89 111 q11 9 22 0 q-3 9 -11 11 q-8 -2 -11 -11z" fill="#d98a45"/>
+    <!-- knot -->
+    <circle cx="154" cy="128" r="9" fill="#c25a47"/>
+    <path d="M160 124 q22 -14 30 -6 q-10 10 -28 12z" fill="#d76a55"/><path d="M160 132 q20 6 22 18 q-14 -2 -24 -12z" fill="#c25a47"/>
+  </g>
+
+  <!-- clouds -->
+  <g id="cloud"><ellipse cx="0" cy="0" rx="60" ry="22" fill="#fffaf2"/><circle cx="-22" cy="-14" r="24" fill="#fffaf2"/><circle cx="14" cy="-20" r="30" fill="#fffaf2"/><ellipse cx="0" cy="8" rx="56" ry="12" fill="#eef0ec"/></g>
+  <!-- round tree: trunk, canopy with a shade and a light side -->
+  <clipPath id="cTree"><circle cx="0" cy="-70" r="44"/></clipPath>
+  <g id="tree"><ellipse cx="4" cy="2" rx="40" ry="8" fill="#3d5a2a" opacity=".22" filter="url(#soft2)"/><path d="M-7 0 l3 -50 h8 l3 50z" fill="#a8774f"/><circle cx="0" cy="-70" r="44" fill="#8db57a"/><g clip-path="url(#cTree)"><circle cx="18" cy="-56" r="44" fill="#78a467"/><circle cx="-16" cy="-90" r="22" fill="#a4c98f"/></g></g>
+  <clipPath id="cTreeF"><circle cx="0" cy="-70" r="44"/></clipPath>
+  <g id="treefar"><path d="M-5 0 l2 -40 h6 l2 40z" fill="#a8a088"/><circle cx="0" cy="-56" r="34" fill="#a9c3a6"/><circle cx="12" cy="-48" r="30" fill="#9db99a"/></g>
+  <!-- flowers -->
+  <g id="fl1"><path d="M0 0 v-16" stroke="#7aa064" stroke-width="2.5"/><g fill="#fffaf2"><circle cx="0" cy="-22" r="5"/><circle cx="-6" cy="-17" r="5"/><circle cx="6" cy="-17" r="5"/><circle cx="-4" cy="-11" r="5"/><circle cx="4" cy="-11" r="5"/></g><circle cx="0" cy="-16" r="3.6" fill="#f2c45e"/></g>
+  <g id="fl2"><path d="M0 0 v-18" stroke="#7aa064" stroke-width="2.5"/><path d="M-7 -26 q7 -10 14 0 q0 10 -7 10 q-7 0 -7 -10z" fill="#e8a0a8"/><path d="M0 -16 q-7 0 -7 -10 l7 4z" fill="#d68a93"/></g>
+
+  <!-- ABC blocks (Learn) -->
+  <g id="blocks">
+    <ellipse cx="0" cy="4" rx="92" ry="12" fill="#4a5a32" opacity=".22" filter="url(#soft2)"/>
+    <g transform="translate(-46 0)"><path d="M-36 0 h72 v-70 h-72z" fill="#8fbbe0"/><path d="M-36 -70 l14 -14 h72 l-14 14z" fill="#b5d3ec"/><path d="M36 0 l14 -14 v-70 l-14 14z" fill="#729fc6"/><text x="0" y="-18" class="ui" font-size="50" fill="#fffaf2" text-anchor="middle">A</text></g>
+    <g transform="translate(36 0)"><path d="M-36 0 h72 v-70 h-72z" fill="#f2b48c"/><path d="M-36 -70 l14 -14 h72 l-14 14z" fill="#f8cfb1"/><path d="M36 0 l14 -14 v-70 l-14 14z" fill="#dc9870"/><text x="0" y="-18" class="ui" font-size="50" fill="#fffaf2" text-anchor="middle">B</text></g>
+    <g transform="translate(-4 -84) rotate(-6)"><path d="M-36 0 h72 v-70 h-72z" fill="#9fc08f"/><path d="M-36 -70 l14 -14 h72 l-14 14z" fill="#c0d8b2"/><path d="M36 0 l14 -14 v-70 l-14 14z" fill="#82a774"/><text x="0" y="-18" class="ui" font-size="50" fill="#fffaf2" text-anchor="middle">C</text></g>
+  </g>
+  <!-- toy car and ball (Play) -->
+  <g id="toycar">
+    <ellipse cx="0" cy="4" rx="96" ry="11" fill="#4a5a32" opacity=".24" filter="url(#soft2)"/>
+    <path d="M-82 -22 q0 -26 26 -30 l30 -30 q10 -8 26 -8 h22 q18 0 28 12 l18 26 q28 4 28 30 v8 q0 10 -10 10 h-158 q-10 0 -10 -10z" fill="#de6f5b"/>
+    <path d="M-82 -14 h168 v6 q0 10 -10 10 h-148 q-10 0 -10 -10z" fill="#c45a48"/>
+    <path d="M-20 -52 l20 -24 q4 -3 10 -3 h12 v27z" fill="#cfe6f2"/><path d="M28 -79 h4 q12 0 18 8 l14 19 h-36z" fill="#b9d9ea"/>
+    <path d="M-62 -40 q2 -8 10 -10" stroke="#f3a191" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <circle cx="-48" cy="-2" r="22" fill="#3f3a3a"/><circle cx="-48" cy="-2" r="10" fill="#d8d2c8"/><circle cx="52" cy="-2" r="22" fill="#3f3a3a"/><circle cx="52" cy="-2" r="10" fill="#d8d2c8"/>
+    <circle cx="88" cy="-30" r="6" fill="#ffe7a6"/>
+  </g>
+  <clipPath id="cBall"><circle cx="0" cy="-30" r="30"/></clipPath>
+  <g id="ball"><ellipse cx="2" cy="2" rx="30" ry="6" fill="#4a5a32" opacity=".24" filter="url(#soft2)"/><circle cx="0" cy="-30" r="30" fill="#f3d27a"/><g clip-path="url(#cBall)"><path d="M-30 -42 q30 16 60 0 v14 q-30 16 -60 0z" fill="#8fbbe0"/><circle cx="14" cy="-18" r="32" fill="#000" opacity=".08"/><circle cx="-12" cy="-44" r="10" fill="#fff" opacity=".45"/></g></g>
+  <!-- dressing-up trunk (Dress up) -->
+  <g id="trunk">
+    <ellipse cx="0" cy="4" rx="96" ry="11" fill="#4a5a32" opacity=".24" filter="url(#soft2)"/>
+    <path d="M-80 0 v-74 h160 v74z" fill="#c9925e"/><path d="M80 0 l14 -12 v-74 l-14 12z" fill="#a8764a"/>
+    <path d="M-80 -74 l14 -12 h160 l-14 12z" fill="#dcaa76"/>
+    <rect x="-80" y="-48" width="160" height="10" fill="#a8764a"/><rect x="-10" y="-58" width="20" height="24" rx="4" fill="#f3d27a"/>
+    <path d="M-66 -86 l-14 -50 q0 -8 8 -8 h156 q8 0 8 8 l-12 50z" fill="#b98250"/><path d="M-60 -92 l-10 -38 h148 l-10 38z" fill="#9c6b40"/>
+    <path d="M-50 -92 l8 -38 l16 22 l14 -30 l14 30 l16 -22 l8 38z" fill="#f3d27a"/><circle cx="-12" cy="-100" r="5" fill="#de6f5b"/>
+    <path d="M30 -90 q20 30 10 70 q-6 8 -14 2 q8 -36 -8 -68z" fill="#b9a7d6"/>
+  </g>
+  <g id="carTop"><rect x="-34" y="-20" width="70" height="44" rx="16" fill="#000" opacity=".2" filter="url(#soft2)" transform="translate(4 6)"/><rect x="-34" y="-22" width="68" height="44" rx="16" fill="currentColor"/><rect x="-8" y="-17" width="26" height="34" rx="8" fill="#cfe6f2"/><rect x="-8" y="-17" width="12" height="34" rx="6" fill="#fff" opacity=".35"/><rect x="-30" y="-25" width="14" height="6" rx="3" fill="#3f3a3a"/><rect x="16" y="-25" width="14" height="6" rx="3" fill="#3f3a3a"/><rect x="-30" y="19" width="14" height="6" rx="3" fill="#3f3a3a"/><rect x="16" y="19" width="14" height="6" rx="3" fill="#3f3a3a"/></g>
+</defs></svg>
+
+<!-- ============ 1. HOME ============ -->
+<svg viewBox="0 0 1280 576">
+  <rect width="1280" height="576" fill="url(#sky)"/>
+  <circle cx="1080" cy="96" r="170" fill="url(#sunglow)"/><circle cx="1080" cy="96" r="38" fill="#fff3cf"/>
+  <use href="#cloud" transform="translate(240 92) scale(1.1)" opacity=".95"/><use href="#cloud" transform="translate(780 70) scale(.8)" opacity=".85"/><use href="#cloud" transform="translate(560 140) scale(.55)" opacity=".7"/>
+  <!-- far hills, hazy -->
+  <path d="M0 330 q160 -90 330 -40 q150 40 300 -30 q180 -80 360 10 q160 70 290 20 v300 h-1280z" fill="url(#far)" filter="url(#haze)"/>
+  <use href="#treefar" transform="translate(300 300) scale(.6)" opacity=".8"/><use href="#treefar" transform="translate(340 304) scale(.45)" opacity=".8"/><use href="#treefar" transform="translate(940 296) scale(.55)" opacity=".8"/>
+  <rect y="230" width="1280" height="200" fill="url(#hazeg)"/>
+  <!-- mid hills -->
+  <path d="M0 400 q200 -110 420 -50 q170 46 330 -10 q220 -76 530 30 v300 h-1280z" fill="url(#mid)"/>
+  <path d="M0 400 q200 -110 420 -50 q170 46 330 -10 q220 -76 530 30" stroke="#bcd8a8" stroke-width="5" fill="none" opacity=".7"/>
+  <use href="#tree" transform="translate(150 372) scale(.8)"/><use href="#tree" transform="translate(1130 360) scale(.9)"/><use href="#tree" transform="translate(1205 380) scale(.65)"/>
+  <!-- near meadow -->
+  <path d="M0 470 q300 -62 640 -40 q360 22 640 -24 v170 h-1280z" fill="url(#near)"/>
+  <path d="M520 576 q60 -80 140 -120 q60 -26 110 -30 q-40 40 -60 150z" fill="#e8d7b4" opacity=".9"/>
+  <g opacity=".9"><use href="#fl1" transform="translate(70 520)"/><use href="#fl2" transform="translate(110 540)"/><use href="#fl1" transform="translate(1180 520)"/><use href="#fl2" transform="translate(1220 548)"/><use href="#fl1" transform="translate(470 545) scale(.8)"/><use href="#fl2" transform="translate(880 548) scale(.9)"/><use href="#fl1" transform="translate(920 530) scale(.7)"/></g>
+  <!-- Coo -->
+  <use href="#coo" transform="translate(155 222) scale(1.12)"/>
+  <!-- category toys standing in the meadow -->
+  <use href="#blocks" transform="translate(560 452)"/>
+  <text x="560" y="500" class="lbl" font-size="36" fill="#5d8fbd">Learn</text>
+  <use href="#toycar" transform="translate(790 446) scale(.88)"/><use href="#ball" transform="translate(915 452) scale(.7)"/>
+  <text x="820" y="500" class="lbl" font-size="36" fill="#cf5f4c">Play</text>
+  <use href="#trunk" transform="translate(1070 446) scale(.9)"/>
+  <text x="1070" y="500" class="lbl" font-size="36" fill="#8d76b8">Dress up</text>
+  <!-- top bar -->
+  <g filter="url(#lift)"><rect x="24" y="20" width="62" height="62" rx="31" fill="#fffaf2"/><g transform="translate(55 51)" fill="#9a8574"><circle r="13"/><g id="teeth">
+    <rect x="-4" y="-21" width="8" height="10" rx="2"/><rect x="-4" y="11" width="8" height="10" rx="2"/><rect x="-21" y="-4" width="10" height="8" rx="2"/><rect x="11" y="-4" width="10" height="8" rx="2"/></g><use href="#teeth" transform="rotate(45)"/><circle r="5.5" fill="#fffaf2"/></g></g>
+  <g filter="url(#lift)"><rect x="1050" y="22" width="132" height="54" rx="27" fill="#fffaf2"/><circle cx="1080" cy="49" r="17" fill="#f0c35a"/><circle cx="1080" cy="49" r="11" fill="#f6d684"/><text x="1112" y="61" class="ui" font-size="30" fill="#7b6455">24</text></g>
+  <g filter="url(#lift)"><rect x="1196" y="20" width="62" height="58" rx="18" fill="#c9925e"/><rect x="1204" y="28" width="46" height="42" rx="8" fill="#e8f1f2"/><path d="M1218 38 h18 v6 q0 10 -9 11 q-9 -1 -9 -11z" fill="#f0c35a"/><rect x="1224" y="55" width="6" height="7" fill="#f0c35a"/><rect x="1219" y="61" width="16" height="4" rx="2" fill="#d9a84a"/></g>
+  <text x="300" y="56" class="ui" font-size="30" fill="#4f6b7d" opacity=".9">Morning, Sam!</text>
+</svg>
+
+<!-- ============ 1b. HOME AT NIGHT ============ -->
+<svg viewBox="0 0 1280 576">
+  <rect width="1280" height="576" fill="url(#nsky)"/><g fill="#fff6dc"><circle cx="120" cy="60" r="2" opacity="0.8"/><circle cx="380" cy="120" r="1.6" opacity="0.6"/><circle cx="520" cy="40" r="2.2" opacity="0.9"/><circle cx="690" cy="150" r="1.5" opacity="0.5"/><circle cx="820" cy="60" r="1.8" opacity="0.7"/><circle cx="960" cy="180" r="1.4" opacity="0.5"/><circle cx="600" cy="200" r="1.2" opacity="0.4"/><circle cx="250" cy="180" r="1.5" opacity="0.5"/><circle cx="1180" cy="170" r="1.6" opacity="0.6"/><circle cx="900" cy="30" r="1.4" opacity="0.6"/></g>
+  <circle cx="1000" cy="110" r="150" fill="url(#moonglow)"/><circle cx="1000" cy="110" r="34" fill="#f6edd6"/><circle cx="1016" cy="100" r="30" fill="#2c3a55"/>
+  <g filter="url(#night)"><use href="#cloud" transform="translate(240 92) scale(1.1)" opacity=".95"/><use href="#cloud" transform="translate(780 70) scale(.8)" opacity=".85"/><use href="#cloud" transform="translate(560 140) scale(.55)" opacity=".7"/>
+  <!-- far hills, hazy -->
+  <path d="M0 330 q160 -90 330 -40 q150 40 300 -30 q180 -80 360 10 q160 70 290 20 v300 h-1280z" fill="url(#far)" filter="url(#haze)"/>
+  <use href="#treefar" transform="translate(300 300) scale(.6)" opacity=".8"/><use href="#treefar" transform="translate(340 304) scale(.45)" opacity=".8"/><use href="#treefar" transform="translate(940 296) scale(.55)" opacity=".8"/>
+  <rect y="230" width="1280" height="200" fill="url(#hazeg)"/>
+  <!-- mid hills -->
+  <path d="M0 400 q200 -110 420 -50 q170 46 330 -10 q220 -76 530 30 v300 h-1280z" fill="url(#mid)"/>
+  <path d="M0 400 q200 -110 420 -50 q170 46 330 -10 q220 -76 530 30" stroke="#bcd8a8" stroke-width="5" fill="none" opacity=".7"/>
+  <use href="#tree" transform="translate(150 372) scale(.8)"/><use href="#tree" transform="translate(1130 360) scale(.9)"/><use href="#tree" transform="translate(1205 380) scale(.65)"/>
+  <!-- near meadow -->
+  <path d="M0 470 q300 -62 640 -40 q360 22 640 -24 v170 h-1280z" fill="url(#near)"/>
+  <path d="M520 576 q60 -80 140 -120 q60 -26 110 -30 q-40 40 -60 150z" fill="#e8d7b4" opacity=".9"/>
+  <g opacity=".9"><use href="#fl1" transform="translate(70 520)"/><use href="#fl2" transform="translate(110 540)"/><use href="#fl1" transform="translate(1180 520)"/><use href="#fl2" transform="translate(1220 548)"/><use href="#fl1" transform="translate(470 545) scale(.8)"/><use href="#fl2" transform="translate(880 548) scale(.9)"/><use href="#fl1" transform="translate(920 530) scale(.7)"/></g>
+  <!-- Coo -->
+  <use href="#coo" transform="translate(155 222) scale(1.12)"/>
+  <!-- category toys standing in the meadow -->
+  <use href="#blocks" transform="translate(560 452)"/>
+  <text x="560" y="500" class="lbl" style="stroke:#c4c0cc" opacity=".85" font-size="36" fill="#5d8fbd">Learn</text>
+  <use href="#toycar" transform="translate(790 446) scale(.88)"/><use href="#ball" transform="translate(915 452) scale(.7)"/>
+  <text x="820" y="500" class="lbl" style="stroke:#c4c0cc" opacity=".85" font-size="36" fill="#cf5f4c">Play</text>
+  <use href="#trunk" transform="translate(1070 446) scale(.9)"/>
+  <text x="1070" y="500" class="lbl" style="stroke:#c4c0cc" opacity=".85" font-size="36" fill="#8d76b8">Dress up</text>
+  </g><!-- top bar -->
+  <g filter="url(#lift)"><rect x="24" y="20" width="62" height="62" rx="31" fill="#d6d0c6"/><g transform="translate(55 51)" fill="#9a8574"><circle r="13"/><g id="teeth">
+    <rect x="-4" y="-21" width="8" height="10" rx="2"/><rect x="-4" y="11" width="8" height="10" rx="2"/><rect x="-21" y="-4" width="10" height="8" rx="2"/><rect x="11" y="-4" width="10" height="8" rx="2"/></g><use href="#teeth" transform="rotate(45)"/><circle r="5.5" fill="#d6d0c6"/></g></g>
+  <g filter="url(#lift)"><rect x="1050" y="22" width="132" height="54" rx="27" fill="#d6d0c6"/><circle cx="1080" cy="49" r="17" fill="#f0c35a"/><circle cx="1080" cy="49" r="11" fill="#f6d684"/><text x="1112" y="61" class="ui" font-size="30" fill="#7b6455">24</text></g>
+  <g filter="url(#lift)"><rect x="1196" y="20" width="62" height="58" rx="18" fill="#8d6a4a"/><rect x="1204" y="28" width="46" height="42" rx="8" fill="#e8f1f2"/><path d="M1218 38 h18 v6 q0 10 -9 11 q-9 -1 -9 -11z" fill="#f0c35a"/><rect x="1224" y="55" width="6" height="7" fill="#f0c35a"/><rect x="1219" y="61" width="16" height="4" rx="2" fill="#d9a84a"/></g>
+  <text x="300" y="56" class="ui" font-size="30" fill="#cfd8e6" opacity=".9">Night night, Sam</text>
+</svg>
+
+<!-- ============ 2. LEARN GAMES (a playroom) ============ -->
+<svg viewBox="0 0 1280 576">
+  <rect width="1280" height="420" fill="url(#wall)"/>
+  <!-- window with the hills outside -->
+  <g><rect x="80" y="40" width="300" height="230" rx="24" fill="#fffaf2"/><clipPath id="cWin"><rect x="96" y="56" width="268" height="198" rx="14"/></clipPath>
+    <g clip-path="url(#cWin)"><rect x="96" y="56" width="268" height="198" fill="url(#sky)"/><use href="#cloud" transform="translate(180 100) scale(.6)"/><path d="M96 200 q80 -50 150 -20 q60 24 120 -10 v90 h-270z" fill="url(#far)"/><path d="M96 230 q100 -40 180 -10 q50 18 90 0 v40 h-270z" fill="url(#mid)"/><use href="#tree" transform="translate(320 232) scale(.5)"/></g>
+    <rect x="226" y="56" width="10" height="198" fill="#fffaf2"/><rect x="96" y="150" width="268" height="10" fill="#fffaf2"/>
+    <path d="M70 270 h320 l-14 18 h-292z" fill="#e2cdb2"/></g>
+  <!-- bunting -->
+  <path d="M430 40 q400 70 820 0" stroke="#b9a7d6" stroke-width="3" fill="none"/>
+  <g><path d="M470 50 l24 4 l-14 26z" fill="#e3a3a8"/><path d="M560 64 l24 3 l-10 27z" fill="#8fbbe0"/><path d="M650 72 l24 1 l-11 27z" fill="#f3d27a"/><path d="M740 75 l24 0 l-12 27z" fill="#9fc08f"/><path d="M830 73 l24 -1 l-12 27z" fill="#e3a3a8"/><path d="M920 67 l24 -3 l-10 27z" fill="#8fbbe0"/><path d="M1010 58 l24 -4 l-9 26z" fill="#f3d27a"/><path d="M1100 46 l24 -5 l-8 26z" fill="#9fc08f"/></g>
+  <!-- floor -->
+  <rect y="420" width="1280" height="156" fill="url(#floor)"/><g stroke="#b98455" stroke-width="2" opacity=".5"><path d="M0 470 h1280"/><path d="M0 524 h1280"/></g>
+  <ellipse cx="660" cy="500" rx="520" ry="60" fill="#e9a8a0" opacity=".85"/><ellipse cx="660" cy="500" rx="470" ry="46" fill="#f1bdb3" opacity=".7"/>
+  <!-- two shelves of game toys -->
+  <g filter="url(#lift)"><rect x="440" y="190" width="800" height="16" rx="6" fill="#c9925e"/><rect x="440" y="360" width="800" height="16" rx="6" fill="#c9925e"/></g>
+  <!-- shelf 1 -->
+  <g transform="translate(520 190)"><ellipse cx="0" cy="0" rx="46" ry="6" fill="#5b4636" opacity=".2" filter="url(#soft2)"/>
+    <g transform="rotate(-14)"><rect x="-38" y="-96" width="52" height="74" rx="9" fill="#8fbbe0"/></g><g transform="rotate(0)"><rect x="-26" y="-102" width="52" height="74" rx="9" fill="#fffaf2"/><circle cx="0" cy="-70" r="14" fill="#de6f5b"/></g><g transform="rotate(14)"><rect x="-14" y="-96" width="52" height="74" rx="9" fill="#f3d27a"/></g></g>
+  <text x="520" y="236" class="lbl" font-size="20" fill="#5d8fbd">Look &amp; say</text>
+  <g transform="translate(720 190)"><ellipse cx="0" cy="0" rx="40" ry="6" fill="#5b4636" opacity=".2" filter="url(#soft2)"/>
+    <circle cx="-8" cy="-66" r="30" fill="#c9925e"/><circle cx="-8" cy="-66" r="22" fill="#dff0f6"/><circle cx="-16" cy="-74" r="7" fill="#fff" opacity=".8"/><rect x="12" y="-44" width="12" height="44" rx="6" fill="#a8764a" transform="rotate(-38 18 -22)"/>
+    <g fill="#7b6455" transform="translate(-8 -64) scale(.5)"><ellipse cx="0" cy="6" rx="10" ry="8"/><circle cx="-11" cy="-8" r="4"/><circle cx="-3" cy="-13" r="4"/><circle cx="6" cy="-12" r="4"/><circle cx="12" cy="-5" r="4"/></g></g>
+  <text x="720" y="236" class="lbl" font-size="20" fill="#cf5f4c">Find it</text>
+  <g transform="translate(920 190)"><ellipse cx="0" cy="0" rx="50" ry="6" fill="#5b4636" opacity=".2" filter="url(#soft2)"/>
+    <rect x="-44" y="-100" width="10" height="100" rx="4" fill="#a8764a"/><rect x="34" y="-100" width="10" height="100" rx="4" fill="#a8764a"/><rect x="-46" y="-104" width="92" height="10" rx="4" fill="#c9925e"/><rect x="-46" y="-8" width="92" height="10" rx="4" fill="#c9925e"/>
+    <g><path d="M-34 -78 h68 M-34 -54 h68 M-34 -30 h68" stroke="#b98455" stroke-width="3"/>
+    <circle cx="-22" cy="-78" r="9" fill="#de6f5b"/><circle cx="-4" cy="-78" r="9" fill="#de6f5b"/><circle cx="22" cy="-78" r="9" fill="#de6f5b"/><circle cx="-24" cy="-54" r="9" fill="#8fbbe0"/><circle cx="14" cy="-54" r="9" fill="#8fbbe0"/><circle cx="-24" cy="-30" r="9" fill="#9fc08f"/><circle cx="-6" cy="-30" r="9" fill="#9fc08f"/><circle cx="12" cy="-30" r="9" fill="#9fc08f"/></g></g>
+  <text x="920" y="236" class="lbl" font-size="20" fill="#6f9a5e">Counting</text>
+  <g transform="translate(1120 190)"><ellipse cx="0" cy="0" rx="46" ry="6" fill="#5b4636" opacity=".2" filter="url(#soft2)"/>
+    <path d="M-22 -96 q-6 -14 4 -16 q2 8 4 14z M22 -96 q6 -14 -4 -16 q-2 8 -4 14z" fill="#f3e3c4"/>
+    <ellipse cx="-40" cy="-76" rx="16" ry="8" fill="#e9dccb" transform="rotate(20 -40 -76)"/><ellipse cx="40" cy="-76" rx="16" ry="8" fill="#e9dccb" transform="rotate(-20 40 -76)"/>
+    <rect x="-32" y="-100" width="64" height="80" rx="30" fill="#fffaf2"/><path d="M-32 -70 q0 -30 22 -30 q6 14 -4 26 q-10 8 -18 4z" fill="#7b6455"/>
+    <ellipse cx="0" cy="-26" rx="30" ry="20" fill="#efb3a6"/><ellipse cx="-10" cy="-26" rx="4" ry="5" fill="#c98476"/><ellipse cx="10" cy="-26" rx="4" ry="5" fill="#c98476"/>
+    <circle cx="-13" cy="-62" r="5.5" fill="#3b2a25"/><circle cx="13" cy="-62" r="5.5" fill="#3b2a25"/><circle cx="-11" cy="-64" r="1.8" fill="#fff"/><circle cx="15" cy="-64" r="1.8" fill="#fff"/></g>
+  <text x="1120" y="236" class="lbl" font-size="20" fill="#7b6455">Who says that?</text>
+  <!-- shelf 2 -->
+  <g transform="translate(520 360)"><ellipse cx="0" cy="0" rx="46" ry="6" fill="#5b4636" opacity=".2" filter="url(#soft2)"/>
+    <circle cx="-18" cy="-44" r="26" fill="#f3d27a"/><circle cx="-26" cy="-50" r="3.5" fill="#3b2a25"/><circle cx="-10" cy="-50" r="3.5" fill="#3b2a25"/><path d="M-30 -38 q12 12 24 0" stroke="#3b2a25" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <circle cx="24" cy="-30" r="24" fill="#8fbbe0"/><circle cx="16" cy="-34" r="3.5" fill="#3b2a25"/><circle cx="32" cy="-34" r="3.5" fill="#3b2a25"/><path d="M14 -20 q10 -9 20 0" stroke="#3b2a25" stroke-width="3.5" fill="none" stroke-linecap="round"/></g>
+  <text x="520" y="406" class="lbl" font-size="20" fill="#d9a84a">Feelings</text>
+  <g transform="translate(720 360)"><ellipse cx="0" cy="0" rx="50" ry="6" fill="#5b4636" opacity=".2" filter="url(#soft2)"/>
+    <g transform="rotate(-20)"><rect x="-40" y="-76" width="16" height="70" rx="5" fill="#de6f5b"/><path d="M-40 -76 l8 -16 l8 16z" fill="#de6f5b"/></g><g transform="rotate(-5)"><rect x="-14" y="-82" width="16" height="76" rx="5" fill="#f3d27a"/><path d="M-14 -82 l8 -16 l8 16z" fill="#f3d27a"/></g><g transform="rotate(10)"><rect x="10" y="-80" width="16" height="74" rx="5" fill="#8fbbe0"/><path d="M10 -80 l8 -16 l8 16z" fill="#8fbbe0"/></g><path d="M30 0 l20 -34 l20 34z" fill="#9fc08f"/></g>
+  <text x="720" y="406" class="lbl" font-size="20" fill="#5d8fbd">Colours &amp; shapes</text>
+  <g transform="translate(920 360)"><ellipse cx="0" cy="0" rx="46" ry="6" fill="#5b4636" opacity=".2" filter="url(#soft2)"/>
+    <rect x="-36" y="-82" width="72" height="80" rx="10" fill="#e3a3a8"/><text x="0" y="-22" class="ui" font-size="56" fill="#fffaf2" text-anchor="middle">a</text><circle cx="34" cy="-74" r="18" fill="#de6f5b"/><path d="M34 -92 q4 -8 10 -8" stroke="#7aa064" stroke-width="4" fill="none"/></g>
+  <text x="920" y="406" class="lbl" font-size="20" fill="#c97a82">Letters &amp; sounds</text>
+  <g transform="translate(1120 360)"><ellipse cx="0" cy="0" rx="46" ry="6" fill="#5b4636" opacity=".2" filter="url(#soft2)"/>
+    <use href="#coo" transform="translate(-34 -78) scale(.3)"/><g transform="translate(26 -40)"><circle r="20" fill="none" stroke="#c9925e" stroke-width="7"/><rect x="12" y="12" width="9" height="28" rx="4" fill="#a8764a" transform="rotate(-40 16 16)"/></g></g>
+  <text x="1120" y="406" class="lbl" font-size="20" fill="#5d8fbd">Find Coo</text>
+  <!-- Coo sits on the rug, back button, more-below hint -->
+  <use href="#coo" transform="translate(160 300) scale(.95)"/>
+  <g filter="url(#lift)"><circle cx="54" cy="52" r="31" fill="#fffaf2"/><path d="M60 38 l-14 14 l14 14" stroke="#7b6455" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g filter="url(#lift)"><rect x="790" y="520" width="140" height="42" rx="21" fill="#fffaf2"/><text x="842" y="549" class="ui" font-size="18" fill="#7b6455" text-anchor="middle">More</text><path d="M892 536 l9 9 l9 -9" stroke="#7b6455" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+</svg>
+
+<!-- ============ 3. FIND IT (a card game) ============ -->
+<svg viewBox="0 0 1280 576">
+  <rect width="1280" height="576" fill="url(#wall)"/>
+  <circle cx="1100" cy="40" r="260" fill="url(#sunglow)" opacity=".7"/>
+  <rect y="430" width="1280" height="146" fill="url(#floor)"/><rect y="430" width="1280" height="10" fill="#e2b585"/>
+  <!-- question -->
+  <g filter="url(#lift)"><rect x="440" y="30" width="400" height="74" rx="37" fill="#fffaf2"/><text x="618" y="80" class="ui" font-size="34" fill="#5a443a" text-anchor="middle">Where's the duck?</text>
+    <circle cx="796" cy="67" r="24" fill="#9fc08f"/><path d="M786 60 h6 l8 -7 v28 l-8 -7 h-6z" fill="#fffaf2"/></g>
+  <!-- three cards -->
+  <g filter="url(#lift)">
+    <g transform="translate(300 300) rotate(-4)"><rect x="-150" y="-170" width="300" height="300" rx="30" fill="url(#card)"/></g>
+    <g transform="translate(640 296) rotate(1)"><rect x="-150" y="-170" width="300" height="300" rx="30" fill="url(#card)"/></g>
+    <g transform="translate(980 300) rotate(4)"><rect x="-150" y="-170" width="300" height="300" rx="30" fill="url(#card)"/></g>
+  </g>
+  <!-- apple -->
+  <g transform="translate(300 330) rotate(-4)"><ellipse cx="0" cy="62" rx="70" ry="10" fill="#5b4636" opacity=".15" filter="url(#soft2)"/>
+    <clipPath id="cApple"><path d="M0 -60 q60 -40 80 20 q10 70 -50 96 q-16 6 -30 0 q-14 6 -30 0 q-60 -26 -50 -96 q20 -60 80 -20z"/></clipPath>
+    <path d="M0 -60 q60 -40 80 20 q10 70 -50 96 q-16 6 -30 0 q-14 6 -30 0 q-60 -26 -50 -96 q20 -60 80 -20z" fill="#de6f5b"/>
+    <g clip-path="url(#cApple)"><ellipse cx="34" cy="22" rx="70" ry="80" fill="#c45a48"/><ellipse cx="-38" cy="-26" rx="16" ry="24" fill="#f3a191" opacity=".8"/></g>
+    <path d="M0 -60 q-2 -22 8 -34" stroke="#8a5c3c" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M8 -84 q30 -20 44 0 q-24 14 -44 0z" fill="#9fc08f"/></g>
+  <!-- duck (the right answer, mid-jump with a burst) -->
+  <g transform="translate(640 296) rotate(1)">
+    <g opacity=".9"><path d="M-120 -120 l14 22 M120 -120 l-14 22 M0 -150 v26 M-140 0 h24 M140 0 h-24" stroke="#f3d27a" stroke-width="7" stroke-linecap="round"/></g>
+    <ellipse cx="0" cy="96" rx="70" ry="10" fill="#5b4636" opacity=".15" filter="url(#soft2)"/>
+    <g transform="translate(0 -10)">
+      <clipPath id="cDuck"><path d="M-92 20 q0 -46 52 -48 q44 -2 74 14 q22 10 46 -16 q14 34 0 62 q-22 48 -94 48 q-78 0 -78 -60z"/></clipPath>
+      <path d="M-92 20 q0 -46 52 -48 q44 -2 74 14 q22 10 46 -16 q14 34 0 62 q-22 48 -94 48 q-78 0 -78 -60z" fill="#f3d27a"/>
+      <g clip-path="url(#cDuck)"><ellipse cx="20" cy="70" rx="110" ry="46" fill="#e3b955"/></g>
+      <path d="M-26 10 q34 -18 70 2 q-8 30 -40 30 q-26 0 -30 -32z" fill="#ecc767"/><path d="M-26 10 q20 26 44 24 q-22 10 -44 -24z" fill="#e3b955"/>
+      <clipPath id="cDh"><circle cx="-34" cy="-56" r="44"/></clipPath>
+      <circle cx="-34" cy="-56" r="44" fill="#f6da86"/><g clip-path="url(#cDh)"><circle cx="-18" cy="-40" r="44" fill="#ecc767"/></g>
+      <circle cx="-40" cy="-66" r="7" fill="#3b2a25"/><circle cx="-38" cy="-69" r="2.4" fill="#fff"/><ellipse cx="-56" cy="-46" rx="9" ry="6" fill="#efa99c" opacity=".8"/>
+      <path d="M-78 -54 q-30 -4 -30 10 q20 8 34 2z" fill="#eea25a"/><path d="M-106 -44 q14 8 32 2 q-14 10 -32 -2z" fill="#d98a45"/>
+    </g></g>
+  <!-- ball -->
+  <g transform="translate(980 300) rotate(4)"><ellipse cx="0" cy="96" rx="76" ry="11" fill="#5b4636" opacity=".15" filter="url(#soft2)"/>
+    <clipPath id="cB2"><circle cx="0" cy="8" r="80"/></clipPath>
+    <circle cx="0" cy="8" r="80" fill="#8fbbe0"/><g clip-path="url(#cB2)"><path d="M-80 -30 q80 40 160 0 v40 q-80 40 -160 0z" fill="#fffaf2"/><path d="M-80 50 q80 40 160 0 v40 h-160z" fill="#de6f5b"/><circle cx="34" cy="40" r="84" fill="#2d3a52" opacity=".12"/><ellipse cx="-34" cy="-36" rx="20" ry="14" fill="#fff" opacity=".55"/></g></g>
+  <!-- Coo cheering, close button -->
+  <use href="#coo" transform="translate(30 340) scale(.82)"/>
+  <g filter="url(#lift)"><circle cx="54" cy="52" r="31" fill="#fffaf2"/><path d="M42 40 l24 24 M66 40 l-24 24" stroke="#7b6455" stroke-width="7" stroke-linecap="round"/></g>
+  <g filter="url(#lift)"><rect x="1080" y="24" width="160" height="22" rx="11" fill="#fffaf2"/><rect x="1084" y="28" width="96" height="14" rx="7" fill="#9fc08f"/></g>
+</svg>
+
+<!-- ============ 4. BUILD & RACE (from above) ============ -->
+<svg viewBox="0 0 1280 576">
+  <rect width="1280" height="576" fill="#a5c98d"/>
+  <g fill="#98bf80" opacity=".9"><ellipse cx="200" cy="120" rx="160" ry="70"/><ellipse cx="1050" cy="470" rx="220" ry="90"/><ellipse cx="700" cy="40" rx="200" ry="50"/></g>
+  <g fill="#b3d39c" opacity=".7"><ellipse cx="460" cy="500" rx="180" ry="50"/><ellipse cx="1100" cy="130" rx="130" ry="50"/></g>
+  <!-- pond -->
+  <ellipse cx="1080" cy="300" rx="110" ry="64" fill="#8fbbe0"/><ellipse cx="1074" cy="292" rx="96" ry="52" fill="#a9cde8"/><ellipse cx="1046" cy="276" rx="30" ry="8" fill="#fff" opacity=".5"/>
+  <!-- road: a soft shadow, the edge, the road and a dashed middle -->
+  <path id="road" d="M190 300 C190 150 420 110 560 170 C700 230 760 120 900 120 C1010 120 1010 250 930 320 C850 390 900 470 760 480 C600 492 560 400 420 430 C280 460 190 430 190 300z" fill="none"/>
+  <use href="#road" stroke="#5c7a4c" stroke-width="104" opacity=".25" filter="url(#soft)" transform="translate(6 10)"/>
+  <use href="#road" stroke="#efe6d6" stroke-width="100"/>
+  <use href="#road" stroke="#8f8a86" stroke-width="84"/>
+  <use href="#road" stroke="#f4efe6" stroke-width="5" stroke-dasharray="22 20"/>
+  <!-- start line and flag -->
+  <g transform="translate(190 300)"><rect x="-42" y="-8" width="84" height="16" fill="#fffaf2"/><g fill="#3f3a3a"><rect x="-42" y="-8" width="12" height="8"/><rect x="-18" y="-8" width="12" height="8"/><rect x="6" y="-8" width="12" height="8"/><rect x="30" y="-8" width="12" height="8"/><rect x="-30" y="0" width="12" height="8"/><rect x="-6" y="0" width="12" height="8"/><rect x="18" y="0" width="12" height="8"/></g></g>
+  <!-- trees from above: round canopies throw a shadow down-right -->
+  <g><circle cx="102" cy="132" r="44" fill="#4f6e3f" opacity=".25" filter="url(#soft2)"/><circle cx="92" cy="120" r="44" fill="#7fae6c"/><circle cx="80" cy="106" r="24" fill="#9cc584"/></g>
+  <g><circle cx="676" cy="324" r="50" fill="#4f6e3f" opacity=".25" filter="url(#soft2)"/><circle cx="664" cy="310" r="50" fill="#7fae6c"/><circle cx="650" cy="294" r="28" fill="#9cc584"/></g>
+  <g><circle cx="430" cy="300" r="34" fill="#4f6e3f" opacity=".25" filter="url(#soft2)"/><circle cx="422" cy="292" r="34" fill="#8db57a"/><circle cx="412" cy="282" r="18" fill="#a4c98f"/></g>
+  <g><circle cx="1210" cy="78" r="40" fill="#4f6e3f" opacity=".25" filter="url(#soft2)"/><circle cx="1200" cy="66" r="40" fill="#7fae6c"/><circle cx="1188" cy="54" r="20" fill="#9cc584"/></g>
+  <g opacity=".9"><use href="#fl1" transform="translate(560 300) scale(.9)"/><use href="#fl2" transform="translate(600 320) scale(.9)"/><use href="#fl1" transform="translate(320 540)"/><use href="#fl2" transform="translate(1170 400)"/></g>
+  <!-- three cars from above -->
+  <use href="#carTop" color="#de6f5b" transform="translate(560 170) rotate(24) scale(1.25)"/>
+  <use href="#carTop" color="#8fbbe0" transform="translate(470 150) rotate(12) scale(1.25)"/>
+  <use href="#carTop" color="#f3d27a" transform="translate(372 136) rotate(-2) scale(1.25)"/>
+  <!-- dust puffs behind the red car -->
+  <g fill="#fffaf2" opacity=".7"><circle cx="512" cy="146" r="9"/><circle cx="498" cy="138" r="6"/><circle cx="488" cy="146" r="4"/></g>
+  <!-- UI -->
+  <g filter="url(#lift)"><circle cx="54" cy="52" r="31" fill="#fffaf2"/><path d="M42 40 l24 24 M66 40 l-24 24" stroke="#7b6455" stroke-width="7" stroke-linecap="round"/></g>
+  <g filter="url(#lift)"><rect x="1100" y="490" width="150" height="66" rx="33" fill="#6f9e5e"/><text x="1175" y="535" class="ui" font-size="34" fill="#fffaf2" text-anchor="middle">Go!</text></g>
+  <g filter="url(#lift)"><rect x="440" y="18" width="400" height="56" rx="28" fill="#fffaf2"/><g transform="translate(476 46)"><circle r="14" fill="#de6f5b"/><text x="0" y="6" class="ui" font-size="16" fill="#fffaf2" text-anchor="middle">1</text></g><text x="660" y="56" class="ui" font-size="26" fill="#5a443a" text-anchor="middle">Draw a road, then Go!</text></g>
+  <use href="#coo" transform="translate(70 420) scale(.55)"/>
+</svg>
+</body></html>
