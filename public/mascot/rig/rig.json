@@ -600,6 +600,21 @@
  "look": {
   "x": 28.6,
   "y": 27.4,
-  "margin": "a pupil only reaches the line at the very end of a glance"
+  "margin": "a pupil only reaches the line at the very end of a glance",
+  "restL": [
+   30,
+   12.8
+  ],
+  "restR": [
+   -29,
+   12.8
+  ]
+ },
+ "blink": {
+  "close": 75,
+  "shut": 55,
+  "open": 170,
+  "pivot": 0.12,
+  "double": 0.15
  }
 }

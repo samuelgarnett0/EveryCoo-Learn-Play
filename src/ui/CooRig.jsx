@@ -78,7 +78,10 @@ export function CooRig({ roam = true, size: cssSize = '200px', range = 0.5, entr
       if (!cfg) return;
       // life when nothing else is going on: breathing, blinks, glances
       const breathe = reduced() ? 0 : Math.sin(t * Math.PI * 2 / 3.4);
-      if (tm > L.blinkAt) { L.blinkAt = tm + 2600 + Math.random() * 3200; P.blink.t = 1; setTimeout(() => { P.blink.t = 0; }, 110); }
+      if (tm > L.blinkAt) {     // a blink: quick close, a moment shut, a slower ease open; now and then two
+        const bk = cfg.blink || { close: 75, shut: 55, open: 170, double: .15 }, len = bk.close + bk.shut + bk.open;
+        L.blinks = Math.random() < bk.double ? [tm, tm + len + 90] : [tm]; L.blinkAt = tm + len * L.blinks.length + 2400 + Math.random() * 3400;
+      }
       if (tm > L.glanceAt && tm > L.pointerUntil) {
         L.glanceAt = tm + 1800 + Math.random() * 2600;
         if (!L.busy) { const r = Math.random(); set(r < .55 ? { lookX: 0, lookY: 0 } : { lookX: (Math.random() * 2 - 1) * .6, lookY: (Math.random() * 2 - 1) * .4 }); }
@@ -108,10 +111,26 @@ export function CooRig({ roam = true, size: cssSize = '200px', range = 0.5, entr
       T(G.tail, `rotate(${Math.sin(t * 2.1) * 3 + L.springs.swing[0] * .3} ${J.tail[0]} ${J.tail[1]})`);
       T(G.knot, `rotate(${L.springs.knot[0]} ${J.knot[0]} ${J.knot[1]})`);
       T(G.tuft, `rotate(${L.springs.tuft[0] + Math.sin(t * 2.3) * 2} ${J.tuft[0]} ${J.tuft[1]})`);
-      const lx = Math.max(-1, Math.min(1, P.lookX.v)) * (cfg.look?.x || 16), ly = Math.max(-1, Math.min(1, P.lookY.v)) * (cfg.look?.y || 11); const look = `translate(${lx.toFixed(2)} ${ly.toFixed(2)})`; T(G.pupilL, look); T(G.pupilR, look);
-      const b = 1 - P.blink.v * .9;
-      for (const [k, at] of [['eyeL', cfg.parts.find((p) => p.id === 'eyeL')], ['eyeR', cfg.parts.find((p) => p.id === 'eyeR')]]) {
-        T(G[k], `translate(0 ${at.y}) scale(1 ${b}) translate(0 ${-at.y})`);
+      // pupils: at rest exactly where the picture has them; a look carries both to the same side of their eyes
+      const lk = cfg.look || { x: 16, y: 11, restL: [0, 0], restR: [0, 0] };
+      const toward = (rest, room, v) => (v >= 0 ? rest + (room - rest) * v : rest + (-room - rest) * -v);
+      const vx = Math.max(-1, Math.min(1, P.lookX.v)), vy = Math.max(-1, Math.min(1, P.lookY.v));
+      for (const [k, r] of [['pupilL', lk.restL], ['pupilR', lk.restR]]) T(G[k], `translate(${toward(r[0], lk.x, vx).toFixed(2)} ${toward(r[1], lk.y, vy).toFixed(2)})`);
+      // blink: how shut the eyes are now (0 open, 1 shut)
+      let shut = 0;
+      if (L.blinks) {
+        const bk = cfg.blink || { close: 75, shut: 55, open: 170 };
+        for (const st of L.blinks) {
+          const e = tm - st;
+          if (e < 0) continue;
+          const c = e < bk.close ? (e / bk.close) ** 2 : e < bk.close + bk.shut ? 1 : e < bk.close + bk.shut + bk.open ? 1 - (1 - (1 - (e - bk.close - bk.shut) / bk.open) ** 2) : 0;
+          shut = Math.max(shut, c);
+        }
+      }
+      for (const side of ['L', 'R']) {
+        const ep = cfg.parts.find((p) => p.id === `eye${side}`), eb = box(ep), py = eb.cy + eb.h * ((cfg.blink?.pivot) || .12);
+        T(G[`eye${side}`], `translate(0 ${py}) scale(1 ${1 - shut * .94}) translate(0 ${-py})`);
+        if (G[`lid${side}`]) G[`lid${side}`].style.opacity = shut > .7 ? (shut - .7) / .3 : 0;
       }
       T(G.brows, `translate(0 ${-P.brow.v * 24})`);
       const o = cfg.face.open; T(G.jaw, `translate(0 ${P.beak.v * 46})`); if (G.mouth) G.mouth.setAttribute('transform', `translate(${o.mouthAt[0]} ${o.mouthAt[1]}) scale(1 ${.25 + P.beak.v * .9}) translate(${-o.mouthAt[0]} ${-o.mouthAt[1]})`);
@@ -244,7 +263,7 @@ export function CooRig({ roam = true, size: cssSize = '200px', range = 0.5, entr
     const e = byId[side === 'L' ? 'eyeL' : 'eyeR'];
     const m = eyes === 'wink' ? (side === 'R' ? 'happy' : 'open') : eyes;
     if (m === 'happy' || m === 'sleepy') { const f = w[m]; return <Img p={{ img: f.img, w: f.w, x: e.x, y: e.y + f.dy, pivot: [.5, .5] }} />; }
-    return <g ref={reg(`eye${side}`)}><Img p={e} /><g mask={`url(#cooEye${side})`}><g ref={reg(`pupil${side}`)}><Img p={byId[`pupil${side}`]} /></g></g><Img p={{ ...e, img: 'eye-line' }} /></g>;
+    const sl = w.sleepy; return <><g ref={reg(`eye${side}`)}><Img p={e} /><g mask={`url(#cooEye${side})`}><g ref={reg(`pupil${side}`)}><Img p={byId[`pupil${side}`]} /></g></g><Img p={{ ...e, img: 'eye-line' }} /></g><g ref={reg(`lid${side}`)} style={{ opacity: 0 }}><Img p={{ img: sl.img, w: sl.w, x: e.x, y: box(e).cy + box(e).h * ((cfg.blink?.pivot) || .12), pivot: [.5, .5] }} /></g></>;
   };
   const dangle = (d, key) => { if (!d) return null; const b = box(d); return <g ref={reg(key)} data-px={b.px} data-py={b.py}><Img p={d} cls="cw" /></g>; };
   const shoe = (side) => {
