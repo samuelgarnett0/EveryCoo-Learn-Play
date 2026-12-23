@@ -108,7 +108,7 @@ export function CooRig({ roam = true, size: cssSize = '200px', range = 0.5, entr
       T(G.tail, `rotate(${Math.sin(t * 2.1) * 3 + L.springs.swing[0] * .3} ${J.tail[0]} ${J.tail[1]})`);
       T(G.knot, `rotate(${L.springs.knot[0]} ${J.knot[0]} ${J.knot[1]})`);
       T(G.tuft, `rotate(${L.springs.tuft[0] + Math.sin(t * 2.3) * 2} ${J.tuft[0]} ${J.tuft[1]})`);
-      const lx = P.lookX.v * 15, ly = P.lookY.v * 10; T(G.pupilL, `translate(${lx} ${ly})`); T(G.pupilR, `translate(${lx} ${ly})`);
+      const lx = Math.max(-1, Math.min(1, P.lookX.v)) * 16, ly = Math.max(-1, Math.min(1, P.lookY.v)) * 11; const look = `translate(${lx.toFixed(2)} ${ly.toFixed(2)})`; T(G.pupilL, look); T(G.pupilR, look);
       const b = 1 - P.blink.v * .9;
       for (const [k, at] of [['eyeL', cfg.parts.find((p) => p.id === 'eyeL')], ['eyeR', cfg.parts.find((p) => p.id === 'eyeR')]]) {
         T(G[k], `translate(0 ${at.y}) scale(1 ${b}) translate(0 ${-at.y})`);
@@ -254,7 +254,7 @@ export function CooRig({ roam = true, size: cssSize = '200px', range = 0.5, entr
   const wingArt = (side) => (mode.up[side] ? <Img p={{ ...cfg.raised[side], at: cfg.joints[side] }} /> : <Img p={byId[side]} />);
   const o = w.open;
   const tint = wear.colour === 'rainbow' ? 'none' : part('colour', wear.colour)[2] || 'none';
-  const eyeClip = (side) => { const e = box(byId[side === 'L' ? 'eyeL' : 'eyeR']); return <mask id={`cooEye${side}`} maskUnits="userSpaceOnUse" x={e.x0} y={e.y0} width={e.w} height={e.h}><image href={`${R}eye-mask.webp`} x={e.x0} y={e.y0} width={e.w} height={e.h} /></mask>; };
+  const eyeClip = (side) => { const ep = byId[side === 'L' ? 'eyeL' : 'eyeR'], e = box(ep); return <mask id={`cooEye${side}`} maskUnits="userSpaceOnUse" x={e.x0 - 4} y={e.y0 - 4} width={e.w + 8} height={e.h + 8}><image href={`${R}eye-mask.webp`} x={e.x0} y={e.y0} width={e.w} height={e.h} transform={ep.flip ? `translate(${2 * e.cx} 0) scale(-1 1)` : undefined} /></mask>; };
 
   return (
     <div class={`coo-stage coo-rigged ${cls} ${wear.colour === 'rainbow' ? 'coo-rainbow' : ''}`} style={{ '--coo-tint': tint, '--coo-h': cssSize }}>

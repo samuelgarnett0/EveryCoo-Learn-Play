@@ -171,13 +171,14 @@
     0.5,
     0.5
    ],
-   "parent": "head"
+   "parent": "head",
+   "flip": true
   },
   {
    "id": "pupilL",
    "img": "pupil",
-   "x": 860,
-   "y": 702,
+   "x": 831,
+   "y": 689,
    "w": 110,
    "r": 0,
    "pivot": [
@@ -190,8 +191,8 @@
   {
    "id": "pupilR",
    "img": "pupil",
-   "x": 1186,
-   "y": 702,
+   "x": 1215,
+   "y": 689,
    "w": 110,
    "r": 0,
    "pivot": [
@@ -199,7 +200,8 @@
     0.5
    ],
    "parent": "head",
-   "h": 158
+   "h": 158,
+   "flip": true
   },
   {
    "id": "browL",
