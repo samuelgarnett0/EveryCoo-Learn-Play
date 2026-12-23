@@ -158,7 +158,8 @@
     0.5,
     0.5
    ],
-   "parent": "head"
+   "parent": "head",
+   "flip": false
   },
   {
    "id": "eyeR",
@@ -172,27 +173,13 @@
     0.5
    ],
    "parent": "head",
-   "flip": true
+   "flip": false
   },
   {
    "id": "pupilL",
    "img": "pupil",
    "x": 831,
-   "y": 689,
-   "w": 110,
-   "r": 0,
-   "pivot": [
-    0.5,
-    0.5
-   ],
-   "parent": "head",
-   "h": 158
-  },
-  {
-   "id": "pupilR",
-   "img": "pupil",
-   "x": 1215,
-   "y": 689,
+   "y": 689.2,
    "w": 110,
    "r": 0,
    "pivot": [
@@ -201,7 +188,22 @@
    ],
    "parent": "head",
    "h": 158,
-   "flip": true
+   "flip": false
+  },
+  {
+   "id": "pupilR",
+   "img": "pupil",
+   "x": 1215,
+   "y": 689.2,
+   "w": 110,
+   "r": 0,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "parent": "head",
+   "h": 158,
+   "flip": false
   },
   {
    "id": "browL",
@@ -594,5 +596,10 @@
    -18,
    18
   ]
+ },
+ "look": {
+  "x": 28.6,
+  "y": 27.4,
+  "margin": "a pupil only reaches the line at the very end of a glance"
  }
 }
