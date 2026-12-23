@@ -49,14 +49,14 @@ export function CooRig({ roam = true, size: cssSize = '200px', range = 0.5, entr
   const wear = useStore((s) => currentChild(s).cooLook) || {};
   const g = useRef({});            // the moving groups
   const reg = (k) => (e) => { g.current[k] = e; };
-  const [mode, setMode] = useState({ eyes: 'open', mouth: false, up: { wingL: false, wingR: false } });
+  const [mode, setMode] = useState({ eyes: 'open', mouth: false });
   const live = useRef(null);
   if (!live.current) {
     // every animated value: where it is (v) and where it's going (t), and how fast it gets there (k)
     const P = {}; const def = (n, v, k = 10) => { P[n] = { v, t: v, k }; };
     def('x', 0, 4); def('y', 0, 14); def('sq', 1, 18); def('flip', 1, 12); def('lean', 0, 6);
     def('tilt', 0, 7); def('nod', 0, 8); def('turn', 0, 6); def('lookX', 0, 6); def('lookY', 0, 6);
-    def('wingL', 0, 9); def('wingR', 0, 9); def('blink', 0, 40); def('beak', 0, 22); def('brow', 0, 8);
+    def('wingL', 0, 9); def('wingR', 0, 9); def('offL', 0, 8); def('offR', 0, 8); def('blink', 0, 40); def('beak', 0, 22); def('brow', 0, 8);
     def('legL', 0, 16); def('legR', 0, 16); def('scale', 1, 10); def('fade', 1, 8);
     live.current = { P, springs: { tassel: [0, 0], dangle: [0, 0], knot: [0, 0], tuft: [0, 0], swing: [0, 0] }, run: 0, glanceAt: 0, blinkAt: 0, pointerUntil: 0 };
   }
@@ -65,7 +65,17 @@ export function CooRig({ roam = true, size: cssSize = '200px', range = 0.5, entr
   const now = (o) => { for (const k in o) if (P[k]) { P[k].t = o[k]; P[k].v = o[k]; } };
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const face = (m) => setMode((s) => (s.eyes === m.eyes && s.mouth === m.mouth ? s : { ...s, ...m }));
-  const raise = (side, on) => setMode((s) => (s.up[side] === on ? s : { ...s, up: { ...s.up, [side]: on } }));
+  // lifting a wing: its folded drawing turns up and blends into the raised drawing (no snap from one to the other)
+  const raise = (side, on) => set({ [side === 'wingL' ? 'offL' : 'offR']: on ? 100 : 0 });
+  // a timed move with easing, run frame by frame (stops if something else starts)
+  const EASE = { out: (t) => 1 - (1 - t) ** 3, in: (t) => t * t * t, inOut: (t) => (t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2),
+    outQuad: (t) => 1 - (1 - t) ** 2, inQuad: (t) => t * t, back: (t) => { const c = 1.5; return 1 + (c + 1) * (t - 1) ** 3 + c * (t - 1) ** 2; } };
+  const tween = (ms, fn) => new Promise((res) => {
+    const me = L.run, st = performance.now();
+    const tick = () => { if (me !== L.run) return res(); const t = Math.min(1, (performance.now() - st) / ms); fn(t); if (t < 1) requestAnimationFrame(tick); else res(); };
+    requestAnimationFrame(tick);
+  });
+  const mix = (a, b, t) => a + (b - a) * t;
 
   // ---------- the frame loop ----------
   useEffect(() => {
@@ -105,8 +115,11 @@ export function CooRig({ roam = true, size: cssSize = '200px', range = 0.5, entr
       const bj = J.body; T(G.body, `rotate(${P.lean.v} ${bj[0]} ${bj[1]}) translate(${bj[0]} ${bj[1]}) scale(${1 - breathe * .006} ${1 + breathe * .012}) translate(${-bj[0]} ${-bj[1]})`);
       const hj = J.head; T(G.head, `translate(${P.turn.v * 10} ${breathe * -4 + P.nod.v * 12}) rotate(${P.tilt.v} ${hj[0]} ${hj[1]})`);
       T(G.feat, `translate(${P.turn.v * 38} ${P.nod.v * 22})`);
-      T(G.wingL, `rotate(${P.wingL.v} ${J.wingL[0]} ${J.wingL[1]})`);
-      T(G.wingR, `rotate(${-P.wingR.v} ${J.wingR[0]} ${J.wingR[1]})`);
+      for (const [side, ang, off, sgn] of [['wingL', P.wingL.v, P.offL.v, 1], ['wingR', P.wingR.v, P.offR.v, -1]]) {
+        const e = ang + off, up = Math.max(0, Math.min(1, (e - 30) / 45)), j = J[side];
+        T(G[side], `rotate(${sgn * e} ${j[0]} ${j[1]})`); if (G[side]) G[side].style.opacity = 1 - up;
+        const u = G[`${side}Up`]; T(u, `rotate(${sgn * (e - 100)} ${j[0]} ${j[1]})`); if (u) u.style.opacity = up;
+      }
       T(G.legL, `translate(0 ${-P.legL.v})`); T(G.legR, `translate(0 ${-P.legR.v})`);
       T(G.tail, `rotate(${Math.sin(t * 2.1) * 3 + L.springs.swing[0] * .3} ${J.tail[0]} ${J.tail[1]})`);
       T(G.knot, `rotate(${L.springs.knot[0]} ${J.knot[0]} ${J.knot[1]})`);
@@ -160,17 +173,26 @@ export function CooRig({ roam = true, size: cssSize = '200px', range = 0.5, entr
     while (performance.now() < end) { set({ beak: .35 + Math.random() * .65 }); await wait(110 + Math.random() * 60); set({ beak: .05 }); await wait(70 + Math.random() * 50); }
     set({ beak: 0 }); await wait(120); face({ mouth: false });
   };
+  // a hop: crouch to get ready, stretch as he springs up, hang for a moment, fall, squash on landing, bounce back
   const hop = async (h = 220, happy = true) => {
     if (reduced()) { if (happy) face({ eyes: 'happy' }); await wait(500); return; }
-    set({ sq: .86, wingL: 10, wingR: 10 }); await wait(160);
+    const w0 = P.wingL.v, w1 = P.wingR.v;
+    await tween(150, (t) => { const e = EASE.out(t); now({ sq: mix(1, .85, e), wingL: mix(w0, 12, e), wingR: mix(w1, 12, e), y: 0 }); });
     if (happy) face({ eyes: 'happy' });
-    set({ sq: 1.1, y: h, wingL: 70, wingR: 70 }); await wait(260);
-    set({ sq: 1, y: 0 }); await wait(260);
-    set({ sq: .88, wingL: 8, wingR: 8 }); await wait(120); set({ sq: 1, wingL: 0, wingR: 0 }); await wait(160);
+    await tween(250, (t) => { const e = EASE.outQuad(t); now({ y: h * e, sq: t < .45 ? mix(.85, 1.13, EASE.out(t / .45)) : mix(1.13, 1, EASE.inOut((t - .45) / .55)), wingL: mix(12, 72, e), wingR: mix(12, 72, e) }); });
+    await tween(80, (t) => { now({ y: h * (1 + .02 * Math.sin(t * Math.PI)) }); });
+    await tween(230, (t) => { const e = EASE.inQuad(t); now({ y: h * (1 - e), sq: mix(1, 1.07, e), wingL: mix(72, 22, t), wingR: mix(72, 22, t) }); });
+    await tween(90, (t) => { const e = EASE.out(t); now({ y: 0, sq: mix(1.07, .86, e), wingL: mix(22, 8, e), wingR: mix(22, 8, e) }); });
+    await tween(280, (t) => { const e = EASE.back(t); now({ sq: mix(.86, 1, e), wingL: mix(8, 0, EASE.out(t)), wingR: mix(8, 0, EASE.out(t)) }); });
   };
+  // a wave: the wing sweeps up with a little overshoot, waves in an easy rhythm while he sways the other way and
+  // tilts his head to it, then comes down softly
   const wave = async (side = 'wingR', times = 4) => {
-    raise(side, true); for (let i = 0; i < times; i++) { set({ [side]: i % 2 ? -12 : 14 }); await wait(230); }
-    set({ [side]: 0 }); await wait(120); raise(side, false);
+    const off = side === 'wingL' ? 'offL' : 'offR', dir = side === 'wingR' ? 1 : -1, tilt0 = P.tilt.v, lean0 = P.lean.v;
+    await tween(360, (t) => { const e = EASE.back(t); now({ [off]: 100 * e, [side]: 10 * EASE.out(t), tilt: mix(tilt0, -5 * dir, EASE.out(t)) }); });
+    const ms = times * 330;
+    await tween(ms, (t) => { const s = Math.sin(t * Math.PI * times); const fade = Math.min(1, t * 6, (1 - t) * 6); now({ [side]: 10 + 16 * s * fade, lean: lean0 - 2.5 * dir * s * fade, tilt: -5 * dir + 2 * s * fade }); });
+    await tween(420, (t) => { const e = EASE.inOut(t); now({ [off]: 100 * (1 - e), [side]: 10 * (1 - e), tilt: mix(-5 * dir, 0, e), lean: mix(lean0, 0, e) }); });
   };
   const ACTIONS = {
     wave: async () => { face({ eyes: 'happy' }); set({ tilt: -4 }); await Promise.all([wave('wingR', 6), talk(700)]); set({ tilt: 0 }); face({ eyes: 'open' }); },
@@ -270,7 +292,6 @@ export function CooRig({ roam = true, size: cssSize = '200px', range = 0.5, entr
     if (!feet) return null; const leg = byId[side === 'L' ? 'legL' : 'legR'];
     return <Img p={{ img: feet.img, w: feet.w, at: [leg.x, cfg.ground + 8], pivot: [.5, 1], flip: side === 'R' }} cls="cw" />;
   };
-  const wingArt = (side) => (mode.up[side] ? <Img p={{ ...cfg.raised[side], at: cfg.joints[side] }} /> : <Img p={byId[side]} />);
   const o = w.open;
   const tint = wear.colour === 'rainbow' ? 'none' : part('colour', wear.colour)[2] || 'none';
   const eyeClip = (side) => { const ep = byId[side === 'L' ? 'eyeL' : 'eyeR'], e = box(ep); return <mask id={`cooEye${side}`} maskUnits="userSpaceOnUse" x={e.x0 - 4} y={e.y0 - 4} width={e.w + 8} height={e.h + 8}><image href={`${R}eye-mask.webp`} x={e.x0} y={e.y0} width={e.w} height={e.h} transform={ep.flip ? `translate(${2 * e.cx} 0) scale(-1 1)` : undefined} /></mask>; };
@@ -287,8 +308,8 @@ export function CooRig({ roam = true, size: cssSize = '200px', range = 0.5, entr
             <g ref={reg('legR')}>{feet ? shoe('R') : <Img p={byId.legR} />}</g>
             <g ref={reg('body')}>
               <g ref={reg('tail')}><Img p={byId.tail} /></g>
-              {!mode.up.wingL && <g ref={reg('wingL')}>{wingArt('wingL')}</g>}
-              {!mode.up.wingR && <g ref={reg('wingR')}>{wingArt('wingR')}</g>}
+              <g ref={reg('wingL')}><Img p={byId.wingL} /></g>
+              <g ref={reg('wingR')}><Img p={byId.wingR} /></g>
               <Img p={byId.body} />
               {!neck && <><g ref={reg('knot')}><Img p={byId.knot} /></g><Img p={byId.scarfV} /><Img p={byId.scarfBand} /></>}
               {neck && (neck.swing
@@ -311,8 +332,8 @@ export function CooRig({ roam = true, size: cssSize = '200px', range = 0.5, entr
                 </g>
                 {hat && <><Img p={hat} cls="cw" />{dangle(hat.dangle, 'dangleHat')}</>}
               </g>
-              {mode.up.wingL && <g ref={reg('wingL')}>{wingArt('wingL')}</g>}
-              {mode.up.wingR && <g ref={reg('wingR')}>{wingArt('wingR')}</g>}
+              <g ref={reg('wingLUp')} style={{ opacity: 0 }}><Img p={{ ...cfg.raised.wingL, at: cfg.joints.wingL }} /></g>
+              <g ref={reg('wingRUp')} style={{ opacity: 0 }}><Img p={{ ...cfg.raised.wingR, at: cfg.joints.wingR }} /></g>
             </g>
           </g></g>
         </svg>
