@@ -1,0 +1,301 @@
+// Coo as a puppet: one drawing in pieces (public/mascot/rig, Brief H), every joint moved in code, so he breathes,
+// blinks, looks at your finger, waves, hops with squash and stretch, walks and talks smoothly, and what he wears
+// rides on the right piece (hats on his head, shoes on his feet) with dangly bits (a tassel, a medal) swinging on
+// springs. rig.json says where each piece sits on the reference drawing and where its joint is.
+import { useEffect, useRef, useState } from 'preact/hooks';
+import { useStore, currentChild } from '../lib/store.js';
+import { part } from './cooLook.js';
+import { Art } from '../lib/art.jsx';
+
+const R = './mascot/rig/';
+let cfg = null; const size = {};
+/** Resolves to the rig (or null when this build has none: the 3D build shows rendered frames instead). */
+export const rigReady = fetch(`${R}rig.json`).then((r) => (r.ok ? r.json() : null)).then(async (c) => {
+  if (!c || c.disabled || !c.parts) return null;
+  const names = new Set(c.parts.map((p) => p.img));
+  Object.values(c.raised).forEach((p) => names.add(p.img));
+  ['happy', 'sleepy'].forEach((k) => names.add(c.face[k].img));
+  const o = c.face.open; [o.top, o.bottom, o.mouth].forEach((n) => names.add(n));
+  Object.values(c.wear).forEach((slot) => Object.values(slot).forEach((it) => { names.add(it.img); if (it.dangle) names.add(it.dangle.img); }));
+  await Promise.all([...names].map((n) => load(n)));
+  cfg = c; return c;
+}).catch(() => null);
+function load(n) {
+  if (size[n]) return Promise.resolve();
+  return new Promise((res) => { const i = new Image(); i.onload = () => { size[n] = [i.naturalWidth, i.naturalHeight]; res(); }; i.onerror = res; i.src = `${R}${n}.webp`; });
+}
+
+// the box Coo stands in, in drawing units (same shape as the old picture frames, so screens lay out the same)
+const BOX_H = 1872, BOX_W = Math.round(BOX_H * 490 / 343), FOOT_X = BOX_W * 0.41, GROUND = BOX_H * 0.937;
+
+/** Where a piece's picture goes: from its centre (x, y) or from where its joint should be (at). */
+function box(p) {
+  const [nw, nh] = size[p.img] || [100, 100]; const w = p.w, h = w * nh / nw;
+  let x0, y0;
+  if (p.at) { x0 = p.at[0] - p.pivot[0] * w; y0 = p.at[1] - p.pivot[1] * h; } else { x0 = p.x - w / 2; y0 = p.y - h / 2; }
+  return { x0, y0, w, h, px: x0 + p.pivot[0] * w, py: y0 + p.pivot[1] * h, cx: x0 + w / 2, cy: y0 + h / 2 };
+}
+const Img = ({ p, cls = 'cp', style }) => {
+  const b = box(p);
+  return <image href={`${R}${p.img}.webp`} x={b.x0} y={b.y0} width={b.w} height={b.h} class={cls} style={style}
+    transform={`${p.flip ? `translate(${2 * b.cx} 0) scale(-1 1) ` : ''}${p.r ? `rotate(${p.r} ${b.cx} ${b.cy})` : ''}`} />;
+};
+
+const isNight = () => { const h = new Date().getHours(); return h >= 19 || h < 7; };
+const reduced = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pick = (a) => a[Math.floor(Math.random() * a.length)];
+
+export function CooRig({ roam = true, size: cssSize = '200px', range = 0.5, entrance = false, class: cls = '', hooks }) {
+  const wear = useStore((s) => currentChild(s).cooLook) || {};
+  const g = useRef({});            // the moving groups
+  const reg = (k) => (e) => { g.current[k] = e; };
+  const [mode, setMode] = useState({ eyes: 'open', mouth: false, up: { wingL: false, wingR: false } });
+  const live = useRef(null);
+  if (!live.current) {
+    // every animated value: where it is (v) and where it's going (t), and how fast it gets there (k)
+    const P = {}; const def = (n, v, k = 10) => { P[n] = { v, t: v, k }; };
+    def('x', 0, 4); def('y', 0, 14); def('sq', 1, 18); def('flip', 1, 12); def('lean', 0, 6);
+    def('tilt', 0, 7); def('nod', 0, 8); def('turn', 0, 6); def('lookX', 0, 9); def('lookY', 0, 9);
+    def('wingL', 0, 9); def('wingR', 0, 9); def('blink', 0, 40); def('beak', 0, 22); def('brow', 0, 8);
+    def('legL', 0, 16); def('legR', 0, 16); def('scale', 1, 10); def('fade', 1, 8);
+    live.current = { P, springs: { tassel: [0, 0], dangle: [0, 0], knot: [0, 0], tuft: [0, 0], swing: [0, 0] }, run: 0, glanceAt: 0, blinkAt: 0, pointerUntil: 0 };
+  }
+  const L = live.current, P = L.P;
+  const set = (o) => { for (const k in o) if (P[k]) P[k].t = o[k]; };
+  const now = (o) => { for (const k in o) if (P[k]) { P[k].t = o[k]; P[k].v = o[k]; } };
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const face = (m) => setMode((s) => (s.eyes === m.eyes && s.mouth === m.mouth ? s : { ...s, ...m }));
+  const raise = (side, on) => setMode((s) => (s.up[side] === on ? s : { ...s, up: { ...s.up, [side]: on } }));
+
+  // ---------- the frame loop ----------
+  useEffect(() => {
+    let raf = 0, last = performance.now(), prev = { x: 0, y: 0, tilt: 0, lean: 0 }, vel = { x: 0, y: 0 };
+    const step = (tm) => {
+      raf = requestAnimationFrame(step);
+      if (document.hidden) { last = tm; return; }
+      const dt = Math.min(0.05, (tm - last) / 1000); last = tm; const t = tm / 1000;
+      for (const k in P) { const p = P[k]; p.v += (p.t - p.v) * (1 - Math.exp(-dt * p.k)); }
+      if (!cfg) return;
+      // life when nothing else is going on: breathing, blinks, glances
+      const breathe = reduced() ? 0 : Math.sin(t * Math.PI * 2 / 3.4);
+      if (tm > L.blinkAt) { L.blinkAt = tm + 2600 + Math.random() * 3200; P.blink.t = 1; setTimeout(() => { P.blink.t = 0; }, 110); }
+      if (tm > L.glanceAt && tm > L.pointerUntil) {
+        L.glanceAt = tm + 1800 + Math.random() * 2600;
+        if (!L.busy) { const r = Math.random(); set(r < .45 ? { lookX: 0, lookY: 0 } : { lookX: (Math.random() * 2 - 1) * .8, lookY: (Math.random() * 2 - 1) * .5 }); }
+      }
+      // how fast he's moving: drives the dangly bits
+      const ax = (P.x.v - prev.x) / dt - vel.x, ay = (P.y.v - prev.y) / dt - vel.y;
+      vel = { x: (P.x.v - prev.x) / dt, y: (P.y.v - prev.y) / dt };
+      const headSpin = (P.tilt.v - prev.tilt) / dt + (P.lean.v - prev.lean) / dt;
+      prev = { x: P.x.v, y: P.y.v, tilt: P.tilt.v, lean: P.lean.v };
+      for (const [k, s] of Object.entries(L.springs)) {
+        const stiff = { tassel: 60, dangle: 45, knot: 70, tuft: 90, swing: 55 }[k], damp = { tassel: 3, dangle: 3.5, knot: 5, tuft: 6, swing: 4 }[k];
+        const push = (-ax * 0.004 - headSpin * 0.25 * (k === 'tuft' || k === 'tassel' ? 1 : .5)) * (k === 'tuft' ? .6 : 1) + (k === 'knot' ? Math.sin(t * 1.7) * 2 : 0);
+        s[1] += (-stiff * s[0] - damp * s[1] + push * 8) * dt; s[0] += s[1] * dt; s[0] = Math.max(-35, Math.min(35, s[0]));
+      }
+      const J = cfg.joints, G = g.current;
+      const T = (el, v) => el && el.setAttribute('transform', v);
+      const [fx, gy] = J.root, sq = P.sq.v, sx = 1 + (1 - sq) * .8;
+      T(G.all, `translate(${FOOT_X - fx} ${GROUND - gy})`);
+      T(G.root, `translate(${P.x.v} ${-P.y.v}) translate(${fx} ${gy}) scale(${P.flip.v * sx * P.scale.v} ${sq * P.scale.v}) translate(${-fx} ${-gy})`);
+      if (G.root) G.root.style.opacity = P.fade.v;
+      const bj = J.body; T(G.body, `rotate(${P.lean.v} ${bj[0]} ${bj[1]}) translate(${bj[0]} ${bj[1]}) scale(${1 - breathe * .006} ${1 + breathe * .012}) translate(${-bj[0]} ${-bj[1]})`);
+      const hj = J.head; T(G.head, `translate(${P.turn.v * 10} ${breathe * -4 + P.nod.v * 12}) rotate(${P.tilt.v} ${hj[0]} ${hj[1]})`);
+      T(G.feat, `translate(${P.turn.v * 38} ${P.nod.v * 22})`);
+      T(G.wingL, `rotate(${P.wingL.v} ${J.wingL[0]} ${J.wingL[1]})`);
+      T(G.wingR, `rotate(${-P.wingR.v} ${J.wingR[0]} ${J.wingR[1]})`);
+      T(G.legL, `translate(0 ${-P.legL.v})`); T(G.legR, `translate(0 ${-P.legR.v})`);
+      T(G.tail, `rotate(${Math.sin(t * 2.1) * 3 + L.springs.swing[0] * .3} ${J.tail[0]} ${J.tail[1]})`);
+      T(G.knot, `rotate(${L.springs.knot[0]} ${J.knot[0]} ${J.knot[1]})`);
+      T(G.tuft, `rotate(${L.springs.tuft[0] + Math.sin(t * 2.3) * 2} ${J.tuft[0]} ${J.tuft[1]})`);
+      const lx = P.lookX.v * 24, ly = P.lookY.v * 20; T(G.pupilL, `translate(${lx} ${ly})`); T(G.pupilR, `translate(${lx} ${ly})`);
+      const b = 1 - P.blink.v * .9;
+      for (const [k, at] of [['eyeL', cfg.parts.find((p) => p.id === 'eyeL')], ['eyeR', cfg.parts.find((p) => p.id === 'eyeR')]]) {
+        T(G[k], `translate(0 ${at.y}) scale(1 ${b}) translate(0 ${-at.y})`);
+      }
+      T(G.brows, `translate(0 ${-P.brow.v * 24})`);
+      const o = cfg.face.open; T(G.jaw, `translate(0 ${P.beak.v * 46})`); if (G.mouth) G.mouth.setAttribute('transform', `translate(${o.mouthAt[0]} ${o.mouthAt[1]}) scale(1 ${.25 + P.beak.v * .9}) translate(${-o.mouthAt[0]} ${-o.mouthAt[1]})`);
+      for (const k of ['dangleHat', 'dangleNeck']) { const el = G[k]; if (el) { const a = el.dataset; T(el, `rotate(${(k === 'dangleHat' ? L.springs.tassel[0] : L.springs.dangle[0])} ${a.px} ${a.py})`); } }
+      if (G.swing) T(G.swing, `rotate(${L.springs.swing[0] * .35} ${G.swing.dataset.px} ${G.swing.dataset.py})`);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, []);
+
+  // ---------- he looks at your finger ----------
+  useEffect(() => {
+    const on = (e) => {
+      const r = g.current.svg?.getBoundingClientRect(); if (!r || !r.width) return;
+      const cx = r.left + r.width * .41, cy = r.top + r.height * .35;
+      const dx = (e.clientX - cx) / Math.max(innerWidth * .5, 1), dy = (e.clientY - cy) / Math.max(innerHeight * .6, 1);
+      set({ lookX: Math.max(-1, Math.min(1, dx * 1.6)) * P.flip.v, lookY: Math.max(-.8, Math.min(.9, dy * 1.4)) });
+      L.pointerUntil = performance.now() + 1600;
+    };
+    addEventListener('pointerdown', on, { passive: true }); addEventListener('pointermove', on, { passive: true });
+    return () => { removeEventListener('pointerdown', on); removeEventListener('pointermove', on); };
+  }, []);
+
+  // ---------- things he does ----------
+  const talk = async (ms) => {
+    face({ mouth: true }); const end = performance.now() + ms;
+    while (performance.now() < end) { set({ beak: .35 + Math.random() * .65 }); await wait(110 + Math.random() * 60); set({ beak: .05 }); await wait(70 + Math.random() * 50); }
+    set({ beak: 0 }); await wait(120); face({ mouth: false });
+  };
+  const hop = async (h = 220, happy = true) => {
+    if (reduced()) { if (happy) face({ eyes: 'happy' }); await wait(500); return; }
+    set({ sq: .86, wingL: 10, wingR: 10 }); await wait(160);
+    if (happy) face({ eyes: 'happy' });
+    set({ sq: 1.1, y: h, wingL: 70, wingR: 70 }); await wait(260);
+    set({ sq: 1, y: 0 }); await wait(260);
+    set({ sq: .88, wingL: 8, wingR: 8 }); await wait(120); set({ sq: 1, wingL: 0, wingR: 0 }); await wait(160);
+  };
+  const wave = async (side = 'wingR', times = 4) => {
+    raise(side, true); for (let i = 0; i < times; i++) { set({ [side]: i % 2 ? -12 : 14 }); await wait(230); }
+    set({ [side]: 0 }); await wait(120); raise(side, false);
+  };
+  const ACTIONS = {
+    wave: async () => { face({ eyes: 'happy' }); set({ tilt: -4 }); await Promise.all([wave('wingR', 6), talk(700)]); set({ tilt: 0 }); face({ eyes: 'open' }); },
+    hello: async () => { set({ brow: 1 }); await Promise.all([wave('wingR', 5), talk(900)]); set({ brow: 0 }); await hop(120); face({ eyes: 'open' }); },
+    hop: async () => { await hop(); await wait(200); face({ eyes: 'open' }); },
+    bigHop: async () => { await hop(300); await hop(180); face({ eyes: 'open' }); },
+    spin: async () => {
+      set({ sq: .86 }); await wait(160); face({ eyes: 'happy' }); set({ sq: 1.1, y: 300, wingL: 80, wingR: 80 });
+      for (const f of [-1, 1]) { set({ flip: f }); await wait(200); }
+      set({ y: 0, sq: 1 }); await wait(260); set({ sq: .88 }); await wait(120);
+      set({ sq: 1, wingL: 60, wingR: 60 }); await talk(500); set({ lean: 12, nod: 1, wingL: 10, wingR: 10 }); await wait(700); set({ lean: 0, nod: 0, wingL: 0, wingR: 0 }); face({ eyes: 'open' });
+    },
+    dance: async () => { face({ eyes: 'happy' }); for (let i = 0; i < 6; i++) { set({ lean: i % 2 ? -8 : 8, wingL: i % 2 ? 60 : 10, wingR: i % 2 ? 10 : 60, y: 40 }); await wait(220); set({ y: 0 }); await wait(160); } set({ lean: 0, wingL: 0, wingR: 0 }); face({ eyes: 'open' }); },
+    peekaboo: async () => {
+      raise('wingL', true); raise('wingR', true); set({ wingL: -38, wingR: -38, nod: .6 }); face({ eyes: 'sleepy' }); await wait(1300);
+      set({ wingL: 30, wingR: 30, nod: -.3, brow: 1, scale: 1.06 }); face({ eyes: 'open', mouth: true }); set({ beak: 1 }); hooks?.noise?.(); await wait(500);
+      set({ scale: 1, beak: 0, brow: 0 }); face({ eyes: 'happy', mouth: false }); await wait(500); raise('wingL', false); raise('wingR', false); set({ wingL: 0, wingR: 0, nod: 0 }); await talk(500); face({ eyes: 'open' });
+    },
+    think: async () => {
+      L.busy = true; set({ tilt: -9, lookX: .5, lookY: -.8, brow: 1, wingR: 28 }); await wait(1600);
+      set({ lookX: -.4 }); await wait(700); set({ tilt: 0, brow: 1.4, lookY: 0, lookX: 0 }); hooks?.burst?.(['💡', '✨'], 3); L.busy = false; await hop(110);
+      set({ wingR: 0, brow: 0 }); face({ eyes: 'open' });
+    },
+    read: async () => { L.busy = true; set({ nod: 1, lookY: .9, lookX: 0 }); for (let i = 0; i < 4; i++) { set({ lookX: i % 2 ? .5 : -.5 }); await wait(700); } set({ nod: 0, lookY: 0, lookX: 0 }); L.busy = false; },
+    clap: async () => { face({ eyes: 'happy' }); for (let i = 0; i < 6; i++) { set({ wingL: i % 2 ? 6 : 40, wingR: i % 2 ? 6 : 40, sq: i % 2 ? 1 : .97 }); await wait(170); } set({ wingL: 0, wingR: 0, sq: 1 }); face({ eyes: 'open' }); },
+    look: async () => { L.busy = true; const s = Math.random() < .5 ? -1 : 1; set({ turn: s, lookX: s }); await wait(1300 + Math.random() * 900); set({ turn: -s * .6, lookX: -s }); await wait(900); set({ turn: 0, lookX: 0 }); L.busy = false; },
+    wink: async () => { face({ eyes: 'wink' }); set({ tilt: 6 }); await talk(350); await wait(500); set({ tilt: 0 }); face({ eyes: 'open' }); },
+    scratch: async () => { L.busy = true; raise('wingR', true); set({ wingR: 40, tilt: 8, lookX: -.5, lookY: -.6, brow: 1 }); for (let i = 0; i < 5; i++) { set({ wingR: i % 2 ? 34 : 46 }); await wait(160); } set({ wingR: 0, tilt: 0, lookX: 0, lookY: 0, brow: 0 }); await wait(150); raise('wingR', false); L.busy = false; },
+    count: async () => { raise('wingR', true); set({ wingR: 10, lookX: .6, lookY: -.4 }); for (let i = 0; i < 3; i++) { set({ nod: .5 }); await wait(260); set({ nod: 0 }); await wait(260); } set({ wingR: 0, lookX: 0, lookY: 0 }); await wait(120); raise('wingR', false); },
+    walk: async () => {
+      if (!roam) return ACTIONS.look();
+      const to = (Math.random() * 2 - 1) * range * 900; const from = P.x.t;
+      if (Math.abs(to - from) < 150) return ACTIONS.hop();
+      set({ flip: to > from ? 1 : -1 }); await wait(220);
+      const steps = Math.max(3, Math.round(Math.abs(to - from) / 110));
+      for (let i = 0; i < steps; i++) {
+        set({ x: from + (to - from) * (i + 1) / steps, legL: i % 2 ? 0 : 40, legR: i % 2 ? 40 : 0, y: 26, lean: (to > from ? 1 : -1) * 3, wingL: i % 2 ? 8 : 2, wingR: i % 2 ? 2 : 8 });
+        await wait(170); set({ y: 0, legL: 0, legR: 0 }); await wait(130);
+      }
+      set({ lean: 0, wingL: 0, wingR: 0, flip: 1 });
+    },
+    yawn: async () => { face({ eyes: 'sleepy', mouth: true }); set({ beak: 1.2, wingL: 50, wingR: 50, sq: 1.04, nod: -.5 }); await wait(1500); set({ beak: 0, wingL: 0, wingR: 0, sq: 1, nod: .3 }); await wait(400); face({ mouth: false }); await wait(1500); set({ nod: 0 }); face({ eyes: 'open' }); },
+  };
+  const WEIGHTS = { wave: [5, 2], hello: [2, 1], hop: [5, 1], bigHop: [2, 0], spin: [2, 0], dance: [2, 0], peekaboo: [3, 1], think: [2, 1], read: [1, 3], clap: [2, 0], look: [6, 3], wink: [2, 1], scratch: [1, 1], count: [1, 0], walk: [6, 2], yawn: [0, 5] };
+  const choose = () => {
+    const n = isNight() ? 1 : 0, list = Object.entries(WEIGHTS).filter(([, w]) => w[n] > 0);
+    let r = Math.random() * list.reduce((t, [, w]) => t + w[n], 0);
+    for (const [k, w] of list) { r -= w[n]; if (r <= 0) return k; }
+    return 'wave';
+  };
+  const start = async (fn) => {
+    const me = ++L.run;
+    try { await fn(); } catch { /* interrupted */ }
+    if (me !== L.run) return;
+    await wait(isNight() ? 14e3 + Math.random() * 16e3 : 6e3 + Math.random() * 9e3);
+    if (me === L.run) start(ACTIONS[choose()]);
+  };
+  const arrive = async () => {
+    now({ scale: .2, fade: 0, y: 0 }); await wait(60);
+    set({ scale: 1, fade: 1 }); hooks?.noise?.(); await ACTIONS.hello(); await hop(240); await hop(160); face({ eyes: 'open' });
+  };
+
+  useEffect(() => {
+    const react = (w) => {
+      if (w && typeof w === 'object') {
+        if (w.point) start(async () => { const s = w.point === 'left' ? -1 : 1; set({ flip: s }); raise('wingR', true); set({ wingR: 25, lookX: 1 }); await wait(1200); set({ wingR: 0, lookX: 0 }); await wait(150); raise('wingR', false); set({ flip: 1 }); });
+        if (w.say) start(() => talk(Math.min(4000, 400 + String(w.say).length * 55)));
+        return;
+      }
+      const f = {
+        right: async () => { hooks?.burst?.(['⭐', '✨', '💛'], 5); await hop(240); await Promise.all([talk(500), wave('wingL', 2)]); face({ eyes: 'open' }); },
+        wrong: async () => { L.busy = true; set({ tilt: 10, brow: 1, lookX: -.4, lookY: -.5 }); for (let i = 0; i < 4; i++) { set({ turn: i % 2 ? -.4 : .4 }); await wait(180); } set({ turn: 0, tilt: 0, brow: 0, lookX: 0, lookY: 0 }); L.busy = false; },
+        done: ACTIONS.spin,
+        start: async () => { raise('wingR', true); set({ wingR: 20, tilt: -5 }); await talk(700); set({ wingR: 0, tilt: 0 }); await wait(120); raise('wingR', false); },
+        tap: async () => { hooks?.noise?.(); hooks?.burst?.(['💛', '⭐', '✨'], 6); set({ sq: .9 }); await wait(90); face({ eyes: 'happy' }); set({ sq: 1.05 }); await Promise.all([talk(700), (async () => { for (let i = 0; i < 4; i++) { set({ lean: i % 2 ? -4 : 4 }); await wait(160); } set({ lean: 0, sq: 1 }); })()]); face({ eyes: 'open' }); },
+      }[w];
+      if (f) start(f);
+    };
+    hooks?.listeners?.add(react);
+    requestAnimationFrame(() => start(entrance ? arrive : ACTIONS.hello));
+    return () => { L.run++; hooks?.listeners?.delete(react); };
+  }, []);
+
+  if (!cfg) return null;
+  const byId = Object.fromEntries(cfg.parts.map((p) => [p.id, p]));
+  const at = (k) => wear[k] && wear[k] !== 'none' && cfg.wear[k]?.[wear[k]];
+  const hat = at('hat'), fw = at('face'), neck = at('neck'), feet = at('feet');
+  const eyes = mode.eyes, w = cfg.face;
+  const eyeArt = (side) => {
+    const e = byId[side === 'L' ? 'eyeL' : 'eyeR'];
+    const m = eyes === 'wink' ? (side === 'R' ? 'happy' : 'open') : eyes;
+    if (m === 'happy' || m === 'sleepy') { const f = w[m]; return <Img p={{ img: f.img, w: f.w, x: e.x, y: e.y + f.dy, pivot: [.5, .5] }} />; }
+    return <g ref={reg(`eye${side}`)}><Img p={e} /><g clip-path={`url(#cooEye${side})`}><g ref={reg(`pupil${side}`)}><Img p={byId[`pupil${side}`]} /></g></g></g>;
+  };
+  const dangle = (d, key) => { if (!d) return null; const b = box(d); return <g ref={reg(key)} data-px={b.px} data-py={b.py}><Img p={d} cls="cw" /></g>; };
+  const shoe = (side) => {
+    if (!feet) return null; const leg = byId[side === 'L' ? 'legL' : 'legR'];
+    return <Img p={{ img: feet.img, w: feet.w, at: [leg.x, cfg.ground + 8], pivot: [.5, 1], flip: side === 'R' }} cls="cw" />;
+  };
+  const wingArt = (side) => (mode.up[side] ? <Img p={{ ...cfg.raised[side], at: cfg.joints[side] }} /> : <Img p={byId[side]} />);
+  const o = w.open;
+  const tint = wear.colour === 'rainbow' ? 'none' : part('colour', wear.colour)[2] || 'none';
+  const eyeClip = (side) => { const e = box(byId[side === 'L' ? 'eyeL' : 'eyeR']); return <clipPath id={`cooEye${side}`}><ellipse cx={e.cx} cy={e.cy} rx={e.w * .44} ry={e.h * .45} /></clipPath>; };
+
+  return (
+    <div class={`coo-stage coo-rigged ${cls} ${wear.colour === 'rainbow' ? 'coo-rainbow' : ''}`} style={{ '--coo-tint': tint, '--coo-h': cssSize }}>
+      <div class="coo-root">
+        <div class="coo-shadow" style={{ top: `${(GROUND / BOX_H) * 100}%`, left: `${(FOOT_X / BOX_W) * 100}%` }} />
+        <svg ref={reg('svg')} class="coo-rig" viewBox={`0 0 ${BOX_W} ${BOX_H}`} aria-label="Coo" role="img" onClick={() => hooks?.tap?.()}>
+          <defs>{eyeClip('L')}{eyeClip('R')}</defs>
+          <g ref={reg('all')}><g ref={reg('root')}>
+            <g ref={reg('legL')}>{feet ? shoe('L') : <Img p={byId.legL} />}</g>
+            <g ref={reg('legR')}>{feet ? shoe('R') : <Img p={byId.legR} />}</g>
+            <g ref={reg('body')}>
+              <g ref={reg('tail')}><Img p={byId.tail} /></g>
+              <Img p={byId.body} />
+              <Img p={byId.scarfV} /><Img p={byId.scarfBand} />
+              {neck && (neck.swing
+                ? <g ref={reg('swing')} data-px={box(neck).px} data-py={box(neck).py}><Img p={neck} cls="cw" /></g>
+                : <><Img p={neck} cls="cw" />{dangle(neck.dangle, 'dangleNeck')}</>)}
+              <g ref={reg('head')}>
+                <g ref={reg('tuft')}><Img p={byId.tuft} /></g>
+                <Img p={byId.head} />
+                <g ref={reg('feat')}>
+                  {eyeArt('L')}{eyeArt('R')}
+                  <g ref={reg('brows')}><Img p={byId.browL} /><Img p={byId.browR} /></g>
+                  {mode.mouth
+                    ? <><g ref={reg('mouth')}><Img p={{ img: o.mouth, w: o.mouthW, at: o.mouthAt, pivot: [.5, .5] }} /></g>
+                        <g ref={reg('jaw')}><Img p={{ img: o.bottom, w: o.bottomW, at: o.bottomAt, pivot: [.5, .5] }} /></g>
+                        <Img p={{ img: o.top, w: o.w, at: o.topAt, pivot: [.5, .5] }} /></>
+                    : <Img p={byId.beak} />}
+                  {fw && <Img p={fw} cls="cw" />}
+                </g>
+                {hat && <><Img p={hat} cls="cw" />{dangle(hat.dangle, 'dangleHat')}</>}
+              </g>
+              <g ref={reg('knot')}><Img p={byId.knot} /></g>
+              <g ref={reg('wingL')}>{wingArt('wingL')}</g>
+              <g ref={reg('wingR')}>{wingArt('wingR')}</g>
+            </g>
+          </g></g>
+        </svg>
+        {wear.friend && wear.friend !== 'none' && <span class="coo-friend"><Art name={`coo-friend-${wear.friend}`} emoji={part('friend', wear.friend)[2]} /></span>}
+        <div class="coo-fxhost" ref={(e) => { if (hooks) hooks.fx = e; }} />
+      </div>
+    </div>
+  );
+}

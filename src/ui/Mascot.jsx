@@ -12,6 +12,7 @@ import { useState, useEffect, useRef } from 'preact/hooks';
 import { getState, useStore, currentChild } from '../lib/store.js';
 import { Art } from '../lib/art.jsx';
 import { part } from './cooLook.js';
+import { CooRig, rigReady } from './CooRig.jsx';
 
 const P = {
   idle: 's1-idle', idle2: 's2-idle', hello: 's1-hello', wave: 's1-waving', waveHigh: 's2-high', welcome: 's1-welcome',
@@ -68,6 +69,28 @@ function cooNoise() {
 }
 
 const listeners = new Set();
+/** Coo: the puppet rig when this build has one (smooth, made of pieces), else the rendered pose pictures. */
+let rigMode = null;
+const rigKnown = rigReady.then((c) => { rigMode = c ? 'rig' : 'frames'; return rigMode; });
+const rigHooks = {
+  listeners, noise: () => cooNoise(), tap: () => cooReact('tap'), fx: null,
+  burst(chars, n = 6) {
+    const host = rigHooks.fx; if (!host) return;
+    for (let i = 0; i < n; i++) {
+      const s = document.createElement('span'); s.className = 'coo-fx'; s.textContent = chars[Math.floor(Math.random() * chars.length)];
+      s.style.setProperty('--dx', `${(Math.random() - .5) * 160}%`); s.style.setProperty('--dy', `${-60 - Math.random() * 80}%`);
+      s.style.setProperty('--r', `${(Math.random() - .5) * 60}deg`); s.style.animationDelay = `${i * 40}ms`;
+      host.appendChild(s); setTimeout(() => s.remove(), 1600);
+    }
+  },
+};
+export function Coo(props) {
+  const [mode, setMode] = useState(rigMode);
+  useEffect(() => { if (!mode) rigKnown.then(setMode); }, []);
+  if (!mode) return null;
+  return mode === 'rig' ? <CooRig {...props} hooks={rigHooks} /> : <CooFrames {...props} />;
+}
+
 /** Tell Coo what happened: 'right', 'wrong', 'done', 'start', 'tap', or { say: 'text' }, { point: 'right' | 'left' }. */
 export function cooReact(what) { listeners.forEach((f) => f(what)); }
 
@@ -75,7 +98,7 @@ export function cooReact(what) { listeners.forEach((f) => f(what)); }
  * roam: wander a little on the spot he stands on (home). size: CSS height of Coo.
  * range: how far he may wander either way, as a share of his own height.
  */
-export function Coo({ roam = true, size = '200px', range = 0.5, entrance = false, class: cls = '' }) {
+function CooFrames({ roam = true, size = '200px', range = 0.5, entrance = false, class: cls = '' }) {
   const [, setReady] = useState(0);
   const wear = useStore((s) => currentChild(s).cooLook) || {};
   const el = useRef({});

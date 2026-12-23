@@ -1,0 +1,560 @@
+{
+ "note": "Coo as a puppet. Units are pixels of branding/coo-standing-hires.png (2048 square). x,y = where the piece's centre sits; w = its drawn width; r = its resting turn (degrees); pivot = the joint, as a share of the piece's own box. Parts are listed back to front.",
+ "ground": 1830,
+ "footX": 1025,
+ "height": 1610,
+ "parts": [
+  {
+   "id": "tail",
+   "img": "tail",
+   "x": 1335,
+   "y": 1545,
+   "w": 240,
+   "r": 0,
+   "pivot": [
+    0.15,
+    0.4
+   ],
+   "parent": "body"
+  },
+  {
+   "id": "legL",
+   "img": "leg-l",
+   "x": 840,
+   "y": 1652,
+   "w": 290,
+   "r": 0,
+   "pivot": [
+    0.5,
+    0.1
+   ],
+   "parent": "root"
+  },
+  {
+   "id": "legR",
+   "img": "leg-r",
+   "x": 1210,
+   "y": 1652,
+   "w": 290,
+   "r": 0,
+   "pivot": [
+    0.5,
+    0.1
+   ],
+   "parent": "root"
+  },
+  {
+   "id": "tuft",
+   "img": "tuft",
+   "x": 1015,
+   "y": 275,
+   "w": 210,
+   "r": 0,
+   "pivot": [
+    0.5,
+    0.95
+   ],
+   "parent": "head"
+  },
+  {
+   "id": "body",
+   "img": "body",
+   "x": 1022,
+   "y": 1232,
+   "w": 850,
+   "r": 0,
+   "pivot": [
+    0.5,
+    0.98
+   ],
+   "parent": "root"
+  },
+  {
+   "id": "wingL",
+   "img": "wing-l",
+   "x": 668,
+   "y": 1290,
+   "w": 290,
+   "r": -14,
+   "pivot": [
+    0.75,
+    0.08
+   ],
+   "parent": "body"
+  },
+  {
+   "id": "wingR",
+   "img": "wing-r",
+   "x": 1374,
+   "y": 1290,
+   "w": 290,
+   "r": 14,
+   "pivot": [
+    0.25,
+    0.08
+   ],
+   "parent": "body"
+  },
+  {
+   "id": "scarfV",
+   "img": "scarf-v",
+   "x": 1022,
+   "y": 1140,
+   "w": 640,
+   "r": 0,
+   "pivot": [
+    0.5,
+    0.1
+   ],
+   "parent": "body"
+  },
+  {
+   "id": "scarfBand",
+   "img": "scarf-band",
+   "x": 1022,
+   "y": 1030,
+   "w": 680,
+   "r": 0,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "parent": "body"
+  },
+  {
+   "id": "head",
+   "img": "head",
+   "x": 1022,
+   "y": 628,
+   "w": 872,
+   "r": 0,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "parent": "body"
+  },
+  {
+   "id": "eyeL",
+   "img": "eye-white",
+   "x": 829,
+   "y": 690,
+   "w": 198,
+   "r": 0,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "parent": "head"
+  },
+  {
+   "id": "eyeR",
+   "img": "eye-white",
+   "x": 1216,
+   "y": 690,
+   "w": 198,
+   "r": 0,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "parent": "head"
+  },
+  {
+   "id": "pupilL",
+   "img": "pupil",
+   "x": 842,
+   "y": 704,
+   "w": 118,
+   "r": 0,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "parent": "head"
+  },
+  {
+   "id": "pupilR",
+   "img": "pupil",
+   "x": 1203,
+   "y": 704,
+   "w": 118,
+   "r": 0,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "parent": "head"
+  },
+  {
+   "id": "browL",
+   "img": "brow",
+   "x": 828,
+   "y": 545,
+   "w": 96,
+   "r": -6,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "parent": "head"
+  },
+  {
+   "id": "browR",
+   "img": "brow",
+   "x": 1216,
+   "y": 545,
+   "w": 96,
+   "r": 6,
+   "flip": true,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "parent": "head"
+  },
+  {
+   "id": "beak",
+   "img": "beak",
+   "x": 1022,
+   "y": 832,
+   "w": 248,
+   "r": 0,
+   "pivot": [
+    0.5,
+    0.3
+   ],
+   "parent": "head"
+  },
+  {
+   "id": "knot",
+   "img": "scarf-knot",
+   "x": 1420,
+   "y": 988,
+   "w": 235,
+   "r": 0,
+   "pivot": [
+    0.1,
+    0.5
+   ],
+   "parent": "body"
+  }
+ ],
+ "joints": {
+  "root": [
+   1025,
+   1830
+  ],
+  "body": [
+   1022,
+   1600
+  ],
+  "head": [
+   1022,
+   1000
+  ],
+  "wingL": [
+   740,
+   1085
+  ],
+  "wingR": [
+   1304,
+   1085
+  ],
+  "legL": [
+   840,
+   1560
+  ],
+  "legR": [
+   1210,
+   1560
+  ],
+  "knot": [
+   1345,
+   985
+  ],
+  "tuft": [
+   1015,
+   355
+  ],
+  "tail": [
+   1260,
+   1530
+  ]
+ },
+ "raised": {
+  "wingL": {
+   "img": "wing-up-l",
+   "w": 470,
+   "pivot": [
+    0.93,
+    0.8
+   ]
+  },
+  "wingR": {
+   "img": "wing-up-r",
+   "w": 470,
+   "pivot": [
+    0.07,
+    0.8
+   ]
+  }
+ },
+ "face": {
+  "happy": {
+   "img": "eye-happy",
+   "w": 170,
+   "dy": -5
+  },
+  "sleepy": {
+   "img": "eye-sleepy",
+   "w": 170,
+   "dy": 25
+  },
+  "open": {
+   "top": "beak-top",
+   "bottom": "beak-bottom",
+   "mouth": "mouth",
+   "w": 248,
+   "topAt": [
+    1022,
+    800
+   ],
+   "bottomAt": [
+    1022,
+    880
+   ],
+   "mouthAt": [
+    1022,
+    868
+   ],
+   "mouthW": 190,
+   "bottomW": 225
+  }
+ },
+ "wear": {
+  "hat": {
+   "cap": {
+    "img": "hat-cap",
+    "w": 700,
+    "at": [
+     1022,
+     420
+    ],
+    "pivot": [
+     0.5,
+     0.9
+    ]
+   },
+   "bow": {
+    "img": "hat-bow",
+    "w": 360,
+    "at": [
+     1190,
+     330
+    ],
+    "pivot": [
+     0.5,
+     0.6
+    ],
+    "r": 18
+   },
+   "flower": {
+    "img": "hat-flower",
+    "w": 240,
+    "at": [
+     1200,
+     330
+    ],
+    "pivot": [
+     0.5,
+     0.6
+    ]
+   },
+   "tophat": {
+    "img": "hat-tophat",
+    "w": 560,
+    "at": [
+     1022,
+     330
+    ],
+    "pivot": [
+     0.5,
+     0.95
+    ]
+   },
+   "grad": {
+    "img": "hat-grad",
+    "w": 760,
+    "at": [
+     1022,
+     380
+    ],
+    "pivot": [
+     0.5,
+     0.95
+    ],
+    "dangle": {
+     "img": "hat-tassel",
+     "w": 80,
+     "at": [
+      1300,
+      330
+     ],
+     "pivot": [
+      0.5,
+      0.03
+     ]
+    }
+   },
+   "helmet": {
+    "img": "hat-helmet",
+    "w": 930,
+    "at": [
+     1022,
+     560
+    ],
+    "pivot": [
+     0.5,
+     0.85
+    ]
+   },
+   "crown": {
+    "img": "hat-crown",
+    "w": 440,
+    "at": [
+     1022,
+     330
+    ],
+    "pivot": [
+     0.5,
+     0.92
+    ]
+   }
+  },
+  "face": {
+   "glasses": {
+    "img": "face-glasses",
+    "w": 620,
+    "at": [
+     1022,
+     700
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ]
+   },
+   "shades": {
+    "img": "face-shades",
+    "w": 620,
+    "at": [
+     1022,
+     700
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ]
+   },
+   "goggles": {
+    "img": "face-goggles",
+    "w": 660,
+    "at": [
+     1022,
+     700
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ]
+   }
+  },
+  "neck": {
+   "medal": {
+    "img": "neck-ribbon",
+    "w": 400,
+    "at": [
+     1022,
+     1020
+    ],
+    "pivot": [
+     0.5,
+     0.02
+    ],
+    "dangle": {
+     "img": "neck-medal",
+     "w": 190,
+     "at": [
+      1022,
+      1360
+     ],
+     "pivot": [
+      0.5,
+      0.05
+     ]
+    }
+   },
+   "beads": {
+    "img": "neck-beads",
+    "w": 640,
+    "at": [
+     1022,
+     1010
+    ],
+    "pivot": [
+     0.5,
+     0.02
+    ],
+    "swing": true
+   },
+   "tie": {
+    "img": "neck-tie",
+    "w": 260,
+    "at": [
+     1022,
+     1050
+    ],
+    "pivot": [
+     0.5,
+     0.3
+    ]
+   },
+   "lei": {
+    "img": "neck-lei",
+    "w": 700,
+    "at": [
+     1022,
+     1000
+    ],
+    "pivot": [
+     0.5,
+     0.02
+    ],
+    "swing": true
+   }
+  },
+  "feet": {
+   "trainers": {
+    "img": "feet-trainers",
+    "w": 280
+   },
+   "wellies": {
+    "img": "feet-wellies",
+    "w": 265
+   },
+   "boots": {
+    "img": "feet-boots",
+    "w": 280
+   },
+   "ballet": {
+    "img": "feet-ballet",
+    "w": 260
+   },
+   "skates": {
+    "img": "feet-skates",
+    "w": 250
+   }
+  }
+ }
+}
