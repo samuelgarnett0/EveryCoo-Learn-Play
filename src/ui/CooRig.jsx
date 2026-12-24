@@ -92,9 +92,10 @@ export function CooRig({ roam = true, size: cssSize = '200px', range = 0.5, entr
         const bk = cfg.blink || { close: 75, shut: 55, open: 170, double: .15 }, len = bk.close + bk.shut + bk.open;
         L.blinks = Math.random() < bk.double ? [tm, tm + len + 90] : [tm]; L.blinkAt = tm + len * L.blinks.length + 2400 + Math.random() * 3400;
       }
+      if (L.pointerUntil && tm > L.pointerUntil) { L.pointerUntil = 0; if (!L.busy) set({ lookX: 0, lookY: 0, turn: 0, brow: 0 }); }
       if (tm > L.glanceAt && tm > L.pointerUntil) {
         L.glanceAt = tm + 1800 + Math.random() * 2600;
-        if (!L.busy) { const r = Math.random(); set(r < .55 ? { lookX: 0, lookY: 0 } : { lookX: (Math.random() * 2 - 1) * .6, lookY: (Math.random() * 2 - 1) * .4 }); }
+        if (!L.busy) { const r = Math.random(); if (r < .5) set({ lookX: 0, lookY: 0, turn: 0 }); else { L.dartNext = true; const a = Math.random() * Math.PI * 2; set({ lookX: Math.cos(a), lookY: Math.sin(a) * .8 }); } }
       }
       // how fast he's moving: drives the dangly bits
       const ax = (P.x.v - prev.x) / dt - vel.x, ay = (P.y.v - prev.y) / dt - vel.y;
@@ -124,11 +125,36 @@ export function CooRig({ roam = true, size: cssSize = '200px', range = 0.5, entr
       T(G.tail, `rotate(${Math.sin(t * 2.1) * 3 + L.springs.swing[0] * .3} ${J.tail[0]} ${J.tail[1]})`);
       T(G.knot, `rotate(${L.springs.knot[0]} ${J.knot[0]} ${J.knot[1]})`);
       T(G.tuft, `rotate(${L.springs.tuft[0] + Math.sin(t * 2.3) * 2} ${J.tuft[0]} ${J.tuft[1]})`);
-      // pupils: at rest exactly where the picture has them; a look carries both to the same side of their eyes
-      const lk = cfg.look || { x: 16, y: 11, restL: [0, 0], restR: [0, 0] };
-      const toward = (rest, room, v) => (v >= 0 ? rest + (room - rest) * v : rest + (-room - rest) * -v);
-      const vx = Math.max(-1, Math.min(1, P.lookX.v)), vy = Math.max(-1, Math.min(1, P.lookY.v));
-      for (const [k, r] of [['pupilL', lk.restL], ['pupilR', lk.restR]]) T(G[k], `translate(${toward(r[0], lk.x, vx).toFixed(2)} ${toward(r[1], lk.y, vy).toFixed(2)})`);
+      // pupils ride round the rim of the eye: at rest where the picture has them; looking, both go to the same
+      // point on the rim. A tap or a glance darts there (like real eyes); a drag or a slow look slides round.
+      const lk = cfg.look || { x: 28, y: 27, restL: [0, 0], restR: [0, 0] };
+      const E = L.eyes || (L.eyes = { L: null, R: null, key: '', dart: null });
+      const polar = (v) => ({ a: Math.atan2(v[1] / lk.y, v[0] / lk.x), r: Math.hypot(v[0] / lk.x, v[1] / lk.y) });
+      const cart = (q) => [Math.cos(q.a) * q.r * lk.x, Math.sin(q.a) * q.r * lk.y];
+      const rest = { L: polar(lk.restL), R: polar(lk.restR) };
+      if (!E.L) { E.L = { ...rest.L }; E.R = { ...rest.R }; }
+      const tx = P.lookX.t, ty = P.lookY.t, amt = Math.min(1, Math.hypot(tx, ty)), key = `${tx.toFixed(3)},${ty.toFixed(3)}`;
+      const goal = (side) => (amt > .15 ? { a: Math.atan2(ty, tx), r: 1 } : rest[side]);
+      if (key !== E.key) {
+        E.key = key;
+        if (L.dartNext) { E.dart = { st: tm, from: { L: cart(E.L), R: cart(E.R) }, to: { L: cart(goal('L')), R: cart(goal('R')) } }; L.dartNext = false; }
+      }
+      const pos = {};
+      for (const side of ['L', 'R']) {
+        const gq = goal(side);
+        if (E.dart) {
+          const e = (tm - E.dart.st) / 105, f = E.dart.from[side], t2 = E.dart.to[side];
+          if (e >= 1) { E[side] = polar(t2); }
+          const u = Math.min(1, e), ease = 1 - (1 - u) ** 3, settle = e > 1 ? Math.exp(-(e - 1) * 4) * Math.sin((e - 1) * 9) * .05 : 0;
+          pos[side] = [f[0] + (t2[0] - f[0]) * (ease + settle), f[1] + (t2[1] - f[1]) * (ease + settle)];
+        } else {
+          const q = E[side], k = 1 - Math.exp(-dt * 7);
+          let d = gq.a - q.a; d = Math.atan2(Math.sin(d), Math.cos(d));
+          q.a += d * k; q.r += (gq.r - q.r) * k; pos[side] = cart(q);
+        }
+      }
+      if (E.dart && tm - E.dart.st > 400) E.dart = null;
+      T(G.pupilL, `translate(${pos.L[0].toFixed(2)} ${pos.L[1].toFixed(2)})`); T(G.pupilR, `translate(${pos.R[0].toFixed(2)} ${pos.R[1].toFixed(2)})`);
       // blink: how shut the eyes are now (0 open, 1 shut)
       let shut = 0;
       if (L.blinks) {
@@ -156,22 +182,38 @@ export function CooRig({ roam = true, size: cssSize = '200px', range = 0.5, entr
 
   // ---------- he looks at your finger ----------
   useEffect(() => {
-    const on = (e) => {
+    // a tap: his eyes dart to it with a small turn of the head; a finger dragging about: his eyes slide round to
+    // follow it and his face turns with it
+    let down = false;
+    const look = (e, dart) => {
       const r = g.current.svg?.getBoundingClientRect(); if (!r || !r.width) return;
       const cx = r.left + r.width * .41, cy = r.top + r.height * .35;
-      const dx = (e.clientX - cx) / Math.max(innerWidth * .5, 1), dy = (e.clientY - cy) / Math.max(innerHeight * .6, 1);
-      set({ lookX: Math.max(-1, Math.min(1, dx * 1.6)) * P.flip.v, lookY: Math.max(-.8, Math.min(.9, dy * 1.4)) });
-      L.pointerUntil = performance.now() + 1600;
+      let dx = (e.clientX - cx) / Math.max(innerWidth * .5, 1), dy = (e.clientY - cy) / Math.max(innerHeight * .6, 1);
+      dx *= P.flip.v; const n = Math.hypot(dx, dy) || 1, near = n < .12;
+      if (dart) L.dartNext = true;
+      set(near ? { lookX: 0, lookY: 0 } : { lookX: dx / n, lookY: dy / n, turn: Math.max(-1, Math.min(1, dx * 1.2)) * (dart ? .25 : .5), brow: dy / n < -.6 ? .6 : 0 });
+      L.pointerUntil = performance.now() + 1700;
     };
-    addEventListener('pointerdown', on, { passive: true }); addEventListener('pointermove', on, { passive: true });
-    return () => { removeEventListener('pointerdown', on); removeEventListener('pointermove', on); };
+    const onDown = (e) => { down = true; look(e, true); };
+    const onMove = (e) => { if (down || (e.pointerType === 'mouse' && e.buttons)) look(e, false); };
+    const onUp = () => { down = false; };
+    addEventListener('pointerdown', onDown, { passive: true }); addEventListener('pointermove', onMove, { passive: true });
+    addEventListener('pointerup', onUp, { passive: true }); addEventListener('pointercancel', onUp, { passive: true });
+    return () => { removeEventListener('pointerdown', onDown); removeEventListener('pointermove', onMove); removeEventListener('pointerup', onUp); removeEventListener('pointercancel', onUp); };
   }, []);
 
   // ---------- things he does ----------
+  // talking: syllables of different sizes, each opening and closing the beak on a soft curve, with a gentle bob
   const talk = async (ms) => {
-    face({ mouth: true }); const end = performance.now() + ms;
-    while (performance.now() < end) { set({ beak: .35 + Math.random() * .65 }); await wait(110 + Math.random() * 60); set({ beak: .05 }); await wait(70 + Math.random() * 50); }
-    set({ beak: 0 }); await wait(120); face({ mouth: false });
+    face({ mouth: true });
+    const sy = []; let tt = 0; while (tt < ms) { const len = 150 + Math.random() * 110; sy.push([tt, len, .45 + Math.random() * .55]); tt += len + (Math.random() < .18 ? 120 : 20); }
+    const nod0 = P.nod.v, tilt0 = P.tilt.v;
+    await tween(tt, (t) => {
+      const now_ = t * tt; let b = 0;
+      for (const [st, len, amp] of sy) { const e = (now_ - st) / len; if (e >= 0 && e <= 1) b = Math.max(b, amp * Math.sin(e * Math.PI) ** 1.4); }
+      now({ beak: b, nod: nod0 + Math.sin(now_ / 1000 * Math.PI * 3.2) * .12 * Math.min(1, t * 8, (1 - t) * 8), tilt: tilt0 + Math.sin(now_ / 1000 * Math.PI * 1.3) * 2 });
+    });
+    now({ beak: 0 }); set({ nod: nod0, tilt: tilt0 }); await wait(90); face({ mouth: false });
   };
   // a hop: crouch to get ready, stretch as he springs up, hang for a moment, fall, squash on landing, bounce back
   const hop = async (h = 220, happy = true) => {
@@ -205,9 +247,13 @@ export function CooRig({ roam = true, size: cssSize = '200px', range = 0.5, entr
       set({ y: 0, sq: 1 }); await wait(260); set({ sq: .88 }); await wait(120);
       set({ sq: 1, wingL: 60, wingR: 60 }); await talk(500); set({ lean: 12, nod: 1, wingL: 10, wingR: 10 }); await wait(700); set({ lean: 0, nod: 0, wingL: 0, wingR: 0 }); face({ eyes: 'open' });
     },
-    dance: async () => { face({ eyes: 'happy' }); for (let i = 0; i < 6; i++) { set({ lean: i % 2 ? -8 : 8, wingL: i % 2 ? 60 : 10, wingR: i % 2 ? 10 : 60, y: 40 }); await wait(220); set({ y: 0 }); await wait(160); } set({ lean: 0, wingL: 0, wingR: 0 }); face({ eyes: 'open' }); },
+    dance: async () => {
+      face({ eyes: 'happy' }); hooks?.burst?.(['🎵'], 2);
+      await tween(2400, (t) => { const s = Math.sin(t * Math.PI * 6), b = Math.abs(Math.sin(t * Math.PI * 6)); now({ lean: s * 8, y: b * 45, sq: 1 - (1 - b) * .05, wingL: 10 + Math.max(0, s) * 45, wingR: 10 + Math.max(0, -s) * 45, tilt: -s * 4 }); });
+      now({ y: 0 }); set({ lean: 0, sq: 1, wingL: 0, wingR: 0, tilt: 0 }); face({ eyes: 'open' });
+    },
     peekaboo: async () => {
-      raise('wingL', true); raise('wingR', true); set({ wingL: -38, wingR: -38, nod: .6 }); face({ eyes: 'sleepy' }); await wait(1300);
+      raise('wingL', true); raise('wingR', true); set({ wingL: 80, wingR: 80, nod: .4 }); face({ eyes: 'sleepy' }); await wait(1300);
       set({ wingL: 30, wingR: 30, nod: -.3, brow: 1, scale: 1.06 }); face({ eyes: 'open', mouth: true }); set({ beak: 1 }); hooks?.noise?.(); await wait(500);
       set({ scale: 1, beak: 0, brow: 0 }); face({ eyes: 'happy', mouth: false }); await wait(500); raise('wingL', false); raise('wingR', false); set({ wingL: 0, wingR: 0, nod: 0 }); await talk(500); face({ eyes: 'open' });
     },
@@ -226,17 +272,90 @@ export function CooRig({ roam = true, size: cssSize = '200px', range = 0.5, entr
       if (!roam) return ACTIONS.look();
       const to = (Math.random() * 2 - 1) * range * 900; const from = P.x.t;
       if (Math.abs(to - from) < 150) return ACTIONS.hop();
-      set({ flip: to > from ? 1 : -1 }); await wait(220);
-      const steps = Math.max(3, Math.round(Math.abs(to - from) / 110));
-      for (let i = 0; i < steps; i++) {
-        set({ x: from + (to - from) * (i + 1) / steps, legL: i % 2 ? 0 : 40, legR: i % 2 ? 40 : 0, y: 26, lean: (to > from ? 1 : -1) * 3, wingL: i % 2 ? 8 : 2, wingR: i % 2 ? 2 : 8 });
-        await wait(170); set({ y: 0, legL: 0, legR: 0 }); await wait(130);
-      }
-      set({ lean: 0, wingL: 0, wingR: 0, flip: 1 });
+      const dir = to > from ? 1 : -1; set({ flip: dir, lookX: 1, lookY: .1 }); await wait(240);
+      // a waddle: legs lift in turn, the body bobs on each step and rocks side to side, wings swing a little
+      const dist = Math.abs(to - from), steps = Math.max(4, Math.round(dist / 95)) | 1, ms = steps * 300;
+      await tween(ms, (t) => {
+        const e = t < .15 ? (t / .15) ** 2 * .15 : t > .85 ? 1 - ((1 - t) / .15) ** 2 * .15 : t;   // ease in and out of the walk
+        const ph = t * steps * Math.PI, s = Math.sin(ph), ramp = Math.min(1, t * 7, (1 - t) * 7);
+        now({ x: from + (to - from) * Math.max(0, Math.min(1, e)), legL: Math.max(0, s) * 46 * ramp, legR: Math.max(0, -s) * 46 * ramp,
+          y: Math.abs(s) * 24 * ramp, lean: (dir * 3 + s * 4) * ramp, tilt: -s * 2.5 * ramp, wingL: (6 + s * 7) * ramp, wingR: (6 - s * 7) * ramp });
+      });
+      now({ legL: 0, legR: 0, y: 0 }); set({ lean: 0, tilt: 0, wingL: 0, wingR: 0, lookX: 0, lookY: 0 }); await wait(160);
+      set({ flip: 1 });
     },
+    flutter: async () => {   // flaps his wings fast and lifts off the ground a little
+      face({ eyes: 'happy' }); set({ lookY: -.6, lookX: 0 }); raise('wingL', true); raise('wingR', true); await wait(150);
+      await tween(1300, (t) => { const f = Math.sin(t * Math.PI * 14), lift = Math.sin(t * Math.PI); now({ wingL: 20 + f * 22, wingR: 20 + f * 22, y: lift * 90, sq: 1 + lift * .04 }); });
+      raise('wingL', false); raise('wingR', false); now({ y: 0 }); set({ wingL: 0, wingR: 0, sq: 1, lookY: 0 }); await wait(200); face({ eyes: 'open' });
+    },
+    sneeze: async () => {    // ah... ah... choo!
+      L.busy = true; set({ lookX: 0, lookY: -.8, brow: 1 }); face({ mouth: true });
+      await tween(900, (t) => { const e = EASE.inOut(t); now({ nod: -.7 * e, beak: .5 * e, sq: 1 + .05 * e }); });
+      face({ eyes: 'happy' }); hooks?.burst?.(['💨', '✨'], 4); hooks?.noise?.();
+      await tween(160, (t) => { const e = EASE.out(t); now({ nod: mix(-.7, 1, e), lean: 10 * e, beak: mix(.5, 1, e), sq: mix(1.05, .9, e) }); });
+      await tween(500, (t) => { const e = EASE.back(t); now({ nod: mix(1, 0, e), lean: mix(10, 0, e), beak: mix(1, 0, EASE.out(t)), sq: mix(.9, 1, e) }); });
+      face({ mouth: false }); set({ lookY: 0, brow: 0 }); await wait(300); face({ eyes: 'open' }); L.busy = false;
+    },
+    hiccup: async () => {    // three little hiccups, each one a jolt
+      for (let i = 0; i < 3; i++) {
+        face({ eyes: 'open', mouth: true }); set({ brow: 1.2 });
+        await tween(120, (t) => { const e = Math.sin(t * Math.PI); now({ y: e * 50, sq: 1 + e * .06, beak: e * .7 }); });
+        await wait(500 + Math.random() * 250);
+      }
+      face({ mouth: false }); set({ brow: 0 }); await talk(300);
+    },
+    stretch: async () => {   // a big stretch, wings right up
+      face({ eyes: 'sleepy' }); raise('wingL', true); raise('wingR', true);
+      await tween(900, (t) => { const e = EASE.inOut(t); now({ wingL: 30 * e, wingR: 30 * e, sq: 1 + .08 * e, nod: -.5 * e }); });
+      await wait(500);
+      await tween(700, (t) => { const e = EASE.inOut(t); now({ wingL: 30 * (1 - e), wingR: 30 * (1 - e), sq: 1 + .08 * (1 - e), nod: -.5 * (1 - e) }); });
+      raise('wingL', false); raise('wingR', false); await wait(250); face({ eyes: 'open' });
+    },
+    nodOff: async () => {    // drifts off to sleep, nods... and jolts awake
+      L.busy = true; face({ eyes: 'sleepy' }); set({ lookX: 0, lookY: 0 });
+      await tween(2200, (t) => { const e = EASE.inOut(t); now({ nod: e * 1.1, tilt: e * 7, sq: 1 - e * .03 }); });
+      await wait(700); face({ eyes: 'wide' }); set({ brow: 1.3 });
+      await tween(260, (t) => { const e = EASE.out(t); now({ nod: mix(1.1, -.2, e), tilt: mix(7, 0, e), sq: mix(.97, 1.05, e), y: Math.sin(t * Math.PI) * 40 }); });
+      set({ nod: 0, sq: 1, brow: 0 }); await wait(400); face({ eyes: 'open' }); L.busy = false;
+    },
+    ruffle: async () => {    // shakes his feathers out
+      await tween(900, (t) => { const d = Math.exp(-t * 3.5), s = Math.sin(t * Math.PI * 14) * d; now({ lean: s * 7, tilt: -s * 5, sq: 1 + Math.abs(s) * .04, wingL: Math.abs(s) * 18, wingR: Math.abs(s) * 18 }); });
+      set({ lean: 0, tilt: 0, sq: 1, wingL: 0, wingR: 0 }); face({ eyes: 'happy' }); await wait(500); face({ eyes: 'open' });
+    },
+    sing: async () => {      // sings a little song, swaying
+      face({ eyes: 'happy' }); hooks?.burst?.(['🎵', '🎶'], 3);
+      await Promise.all([talk(2200), tween(2200, (t) => { const s = Math.sin(t * Math.PI * 4); now({ lean: s * 5, wingL: 8 + Math.max(0, s) * 18, wingR: 8 + Math.max(0, -s) * 18 }); })]);
+      hooks?.burst?.(['🎵'], 2); set({ lean: 0, wingL: 0, wingR: 0 }); face({ eyes: 'open' });
+    },
+    surprise: async () => {  // oh! a little jump with big eyes
+      face({ eyes: 'wide', mouth: true }); set({ brow: 1.5, beak: .8 });
+      await tween(200, (t) => { const e = Math.sin(t * Math.PI); now({ y: e * 120, sq: 1 + e * .08, wingL: e * 50, wingR: e * 50 }); });
+      await tween(300, (t) => { const e = EASE.back(t); now({ sq: mix(.9, 1, e), wingL: 0, wingR: 0 }); });
+      await wait(400); set({ brow: 0, beak: 0 }); face({ eyes: 'open', mouth: false });
+    },
+    shy: async () => {       // goes a bit shy: hides behind a wing and peeks out
+      L.busy = true; face({ eyes: 'happy' }); raise('wingL', true); set({ wingL: 72, tilt: 9, lookX: -.6, lookY: .4 });
+      await wait(1100); face({ eyes: 'open' }); set({ wingL: 50 }); await wait(700); face({ eyes: 'happy' }); await wait(400);
+      raise('wingL', false); set({ wingL: 0, tilt: 0, lookX: 0, lookY: 0 }); L.busy = false; await wait(200); face({ eyes: 'open' });
+    },
+    peck: async () => {      // pecks at the ground for crumbs
+      L.busy = true; set({ lookX: 0, lookY: 1 });
+      for (let i = 0; i < 3; i++) await tween(360, (t) => { const e = Math.sin(t * Math.PI); now({ lean: e * 22, nod: e * 1.1, y: 0 }); });
+      set({ lean: 0, nod: 0, lookY: 0 }); L.busy = false; face({ eyes: 'happy' }); await wait(400); face({ eyes: 'open' });
+    },
+    proud: async () => {     // puffs his chest out
+      face({ eyes: 'happy' });
+      await tween(600, (t) => { const e = EASE.out(t); now({ sq: 1 + .05 * e, nod: -.5 * e, wingL: 14 * e, wingR: 14 * e }); });
+      await wait(900);
+      await tween(500, (t) => { const e = EASE.inOut(t); now({ sq: 1 + .05 * (1 - e), nod: -.5 * (1 - e), wingL: 14 * (1 - e), wingR: 14 * (1 - e) }); });
+      face({ eyes: 'open' });
+    },
+    chat: () => talk(2000),
     yawn: async () => { face({ eyes: 'sleepy', mouth: true }); set({ beak: 1.2, wingL: 50, wingR: 50, sq: 1.04, nod: -.5 }); await wait(1500); set({ beak: 0, wingL: 0, wingR: 0, sq: 1, nod: .3 }); await wait(400); face({ mouth: false }); await wait(1500); set({ nod: 0 }); face({ eyes: 'open' }); },
   };
-  const WEIGHTS = { wave: [5, 2], hello: [2, 1], hop: [5, 1], bigHop: [2, 0], spin: [2, 0], dance: [2, 0], peekaboo: [3, 1], think: [2, 1], read: [1, 3], clap: [2, 0], look: [6, 3], wink: [2, 1], scratch: [1, 1], count: [1, 0], walk: [6, 2], yawn: [0, 5] };
+  const WEIGHTS = { wave: [5, 2], hello: [2, 1], hop: [5, 1], bigHop: [2, 0], spin: [2, 0], dance: [2, 0], peekaboo: [3, 1], think: [2, 1], read: [1, 3], clap: [2, 0], look: [6, 3], wink: [2, 1], scratch: [1, 1], count: [1, 0], walk: [6, 2], yawn: [0, 5],
+    flutter: [3, 0], sneeze: [2, 1], hiccup: [2, 0], stretch: [2, 3], nodOff: [0, 4], ruffle: [3, 1], sing: [3, 1], surprise: [2, 0], shy: [2, 1], peck: [3, 1], proud: [2, 1] };
   const choose = () => {
     const n = isNight() ? 1 : 0, list = Object.entries(WEIGHTS).filter(([, w]) => w[n] > 0);
     let r = Math.random() * list.reduce((t, [, w]) => t + w[n], 0);
@@ -272,6 +391,8 @@ export function CooRig({ roam = true, size: cssSize = '200px', range = 0.5, entr
       if (f) start(f);
     };
     hooks?.listeners?.add(react);
+    // for checking his moves: open the app with ?coo in the address, then cooDo('sneeze') etc. in the console
+    if (typeof location !== 'undefined' && /[?&]coo\b/.test(location.search)) window.cooDo = (n) => ACTIONS[n] && start(ACTIONS[n]);
     requestAnimationFrame(() => start(entrance ? arrive : ACTIONS.hello));
     return () => { L.run++; hooks?.listeners?.delete(react); };
   }, []);
