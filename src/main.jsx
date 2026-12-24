@@ -31,8 +31,6 @@ applyLook();
 const artUrl = (f) => `url("${new URL(`./art/${f}`, location.href).href}")`;
 document.documentElement.style.setProperty('--bg-day', artUrl('bg/day.webp'));
 document.documentElement.style.setProperty('--bg-night', artUrl('bg/night.webp'));
-// which set of pictures this build has: the 3D test build ("toy") ships a look.json; the others don't
-fetch('./look.json').then((r) => (r.ok ? r.json() : null)).then((j) => { if (j?.look) document.documentElement.dataset.look = j.look; }).catch(() => {});
 // nothing animates while the app is in the background
 document.addEventListener('visibilitychange', () => { document.documentElement.dataset.hidden = document.hidden ? '1' : '0'; if (!document.hidden) { applyCoinGrants(); importBadges(setState); } });   // chore coins and badges from while we were away
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', applyLook);

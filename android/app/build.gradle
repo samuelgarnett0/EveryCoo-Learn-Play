@@ -49,8 +49,6 @@ android {
     // Two apps from one project, installable side by side:
     //  play – the Google Play app (app.everycoo.learnplay)
     //  og   – the personal test build (app.everycoo.learnplay.og), "Learn & Play OG", everything unlocked
-    //  toy  – a look test (app.everycoo.learnplay.toy), "Learn & Play 3D": the same app with 3D toy pictures, which
-    //         replace the drawn ones from src/toy/assets/public (same paths); installs next to the others
     flavorDimensions = ['channel']
     productFlavors {
         play {
@@ -62,13 +60,6 @@ android {
             versionNameSuffix "-build" + (System.getenv('GITHUB_RUN_NUMBER') ?: 'local')
             resValue 'string', 'app_name', 'Learn & Play OG'
             resValue 'string', 'title_activity_main', 'Learn & Play OG'
-        }
-        toy {
-            dimension 'channel'
-            applicationIdSuffix '.toy'
-            versionNameSuffix "-3d" + (System.getenv('GITHUB_RUN_NUMBER') ?: 'local')
-            resValue 'string', 'app_name', 'Learn & Play 3D'
-            resValue 'string', 'title_activity_main', 'Learn & Play 3D'
         }
     }
     buildFeatures { buildConfig = true; resValues = true }
